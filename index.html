@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#EEF1EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14171A" media="(prefers-color-scheme: dark)">
+<meta name="description" content="유통서비스경제론 기말 범위(공정거래정책, 온라인 플랫폼, 머천다이징, 글로벌 유통트렌드) 암기용 노트·카드·퀴즈">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="유통 암기장">
+<title>유통서비스경제론 기말 암기장</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M6 10h30l22 22-26 26L6 32z' fill='%23FFD60A' stroke='%2323262B' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='20' cy='24' r='5' fill='%2323262B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css">
+<style>
+@font-face{font-family:"GmarketSans";font-weight:700;font-display:swap;src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff") format("woff")}
+@font-face{font-family:"GmarketSans";font-weight:500;font-display:swap;src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansMedium.woff") format("woff")}
+
+:root{
+  --ground:#EEF1EF; --paper:#FFFFFF; --ink:#23262B; --ink2:#5B616B; --rule:#D5DBD7; --rule2:#E6EAE7;
+  --stk:#FFD60A; --stk-edge:#D9AE00; --stk-ink:#23262B;
+  --ok:#1E8E3E; --no:#D7002A; --meh:#C96A00;
+  --c1:#23408E; --c2:#7B3FC4; --c3:#D9480F; --c4:#00838F; --acc:var(--ink);
+  --disp:"GmarketSans","SUIT Variable","SUIT","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --body:"SUIT Variable","SUIT","Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --navh:62px; --safe:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --ground:#14171A; --paper:#1C2024; --ink:#E9ECEF; --ink2:#9AA2AB; --rule:#30373D; --rule2:#262C31;
+    --stk-edge:#B38F00; --ok:#4CC36B; --no:#FF5A6E; --meh:#FFB13B;
+    --c1:#8EA8FF; --c2:#BE97FF; --c3:#FF8A4C; --c4:#3CC7D3; }
+}
+.c1{--acc:var(--c1)} .c2{--acc:var(--c2)} .c3{--acc:var(--c3)} .c4{--acc:var(--c4)}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:70px}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.7;
+  word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
+  padding-bottom:calc(var(--navh) + var(--safe) + 24px)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:4px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+[hidden]{display:none!important}
+
+/* ---------- header ---------- */
+.app{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--ground) 90%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px)}
+.app .wrap{display:flex;align-items:center;gap:14px;height:54px}
+.logo{font-family:var(--disp);font-weight:700;font-size:17px;letter-spacing:-.02em;white-space:nowrap;line-height:1}
+.logo small{font-weight:500;font-size:13px;color:var(--ink2);margin-left:6px}
+.toptabs{display:none;gap:2px;margin-left:auto}
+.toptabs button{padding:7px 12px;border-radius:8px;font-size:14.5px;font-weight:600;color:var(--ink2)}
+.toptabs button[aria-current="page"]{color:var(--ink);background:var(--paper);box-shadow:0 0 0 1px var(--rule)}
+.typo-btn{margin-left:auto;font-size:13px;font-weight:600;color:var(--ink2);padding:5px 10px;border-radius:999px;border:1px solid var(--rule);background:var(--paper)}
+.typo-btn[aria-current="page"]{border-color:var(--ink);color:var(--ink)}
+.meter{height:3px;background:var(--rule2)}
+.meter i{display:block;height:100%;width:0;background:var(--stk);transition:width .4s}
+
+/* ---------- aisle signs (chapter filter) ---------- */
+.aisles{display:flex;gap:8px;overflow-x:auto;padding:14px 16px 4px;margin:0 auto;max-width:760px;scrollbar-width:none;scroll-snap-type:x proximity}
+.aisles::-webkit-scrollbar{display:none}
+.aisle{flex:0 0 auto;scroll-snap-align:start;display:flex;align-items:center;gap:9px;min-height:52px;padding:6px 14px 6px 10px;
+  background:var(--paper);border-radius:10px;box-shadow:inset 0 0 0 1.5px var(--rule);text-align:left;line-height:1.25}
+.aisle b{font-family:var(--disp);font-size:24px;line-height:1;color:var(--acc);min-width:18px;text-align:center}
+.aisle span{font-size:14px;font-weight:650}
+.aisle.all b{font-size:14px;font-family:var(--body);font-weight:800;color:var(--ink)}
+.aisle[aria-pressed="true"]{background:var(--acc);box-shadow:none;color:#fff}
+.aisle[aria-pressed="true"] b{color:#fff}
+.aisle.all[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.aisle.all[aria-pressed="true"] b{color:var(--paper)}
+@media (prefers-color-scheme: dark){ .aisle[aria-pressed="true"]:not(.all){color:#14171A} .aisle[aria-pressed="true"]:not(.all) b{color:#14171A} }
+
+/* ---------- bottom nav ---------- */
+.botnav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--paper);border-top:1px solid var(--rule);
+  padding-bottom:var(--safe);display:grid;grid-template-columns:repeat(5,1fr)}
+.botnav button{height:var(--navh);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  font-size:11.5px;font-weight:600;color:var(--ink2);position:relative}
+.botnav svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.botnav button[aria-current="page"]{color:var(--ink)}
+.botnav button[aria-current="page"]::before{content:"";position:absolute;top:0;left:28%;right:28%;height:3px;border-radius:0 0 3px 3px;background:var(--ink)}
+@media (min-width:900px){
+  body{padding-bottom:60px}
+  .botnav{display:none}
+  .toptabs{display:flex}
+  .typo-btn{margin-left:4px}
+  .app .wrap{max-width:1040px}
+}
+
+/* ---------- common ---------- */
+.view{display:none} .view.on{display:block}
+.tools{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:14px 0 6px}
+.seg{display:inline-flex;background:var(--rule2);border-radius:10px;padding:3px}
+.seg button{padding:6px 12px;border-radius:8px;font-size:14px;font-weight:600;color:var(--ink2);min-height:36px}
+.seg button[aria-pressed="true"]{background:var(--paper);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.seg-l{font-size:13.5px;color:var(--ink2);font-weight:600;margin-right:2px}
+.sw{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--ink2);cursor:pointer;user-select:none;min-height:36px}
+.sw input{appearance:none;-webkit-appearance:none;width:38px;height:22px;border-radius:99px;background:var(--rule);position:relative;margin:0;cursor:pointer;transition:background .2s}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--paper);transition:transform .2s;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.sw input:checked{background:var(--ink)} .sw input:checked::after{transform:translateX(16px)}
+.search{flex:1 1 220px;min-width:0;height:40px;border-radius:10px;border:1.5px solid var(--rule);background:var(--paper);padding:0 12px;font-size:15px}
+.search:focus{outline:none;border-color:var(--ink)}
+.lede{font-size:14px;color:var(--ink2);margin:6px 0 18px;max-width:62ch}
+.keys{display:none}
+@media (hover:hover) and (pointer:fine){ .keys{display:inline} .touch-only{display:none} }
+kbd{font-family:var(--body);font-size:12px;font-weight:700;border:1px solid var(--rule);border-bottom-width:2px;border-radius:5px;padding:0 5px;background:var(--paper)}
+
+/* ---------- stickers (the one loud thing) ---------- */
+.k{font-weight:750;background:linear-gradient(transparent 60%,color-mix(in srgb,var(--stk) 55%,transparent) 60%);
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:2px}
+.hideall #notes .k:not(.show),.k.hide:not(.show){color:transparent;background:var(--stk);border-radius:3px;cursor:pointer;
+  box-shadow:inset 0 -2px 0 var(--stk-edge);user-select:none;padding:0 2px}
+.hideall #notes .k:not(.show) *,.k.hide:not(.show) *{visibility:hidden}
+.k.show{animation:peel .45s cubic-bezier(.2,.7,.3,1)}
+@keyframes peel{from{box-shadow:inset 0 0 0 1.2em var(--stk);color:var(--stk-ink)}to{box-shadow:inset 0 0 0 0 var(--stk)}}
+
+/* ---------- notes ---------- */
+.chap{margin:22px 0 30px}
+.sign{background:var(--acc);color:#fff;border-radius:12px 12px 0 0;padding:16px 18px 15px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:start}
+@media (prefers-color-scheme: dark){ .sign{color:#14171A} }
+.sign .no{font-family:var(--disp);font-weight:700;font-size:46px;line-height:.9;padding-top:3px}
+.sign h2{font-family:var(--disp);font-weight:700;font-size:21px;line-height:1.3;margin:0;letter-spacing:-.02em}
+.sign .flow{grid-column:2;margin:6px 0 0;font-size:13.5px;line-height:1.55;opacity:.88}
+.shelf{background:var(--paper);border-radius:0 0 12px 12px;box-shadow:0 0 0 1px var(--rule)}
+.sl{padding:18px 18px 16px;border-top:1px solid var(--rule2)}
+.sl:first-child{border-top:0}
+.sl-h{display:flex;align-items:flex-start;gap:10px}
+.pg{font-family:var(--disp);font-weight:500;font-size:12.5px;color:var(--acc);padding-top:4px;white-space:nowrap;min-width:34px;font-variant-numeric:tabular-nums}
+.sl h3{flex:1;margin:0;font-size:17.5px;line-height:1.45;font-weight:800;letter-spacing:-.015em}
+.essay{display:inline-block;margin-left:6px;font-size:11.5px;font-weight:700;color:var(--acc);border:1.5px solid currentColor;border-radius:5px;padding:0 5px;vertical-align:2px;line-height:1.5}
+.got{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:700;color:var(--ink2);
+  border:1.5px solid var(--rule);border-radius:999px;padding:3px 10px 3px 7px;min-height:32px}
+.got svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.got[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+@media (prefers-color-scheme: dark){ .got[aria-pressed="true"]{color:#14171A} }
+.sl-b{padding-left:44px}
+.sl ul{margin:8px 0 0;padding-left:1.05em}
+.sl li{margin:4px 0;padding-left:2px}
+.sl li::marker{color:var(--acc);font-size:.9em}
+.sl li ul{margin:2px 0 4px;padding-left:1.1em}
+.sl li li{font-size:15px;color:color-mix(in srgb,var(--ink) 86%,var(--ink2))}
+.sl li li::marker{content:"– "}
+.sl.done .sl-b{display:none}
+.notes-open .sl.done .sl-b{display:block}
+.sl.done h3{color:var(--ink2)}
+.reveal{font-size:12.5px;font-weight:700;color:var(--ink2);text-decoration:underline;text-underline-offset:3px;margin-top:10px;display:none}
+.hideall .reveal,.half .reveal{display:inline-block}
+.tbl{overflow-x:auto;margin:10px 0 2px;-webkit-overflow-scrolling:touch}
+table.t{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.55}
+table.t th,table.t td{border-bottom:1px solid var(--rule2);padding:7px 10px 7px 0;text-align:left;vertical-align:top}
+table.t th{font-size:13px;color:var(--ink2);font-weight:700;border-bottom:1.5px solid var(--ink)}
+table.t td:first-child{font-weight:650;white-space:nowrap}
+.mn{margin-top:12px;border-left:4px solid var(--acc);background:color-mix(in srgb,var(--acc) 7%,var(--paper));border-radius:0 8px 8px 0;padding:9px 12px;font-size:14.5px;line-height:1.55;cursor:default}
+.mn .big{display:block;font-family:var(--disp);font-weight:700;font-size:18px;color:var(--acc);letter-spacing:.02em;line-height:1.35}
+.mn .why{display:block;color:var(--ink2);margin-top:2px}
+.mn .lock{display:none;font-weight:700;color:var(--acc);font-size:14px}
+.hideall .mn:not(.open){cursor:pointer}
+.hideall .mn:not(.open) .big,.hideall .mn:not(.open) .why{display:none}
+.hideall .mn:not(.open) .lock{display:block}
+.nt{margin-top:10px;font-size:13.5px;color:var(--ink2);line-height:1.6}
+.nt b{color:var(--ink)}
+@media (max-width:560px){
+  .sl{padding:16px 14px 14px}
+  .sl-h{flex-wrap:wrap;gap:4px 10px}
+  .sl-h h3{flex-basis:calc(100% - 120px)}
+  .sl-b{padding-left:0}
+  .pg{min-width:0;padding-top:4px}
+  .sign{padding:14px 14px 13px;gap:4px 12px}
+  .sign .no{font-size:40px}
+  .sign h2{font-size:19px}
+  .sign .flow{grid-column:1/-1}
+}
+
+/* ---------- flashcards: price tag ---------- */
+.deck{max-width:620px;margin:0 auto}
+.tally{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600;color:var(--ink2);margin:4px 0 10px;flex-wrap:wrap}
+.tally b{color:var(--ink);font-variant-numeric:tabular-nums}
+.tally .dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:0}
+.stack{display:flex;height:6px;border-radius:99px;overflow:hidden;background:var(--rule2);margin-bottom:14px}
+.stack i{height:100%}
+.tag{position:relative;background:var(--paper);border-radius:16px;padding:16px 20px 20px;min-height:300px;display:flex;flex-direction:column;
+  box-shadow:0 0 0 1px var(--rule),0 14px 30px -20px rgba(15,30,25,.45);cursor:pointer;touch-action:pan-y;transition:transform .18s}
+.tag::before{content:"";position:absolute;top:16px;right:18px;width:14px;height:14px;border-radius:50%;background:var(--ground);box-shadow:inset 0 0 0 1.5px var(--rule)}
+.tag-h{display:flex;align-items:baseline;gap:8px;padding-right:28px;font-size:13px;color:var(--ink2);font-weight:600;line-height:1.4;flex-wrap:wrap}
+.tag-h .no{font-family:var(--disp);font-weight:700;color:var(--acc);font-size:15px}
+.tag-h .kind{color:var(--acc)}
+.tag-q{margin:16px 0 0;font-size:20px;line-height:1.55;font-weight:800;letter-spacing:-.015em}
+.tag-q .gap{display:inline-block;min-width:3.2em;height:1.05em;vertical-align:-.15em;background:var(--stk);border-radius:3px;box-shadow:inset 0 -2px 0 var(--stk-edge);margin:0 2px}
+.tag textarea{margin-top:16px;width:100%;min-height:48px;border:1.5px dashed var(--rule);border-radius:10px;background:transparent;padding:9px 11px;font:inherit;font-size:15px;color:var(--ink);resize:vertical}
+.tag textarea:focus{outline:none;border-color:var(--ink2);border-style:solid}
+.tag-a{display:none;margin-top:18px;padding-top:16px;border-top:2px dashed var(--rule);font-size:16.5px;line-height:1.65}
+.tag.flip .tag-a{display:block;animation:drop .25s ease-out}
+@keyframes drop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.tag-tip{margin-top:auto;padding-top:18px;font-size:13px;color:var(--ink2);font-weight:600}
+.tag.flip .tag-tip{display:none}
+.tag.nudge-r{transform:translateX(14px) rotate(1deg)} .tag.nudge-l{transform:translateX(-14px) rotate(-1deg)}
+.rate{position:sticky;bottom:calc(var(--navh) + var(--safe) + 10px);display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;z-index:5}
+@media (min-width:900px){ .rate{bottom:16px} }
+.rate button{min-height:56px;border-radius:12px;background:var(--paper);font-weight:800;font-size:15.5px;box-shadow:inset 0 0 0 1.5px currentColor,0 6px 16px -10px rgba(0,0,0,.4);line-height:1.2}
+.rate button small{display:block;font-size:11.5px;font-weight:600;color:var(--ink2);margin-top:2px}
+.rate .r0{color:var(--no)} .rate .r1{color:var(--meh)} .rate .r2{color:var(--ok)}
+.rate button:disabled{opacity:.35;cursor:default;box-shadow:inset 0 0 0 1.5px currentColor}
+.rate button:not(:disabled):active{background:currentColor}
+.endcard{background:var(--paper);border-radius:16px;box-shadow:0 0 0 1px var(--rule);padding:34px 22px;text-align:center}
+.endcard p{margin:0 0 16px;font-weight:700;font-size:17px}
+
+/* ---------- quiz ---------- */
+.qbox{max-width:680px;margin:0 auto}
+.qhead{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:700;color:var(--ink2);margin:6px 0 10px}
+.qhead .bar{flex:1;height:5px;background:var(--rule2);border-radius:99px;overflow:hidden}
+.qhead .bar i{display:block;height:100%;background:var(--ink)}
+.qcard{background:var(--paper);border-radius:16px;box-shadow:0 0 0 1px var(--rule);padding:18px 18px 16px}
+.qcard .from{font-size:13px;font-weight:700;color:var(--acc)}
+.qcard h3{font-size:19px;line-height:1.5;margin:6px 0 14px;font-weight:800;letter-spacing:-.015em}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;min-height:54px;padding:13px 14px;margin:8px 0;border-radius:12px;
+  background:var(--ground);box-shadow:inset 0 0 0 1.5px transparent;font-size:15.5px;line-height:1.5;font-weight:600}
+.opt .n{flex:0 0 24px;height:24px;border-radius:6px;background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--rule);font-family:var(--disp);font-size:13px;display:grid;place-items:center;margin-top:1px}
+@media (hover:hover){ .opt:not(:disabled):hover{box-shadow:inset 0 0 0 1.5px var(--ink2)} }
+.opt.ok{background:color-mix(in srgb,var(--ok) 13%,var(--paper));box-shadow:inset 0 0 0 2px var(--ok)}
+.opt.ok .n{background:var(--ok);color:#fff;box-shadow:none}
+.opt.no{background:color-mix(in srgb,var(--no) 10%,var(--paper));box-shadow:inset 0 0 0 2px var(--no)}
+.opt.no .n{background:var(--no);color:#fff;box-shadow:none}
+.opt:disabled{cursor:default;color:var(--ink)}
+.opt.dim{opacity:.5}
+.verdict{margin-top:12px;font-size:15px;line-height:1.6;display:none}
+.verdict.on{display:block}
+.verdict b.y{color:var(--ok)} .verdict b.x{color:var(--no)}
+.qfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.btn{min-height:48px;padding:0 20px;border-radius:12px;background:var(--ink);color:var(--paper);font-weight:800;font-size:15.5px}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--rule)}
+.qfoot .btn{flex:0 0 auto}
+.result{background:var(--paper);border-radius:16px;box-shadow:0 0 0 1px var(--rule);padding:22px 18px}
+.result .score{font-family:var(--disp);font-weight:700;font-size:40px;line-height:1.1}
+.result .score small{font-size:18px;color:var(--ink2);font-weight:500}
+.result p{color:var(--ink2);margin:6px 0 16px}
+.miss{border-top:1px solid var(--rule2);padding:12px 0;font-size:15px}
+.miss .a{color:var(--ok);font-weight:700}
+.miss .e{color:var(--ink2);font-size:14px}
+.row-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+
+/* ---------- mnemonics ---------- */
+.mlist{background:var(--paper);border-radius:0 0 12px 12px;box-shadow:0 0 0 1px var(--rule);margin-bottom:26px}
+.mrow{display:block;width:100%;text-align:left;padding:14px 16px;border-top:1px solid var(--rule2)}
+.mrow:first-child{border-top:0}
+.mrow .big{font-family:var(--disp);font-weight:700;font-size:19px;color:var(--acc);letter-spacing:.02em;line-height:1.35}
+.mrow .why{display:block;margin-top:4px;font-size:14.5px;line-height:1.55}
+.mrow .src{display:block;margin-top:4px;font-size:12.5px;color:var(--ink2)}
+.minisign{background:var(--acc);color:#fff;border-radius:12px 12px 0 0;padding:10px 16px;font-family:var(--disp);font-weight:700;font-size:16px;display:flex;gap:10px;align-items:baseline}
+.minisign .no{font-size:22px}
+@media (prefers-color-scheme: dark){ .minisign{color:#14171A} }
+
+/* ---------- numbers: price labels ---------- */
+.prices{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:10px 0 26px}
+.price{position:relative;display:block;width:100%;text-align:left;background:var(--paper);border-radius:12px;padding:12px 14px 13px;box-shadow:0 0 0 1px var(--rule);border-top:5px solid var(--acc)}
+.price::before{content:"";position:absolute;top:10px;right:12px;width:10px;height:10px;border-radius:50%;background:var(--ground);box-shadow:inset 0 0 0 1.5px var(--rule)}
+.price .l{display:block;font-size:13.5px;line-height:1.45;color:var(--ink2);font-weight:600;padding-right:18px}
+.price .v{display:block;margin-top:8px;font-family:var(--disp);font-weight:700;font-size:21px;line-height:1.3;letter-spacing:-.01em}
+.price .v .k:not(.hide),.price .v .k.show{background:none;font-weight:700}
+.sec{display:flex;align-items:baseline;gap:10px;margin:20px 0 4px;font-family:var(--disp);font-weight:700;font-size:17px}
+.sec .no{color:var(--acc);font-size:22px}
+
+/* ---------- typos ---------- */
+.tlist{background:var(--paper);border-radius:12px;box-shadow:0 0 0 1px var(--rule);margin:8px 0 20px}
+.trow{padding:12px 16px;border-top:1px solid var(--rule2);font-size:15px;line-height:1.6}
+.trow:first-child{border-top:0}
+.trow .p{font-family:var(--disp);font-weight:500;font-size:12.5px;color:var(--acc);margin-right:8px}
+.trow del{color:var(--no);text-decoration-thickness:1.5px}
+.trow ins{text-decoration:none;font-weight:800;background:linear-gradient(transparent 60%,color-mix(in srgb,var(--stk) 55%,transparent) 60%)}
+.trow .w{display:block;font-size:13px;color:var(--ink2)}
+.foot{color:var(--ink2);font-size:12.5px;text-align:center;margin:36px 0 0}
+
+@media (prefers-reduced-motion: reduce){ *,*::before,*::after{animation:none!important;transition:none!important} }
+@media print{ .app,.aisles,.botnav,.tools,.lede{display:none!important} .view{display:none!important} #v-notes{display:block!important} .hideall .k{color:inherit!important;background:none!important} .sl{break-inside:avoid} body{padding:0} }
+</style>
+</head>
+<body>
+<header class="app">
+  <div class="wrap">
+    <div class="logo">유통서비스경제론<small>기말 암기장</small></div>
+    <nav class="toptabs" aria-label="보기">
+      <button data-v="notes">요약노트</button>
+      <button data-v="cards">카드</button>
+      <button data-v="quiz">퀴즈</button>
+      <button data-v="mn">두문자</button>
+      <button data-v="nums">숫자</button>
+    </nav>
+    <button class="typo-btn" data-v="typo" id="typoBtn">오타 수정</button>
+  </div>
+  <div class="meter" title="외운 슬라이드 비율"><i id="meter"></i></div>
+</header>
+
+<div class="aisles" id="aisles" role="group" aria-label="강의 선택"></div>
+
+<main class="wrap">
+  <!-- 요약노트 -->
+  <section class="view" id="v-notes" aria-label="요약노트">
+    <div class="tools">
+      <span><span class="seg-l">가리기</span>
+        <span class="seg" id="hideSeg"><button data-h="none">없음</button><button data-h="half">절반</button><button data-h="all">전부</button></span></span>
+      <label class="sw"><input type="checkbox" id="openDone"> 외운 슬라이드도 펼치기</label>
+      <input class="search" id="search" type="search" placeholder="키워드 찾기 (예: 리니언시)" enterkeyhint="search">
+    </div>
+    <p class="lede" id="notesLede"></p>
+    <div id="notes"></div>
+  </section>
+
+  <!-- 카드 -->
+  <section class="view" id="v-cards" aria-label="플래시카드">
+    <div class="tools">
+      <span class="seg" id="cardSeg"><button data-ft="all">전부</button><button data-ft="list">목록 외우기</button><button data-ft="cloze">빈칸 채우기</button></span>
+      <label class="sw"><input type="checkbox" id="skipKnown"> 두 번 맞힌 카드 빼기</label>
+    </div>
+    <p class="lede">답을 먼저 떠올린 다음 카드를 눌러 확인하세요. 모른다고 한 카드는 몇 장 뒤에 다시 나옵니다.
+      <span class="touch-only">답을 본 뒤 오른쪽으로 밀면 ‘알아’, 왼쪽으로 밀면 ‘몰라’입니다.</span>
+      <span class="keys"><kbd>Space</kbd> 뒤집기, <kbd>1</kbd> 몰라, <kbd>2</kbd> 애매, <kbd>3</kbd> 알아.</span></p>
+    <div class="deck" id="deck"></div>
+  </section>
+
+  <!-- 퀴즈 -->
+  <section class="view" id="v-quiz" aria-label="객관식 퀴즈">
+    <p class="lede">문제와 보기 순서가 매번 섞입니다. 끝나면 틀린 문제만 다시 풀 수 있습니다.<span class="keys"> <kbd>1</kbd>–<kbd>4</kbd>로 고르고 <kbd>Enter</kbd>로 넘어갑니다.</span></p>
+    <div class="qbox" id="quiz"></div>
+  </section>
+
+  <!-- 두문자 -->
+  <section class="view" id="v-mn" aria-label="두문자 모음">
+    <p class="lede">앞글자를 보고 원래 항목을 소리 내어 풀어 본 다음, 노란 스티커를 눌러 맞는지 확인하세요.</p>
+    <div id="mnlist"></div>
+  </section>
+
+  <!-- 숫자 -->
+  <section class="view" id="v-nums" aria-label="숫자와 연도">
+    <div class="tools"><label class="sw"><input type="checkbox" id="numHide" checked> 숫자 가리기</label></div>
+    <div id="numlist"></div>
+  </section>
+
+  <!-- 오타 -->
+  <section class="view" id="v-typo" aria-label="오타 수정 목록">
+    <p class="lede">노트·카드·퀴즈에는 고친 표기를 넣었습니다. 숫자나 주장은 시험이 슬라이드 기준이라 그대로 두었고, 사실과 다를 수 있는 곳만 맨 아래에 따로 적었습니다.</p>
+    <div id="typolist"></div>
+  </section>
+
+  <p class="foot">외운 표시와 카드 기록은 이 기기의 브라우저에만 저장됩니다.</p>
+</main>
+
+<nav class="botnav" aria-label="보기">
+  <button data-v="notes"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4"/></svg>노트</button>
+  <button data-v="cards"><svg viewBox="0 0 24 24"><path d="M4 8.5h12.5v11H4z"/><path d="M7.5 5h12.5v11"/></svg>카드</button>
+  <button data-v="quiz"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m8.3 12.2 2.6 2.6 4.9-5.3"/></svg>퀴즈</button>
+  <button data-v="mn"><svg viewBox="0 0 24 24"><path d="M3.5 5.5h9l8 8-7 7-8-8z"/><circle cx="8.5" cy="10" r="1.4"/></svg>두문자</button>
+  <button data-v="nums"><svg viewBox="0 0 24 24"><path d="M9.5 4 7.5 20M16.5 4l-2 16M4.5 9h16M3.5 15h16"/></svg>숫자</button>
+</nav>
+
+<script>
+/* =========================================================
+   DATA  —  [[키워드]] 는 형광펜/빈칸 처리됨
+   b: 항목. 문자열 또는 ["상위", ["하위1","하위2"]]
+   m: 두문자(암기법)  n: 보충(슬라이드 외)  c: 목록형 플래시카드 [질문, 답]
+   ========================================================= */
+const CH = [
+{ id:1, short:"① 공정거래정책", title:"공정성장과 공정거래정책 (유통·중소기업 중심)",
+  story:"공정성장 개념 → 공정위(역할·조직·사건처리) → 소관 법률 → 유통법이 생긴 이유 → 위반 유형별 사례 → 중소기업 관점 과제 → 기대",
+  S:[
+  {p:"2", t:"시작하며: 공정성장이란",
+   b:["공정성장: 성장 혜택이 [[사회 전반으로 확산]]되는 성장",
+      "단순한 성장이 아닌 성장의 [[질]]과 [[공평성]]을 추구하는 경제 방향",
+      ["공정거래정책의 목표 3가지", ["[[공정한 시장질서 유지]]","[[공정한 경쟁 촉진]]","[[소비자 보호]]"]],
+      ["공정성장과 중소기업", ["[[고용과 경제의 핵심]]이나 [[불공정 구조에 취약]]","공정성장을 통해 중소기업이 [[불이익을 받지 않도록]] 함"]]],
+   m:["질서·경쟁·소비자","공정거래정책 목표 = 시장질서 유지 / 경쟁 촉진 / 소비자 보호"],
+   c:[["공정성장의 정의 2가지?","① 성장 혜택이 사회 전반으로 확산되는 성장\n② 단순 성장이 아닌 성장의 질과 공평성을 추구하는 경제 방향"],
+      ["공정거래정책의 목표 3가지?","공정한 시장질서 유지 / 공정한 경쟁 촉진 / 소비자 보호"],
+      ["중소기업이 공정성장에서 중요한 이유? (특징 2)","고용과 경제의 핵심이지만, 불공정 구조에 취약 → 불이익 받지 않도록 해야 함"]]},
+  {p:"3", t:"공정거래정책의 주요 내용 (6)",
+   b:["[[지배구조]]의 공정성","[[시장지배적 지위 남용]] 규제","[[담합 및 카르텔]] 방지","[[하도급 및 가맹·유통]] 거래의 공정화","[[납품단가 연동제]] 제도화","[[소비자 권익 보호]] 및 [[디지털 공정경쟁]]"],
+   m:["지·시·담·하·납·소","지배구조 → 시지남용 → 담합 → 하도급·가맹·유통 → 납품단가 연동제 → 소비자·디지털"],
+   c:[["공정거래정책의 주요 내용 6가지?","지배구조의 공정성 / 시장지배적 지위 남용 규제 / 담합·카르텔 방지 / 하도급·가맹·유통 거래 공정화 / 납품단가 연동제 제도화 / 소비자 권익 보호 및 디지털 공정경쟁"]]},
+  {p:"4", t:"공정거래위원회의 역할 (3)",
+   b:["시장 [[심판자]] : [[불공정 행위 규제]]","상생 [[촉진자]] : [[대·중소기업 협력 생태계]] 조성","국제 [[협력자]] : [[글로벌 경쟁질서]] 대응"],
+   m:["심판·촉진·협력","시장(심판자) / 상생(촉진자) / 국제(협력자)"],
+   c:[["공정위의 역할 3가지와 각 내용?","시장 심판자 – 불공정 행위 규제\n상생 촉진자 – 대·중소기업 협력 생태계 조성\n국제 협력자 – 글로벌 경쟁질서 대응"]]},
+  {p:"5", t:"공정위 조직과 회의 운영",
+   b:["[[9명]] 위원의 [[합의제]]로 운영되는 ‘위원회’ + [[2개의 사무처(조사 & 정책)]]",
+      "사무처(조사) = 본부 + [[5개 지방사무소]] (서울·부산·광주·대전·대구)",
+      "위원 구성: 위원장 [[1]], 부위원장 [[1]], 상임위원 [[3]], 비상임위원 [[4]] = 총 9인",
+      ["[[전원회의]]", ["[[위원장]]이 주재, [[재적위원 과반수 찬성]]으로 의결","심의·의결 대상: 법령·규칙·고시·지침의 제·개정, 해석변경, [[이의신청사건]], [[경제적 파급효과가 중대한 사항]]","[[매주 수요일]] 개최 (당일 심판하고 당일 합의)"]],
+      ["[[소회의]]", ["[[상임위원 1인(주심)]]을 포함한 위원 [[3인]]으로 구성, [[상임위원]]이 주재","[[일반사건]]과 전원회의에서 위임한 사항","구성원 [[전원출석]]과 [[전원찬성]]으로 의결","원칙적으로 [[매주 금요일]] 개최"]]],
+   m:["1·1·3·4 / 수전금소","위원 9명 = 위원장1·부위원장1·상임3·비상임4 · 수(요일)=전원회의, 금(요일)=소회의 · 지방사무소 ‘서부광대대’"],
+   c:[["공정위 위원 9인의 구성?","위원장 1 + 부위원장 1 + 상임위원 3 + 비상임위원 4 = 9인 (합의제)"],
+      ["공정위 사무처 2개와 지방사무소 5곳?","사무처: 조사, 정책\n지방사무소(조사): 서울·부산·광주·대전·대구"],
+      ["전원회의: 주재자 / 의결 요건 / 개최일 / 다루는 사항?","위원장 주재 / 재적위원 과반수 찬성 / 매주 수요일(당일 심판·당일 합의) / 법령·규칙·고시·지침 제·개정, 해석변경, 이의신청사건, 경제적 파급효과 중대 사항"],
+      ["소회의: 구성 / 주재자 / 의결 요건 / 개최일?","상임위원 1인(주심) 포함 3인 / 상임위원 주재 / 전원출석·전원찬성 / 원칙적으로 매주 금요일 (일반사건 + 전원회의 위임사항)"]]},
+  {p:"6", t:"사건 접수와 처리",
+   b:["사건접수: [[신고]]와 [[직권조사]]",
+      "법위반 빈도(대체로): [[하도급법]] > [[소비자보호관련법]] > [[공정거래법]] > [[가맹사업법]]",
+      ["처리결과", ["[[경고]]","[[시정명령]]: [[행위금지명령]], 피해자에게 [[피해금 지급명령]], [[통지명령]], [[공표명령]]","[[과징금]]","[[고발]] (법인, 개인)","[[과태료]] 부과"]]],
+   m:["하소공가 / 경시과고과","위반 많은 순 = 하도급 > 소비자 > 공정거래 > 가맹 · 처리 = 경고·시정명령·과징금·고발·과태료 · 시정명령 4종 = 금지·지급·통지·공표"],
+   c:[["공정위 사건접수 경로 2가지?","신고, 직권조사"],
+      ["공정거래 법위반이 많은 순서 (4개)?","하도급법 > 소비자보호관련법 > 공정거래법 > 가맹사업법"],
+      ["공정거래 사건 처리결과 5종류?","경고 / 시정명령 / 과징금 / 고발(법인·개인) / 과태료"],
+      ["시정명령의 4종류?","행위금지명령 / 피해금 지급명령 / 통지명령 / 공표명령"]]},
+  {p:"7–8", t:"공정위 소관 주요 법률",
+   tbl:[["구분","법률명(약칭)","주요 내용"],
+     ["경쟁정책","독점규제 및 공정거래에 관한 법률 ([[공정거래법]])","[[시장지배적 지위 남용]], [[담합]], [[불공정거래행위]] 규제, [[기업결합 심사]]"],
+     ["거래 공정화","하도급거래 공정화에 관한 법률 ([[하도급법]])","[[원사업자]]의 불공정 하도급 거래 규제"],
+     ["거래 공정화","대규모유통업에서의 거래 공정화에 관한 법률 ([[대규모유통업법]])","[[대형마트, 백화점]] 등의 불공정 거래행위 규제"],
+     ["거래 공정화","대리점거래의 공정화에 관한 법률 ([[대리점법]])","[[본사-대리점]] 간 불공정 거래행위 규제"],
+     ["거래 공정화","가맹사업거래의 공정화에 관한 법률 ([[가맹사업법]])","[[가맹본부-가맹점]] 간 불공정 거래행위 규제"],
+     ["거래 공정화","표시·광고의 공정화에 관한 법률 ([[표시광고법]])","[[허위·과장·비방·기만적]] 광고 규제"],
+     ["소비자 보호","[[소비자기본법]]","소비자 권익 보호 [[기본 법률]]"],
+     ["소비자 보호","전자상거래 등에서의 소비자보호에 관한 법률 ([[전자상거래법]])","[[온라인 거래]]에서 소비자 권익 보호"],
+     ["소비자 보호","할부거래에 관한 법률 ([[할부거래법]])","방문판매, 다단계, [[선불·후불식 할부거래]] 규제"],
+     ["약관","약관의 규제에 관한 법률 ([[약관법]])","[[불공정 약관]] 심사 및 시정"]],
+   m:["경1 · 거5 · 소3 · 약1","경쟁정책 1(공정거래법) / 거래공정화 5(하·대규모·대리점·가맹·표시광고) / 소비자보호 3(소비자기본·전자상거래·할부) / 약관 1"],
+   c:[["공정위 소관 ‘거래 공정화’ 법률 5개?","하도급법 / 대규모유통업법 / 대리점법 / 가맹사업법 / 표시광고법"],
+      ["공정거래법(독점규제법)의 주요 내용 4가지?","시장지배적 지위 남용, 담합, 불공정거래행위 규제, 기업결합 심사"],
+      ["공정위 소관 ‘소비자 보호’ 법률 3개와 약관 관련 법?","소비자기본법 / 전자상거래법 / 할부거래법 + 약관법(불공정 약관 심사·시정)"],
+      ["표시광고법이 규제하는 광고 4종류?","허위 · 과장 · 비방 · 기만적 광고"]]},
+  {p:"9", t:"공정거래에서의 유통법: 왜 생겼나",
+   b:["유통산업 거래상 발생하는 [[불공정거래를 근절]]하고 [[공정거래질서를 구축]]하기 위한 유통 관련법",
+      "주관부처: [[공정거래위원회]]",
+      "특징: 공정거래 법들 중 대부분 [[90년대 이후]]에 제정",
+      "이유: [[1996년 유통시장 전면 개방]] 이후 유통기업들이 [[규모화 경쟁]] → 거래상 힘의 균형이 [[제조업에서 유통업으로]] 이동 → 유통과정의 불공정거래를 막기 위해 제정"],
+   m:["96 개방 → 규모화 → 힘이 유통으로","제조업 우위 → 유통업 우위로 바뀌면서 유통법이 필요해짐"],
+   c:[["공정거래 유통법들이 90년대 이후 제정된 이유?","1996년 유통시장 전면 개방 → 유통기업 규모화 경쟁 → 거래상 힘의 균형이 제조업에서 유통업으로 이동 → 유통과정의 불공정거래 방지 필요"]]},
+  {p:"10", t:"공정거래와 관련된 유통법 8개",
+   b:["[[공정거래법]]: 유통을 포함한 [[거래 전반]]의 불공정 규제",
+      ["공정거래법의 목적(조문 흐름)", ["사업자의 [[시장지배적지위(시지)의 남용]]과 [[과도한 경제력의 집중]]을 방지","[[부당한 공동행위]] 및 [[불공정거래행위]]를 규제","→ [[공정하고 자유로운 경쟁]]을 촉진","→ [[창의적인 기업활동]] 조성 + [[소비자 보호]] + [[국민경제의 균형 있는 발전]] 도모"]],
+      "[[대규모유통업법]]: 대규모유통업체와 [[공급업체(납품 및 입점)]]의 거래상 공정화",
+      "[[가맹사업법]]: [[가맹본부와 가맹점]]의 거래상 공정화",
+      "[[대리점법]]: [[제조업체(공급업체)와 대리점]]의 거래 공정화",
+      "[[소비자기본법]]: 소비자보호 목적",
+      "[[전자상거래법]]: [[전자상거래]]에 의한 소비자 보호",
+      "[[방문판매법]]: [[방문판매업체]]의 불공정거래 행위로부터 소비자 보호",
+      "[[표시광고법]]: [[부당한 표시 광고]]에 의한 소비자 불이익으로부터 소비자 보호"],
+   m:["방지 → 규제 → 촉진 → 조성·보호·발전","공정거래법 목적: 시지남용·경제력집중 ‘방지’ → 공동행위·불공정거래 ‘규제’ → 경쟁 ‘촉진’ → 기업활동·소비자·국민경제"],
+   c:[["공정거래법의 목적 조문을 흐름대로?","시지 남용과 과도한 경제력 집중 방지 + 부당한 공동행위·불공정거래행위 규제 → 공정하고 자유로운 경쟁 촉진 → 창의적 기업활동 조성, 소비자 보호, 국민경제의 균형 있는 발전 도모"],
+      ["대규모유통업법 / 가맹사업법 / 대리점법은 각각 누구와 누구 사이?","대규모유통업체 ↔ 공급업체(납품·입점) / 가맹본부 ↔ 가맹점 / 제조업체(공급업체) ↔ 대리점"]]},
+  {p:"11", t:"사례 ① 시장지배적지위 남용: 퀄컴",
+   b:["[[퀄컴]](미국, 글로벌 IT기업)의 시장지배적지위남용행위",
+      "[[2017년]] [[1조 300억원]] 과징금",
+      "[[2023.4]] [[대법원]]에서 공정위가 [[최종 승소]] → 제재 최종 확정",
+      "[[공정위 역사상 최고]]의 과징금 규모",
+      "퀄컴은 2007년부터 [[7년간]] 한국시장에서 [[38조원]] 수입 → 여기에 [[2.8%]] 과징금"],
+   m:["1조 300억 = 38조 × 2.8%","2017 부과 → 2023.4 대법원 확정, 역대 최고"],
+   c:[["퀄컴 사건: 위반 유형 / 과징금 / 확정 시점?","시장지배적지위 남용 / 2017년 1조 300억원(공정위 역사상 최고) / 2023.4 대법원 공정위 최종 승소"],
+      ["퀄컴 과징금 산정 근거?","2007년부터 7년간 한국시장 수입 38조원 × 2.8%"]],
+   n:"<b>보충</b> 공정위 의결 자체는 2016년 말이었고 슬라이드는 2017년으로 적고 있습니다. 시험은 슬라이드 기준(2017)으로 쓰는 것이 안전합니다."},
+  {p:"12", t:"사례 ② 부당공동행위(담합)",
+   b:["[[가격]]담합","[[입찰]]담합","[[수량]]담합","[[지역분할]] 담합","[[리니언시(leniency)]] 제도"],
+   m:["가·입·수·지 + 리니언시","가입하면 수지 맞는 리니언시"],
+   c:[["부당공동행위(담합)의 유형 4가지 + 관련 제도?","가격담합 / 입찰담합 / 수량담합 / 지역분할 담합 + 리니언시 제도"]],
+   n:"<b>보충</b> 리니언시 = 담합 사실을 <b>자진신고</b>한 사업자에게 과징금 등을 감면해 주는 제도."},
+  {p:"13", t:"사례 ③ 하도급법 위반",
+   b:["사전에 [[계약서면을 발급하지 않은]] 행위","[[하도급대금]]을 부당하게 결정한 행위","[[위탁내용]]을 부당하게 취소·변경한 행위"],
+   m:["서·대·위","서면 미발급 / 대금 부당결정 / 위탁 부당 취소·변경"],
+   c:[["하도급법 위반 사례 3가지?","사전 계약서면 미발급 / 하도급대금 부당 결정 / 위탁내용 부당 취소·변경"]]},
+  {p:"14", t:"사례 ④ 가맹사업법 위반",
+   b:["예비 가맹점주에 대해 [[예상 수입 허위 제공]] (부당한 정보제공 행위)","[[광고 판촉비]] 부당 강요","[[필수공급품목 확대]]를 통한 가맹점 수익 악화","[[비용 부당 전가]]행위","[[비인기 품목의 강제 주문]] 요구 등"],
+   m:["허·광·필·비·비","허위정보 / 광고판촉비 / 필수품목 / 비용전가 / 비인기품목"],
+   c:[["가맹사업법 위반 사례 5가지?","예상 수입 허위 제공(부당 정보제공) / 광고 판촉비 부당 강요 / 필수공급품목 확대로 수익 악화 / 비용 부당 전가 / 비인기 품목 강제 주문"]]},
+  {p:"15", t:"사례 ⑤ 대규모유통업법 위반",
+   b:["[[우월적 지위]]를 이용한 [[납품단가 인하]]","[[광고 판촉비]] 부당 강요",
+      ["[[비용 부당 전가]]행위", ["[[물류비]], [[반품처리]], 과도한 [[판매장려금]] 요구, [[리뉴얼]]에 따른 인테리어 비용 부당 전가 등"]],
+      "부당한 [[정산시기 연장]]: 법정 정산기한은 과거 [[60일]]에서 최근 [[35일]]로 단축",
+      "납품업체에 대해 부당한 [[인력파견]] 요구 등"],
+   m:["단·광·비·정·인","납품단가 인하 / 광고판촉비 / 비용전가(물·반·장·리) / 정산 연장(60→35일) / 인력파견"],
+   c:[["대규모유통업법 위반 사례 5가지?","우월적 지위 이용 납품단가 인하 / 광고 판촉비 부당 강요 / 비용 부당 전가 / 부당한 정산시기 연장 / 부당한 인력파견 요구"],
+      ["대규모유통업법상 ‘비용 부당 전가’의 예 4가지?","물류비, 반품처리, 과도한 판매장려금 요구, 리뉴얼 인테리어 비용 전가"],
+      ["대규모유통업법 법정 정산기한 변화?","과거 60일 → 최근 35일로 단축"]]},
+  {p:"16", t:"사례 ⑥ 대리점법 위반",
+   b:["구도: [[대기업 제조업체]] vs. [[중소 대리점]]","[[물량 밀어내기]]에 따른 대리점 손실","[[납품가격 부당 인상]]","[[비용 부당 전가]]행위","[[반품 제한]] 등"],
+   m:["밀·인·전·반","밀어내기 / 가격인상 / 비용전가 / 반품제한"],
+   c:[["대리점법 위반 사례 4가지?","물량 밀어내기 / 납품가격 부당 인상 / 비용 부당 전가 / 반품 제한"]],
+   n:"<b>비교 포인트</b> ‘비용 부당 전가’는 가맹·대규모유통·대리점 세 법에 모두 나옴. ‘광고 판촉비 부당 강요’는 가맹·대규모유통 두 곳."},
+  {p:"17", t:"사례 ⑦ 부당한 지원행위",
+   b:["부당한 [[자금]]지원행위","부당한 [[자산]]지원행위","[[부동산 임대차]]를 이용한 지원행위","[[상품용역 거래]]를 통한 지원행위","[[인력제공]]을 통한 지원행위"],
+   m:["자·자·부·상·인","“자자, 부상인(負傷人) 지원하자”"],
+   c:[["부당한 지원행위 5가지?","자금지원 / 자산지원 / 부동산 임대차 이용 / 상품용역 거래 통한 지원 / 인력제공 통한 지원"]]},
+  {p:"18", t:"사례 ⑧ 특수관계인에 대한 부당한 이익 제공",
+   b:["특수관계인 = [[동일인 및 그 친족]]",
+      "[[상당히 유리한 조건]]의 거래 (가격의 경우 [[정상가격]] 대비)",
+      "[[사업기회 제공]] (총수일가의 [[사업기회 유용]])",
+      "합리적 고려나 비교 없는 상당한 규모의 거래 ([[물량몰아주기]])"],
+   m:["유리·기회·몰아주기","유리한 조건 / 사업기회 / 물량몰아주기"],
+   c:[["특수관계인의 정의?","동일인 및 그 친족"],
+      ["특수관계인에 대한 부당이익 제공행위 3가지?","상당히 유리한 조건의 거래(정상가격 대비) / 사업기회 제공(총수일가 사업기회 유용) / 합리적 고려·비교 없는 상당한 규모의 거래(물량몰아주기)"]]},
+  {p:"19", t:"주요 과제 ① (중소유통 & 중소기업 중심)",
+   b:[["[[디지털 시장 대응]]: 플랫폼 독점 완화", ["온라인 플랫폼 [[독과점 폐해 방지]]","온라인 플랫폼 [[입점 소상공인]]의 불공정 피해 방지"]],
+      "[[공급망 공정화]]: [[납품단가 연동제]] 정착",
+      "[[기술 보호]]: [[기술 탈취]] 근절, [[지식재산권]] 보호",
+      "[[소상공인 거래 공정화]]: 프랜차이즈 / 온라인 플랫폼 등",
+      "[[정책 일관성]]: [[규제 안정성]] + [[중소기업 친화 제도]]",
+      ["[[공동행위]]와 관련된 개선", ["[[리니언시 제도]] 개선","중소기업의 [[대항 카르텔]] 문제 개선"]]],
+   m:["디·공·기·소·정·공","디지털 / 공급망 / 기술 / 소상공인 / 정책일관성 / 공동행위"],
+   c:[["공정거래정책의 주요 과제 6가지 (중소유통·중소기업 중심)?","디지털 시장 대응(플랫폼 독점 완화) / 공급망 공정화(납품단가 연동제 정착) / 기술 보호 / 소상공인 거래 공정화 / 정책 일관성 / 공동행위 관련 개선(리니언시, 대항 카르텔)"],
+      ["공동행위와 관련된 개선 과제 2가지?","리니언시 제도 개선 / 중소기업의 대항 카르텔 문제 개선"]]},
+  {p:"20", t:"주요 과제 ② 중소기업 법적 방어권 등",
+   b:[["중소기업의 공정거래 [[법적 방어권]] 지원", ["피심인이 영세한 중소기업이면 [[국선대리인 제도]] 채택","[[중소기업 신고자]]에 대한 [[변호 서비스]] 지원"]],
+      "[[중소기업중앙회]] 등 중소기업 단체 대상 정기적 공정거래 정책·법률 [[교육]] 지원 (협력체제 구축)",
+      "불공정 피해 중소기업(특히 [[하도급]])에 대해 [[피해 보상이 제재와 함께]] 이루어지도록 하는 [[적극적 행정]] 도입",
+      "[[동의의결 제도]]: 신청 당사자에게 [[사회적책임 사업]]을 맡기지 말고 [[피해자 구제와 상생기금]]으로 징수하는 방안 필요"],
+   m:["국선·변호·교육·보상·동의의결","방어권(국선대리인·변호) / 단체 교육 / 피해보상+제재 / 동의의결은 상생기금으로"],
+   c:[["영세 중소기업이 피심인일 때 도입하자는 제도?","국선대리인 제도 (최소한의 법적 방어권 제공)"],
+      ["동의의결 제도의 개선 방향?","신청 당사자에게 사회적책임 사업을 맡기지 말고, 피해자 구제와 상생기금으로 징수"],
+      ["하도급 피해 중소기업을 위한 ‘적극적 행정’이란?","피심인의 피해 보상이 제재와 함께 이루어지도록 하여 중소기업의 경제적 피해를 줄이는 것"]],
+   n:"<b>보충</b> 동의의결 = 법 위반 혐의 사업자가 스스로 시정방안을 내고 공정위가 이를 받아들이면 위법 판단 없이 사건을 끝내는 제도."},
+  {p:"21", t:"공정성장과 공정거래정책에 거는 기대",
+   b:["공정성장은 [[소상공인 및 중소기업 성장의 기반]] 보장",
+      "공정위는 [[규제자]]에서 [[불공정 예방자]]와 [[상생 촉진자]]로 역할 확대 필요",
+      "강력한 [[불공정 규제]] + [[혁신·상생 지원]] 정책 병행",
+      "[[공정과 신뢰]] 기반의 [[지속가능 성장]]"],
+   m:["규제자 → 예방자 + 촉진자","공정위 역할 변화 방향"],
+   c:[["공정위 역할은 무엇에서 무엇으로 확대되어야 하나?","규제자 → 불공정 예방자 + 상생 촉진자"]]}
+  ]},
+
+{ id:2, short:"② 온라인 플랫폼", title:"온라인 플랫폼 국내외 이슈",
+  story:"육성 vs 규제 질문 → 한국 이슈(카카오·자사우대·배달·규제법안·쿠팡) → 미국(GAFA·반독점) → EU(DMA·DSA·애플) → 미·한 비교 → 규제 필요성 토론",
+  S:[
+  {p:"2", t:"온라인 플랫폼, 육성 vs. 규제?", essay:true,
+   b:["온라인 플랫폼이 [[급성장]]과 함께 [[시장의 중심]]이 되고 있다",
+      "[[4차산업혁명]]의 대표적인 혁신사례 → [[시장에 맡겨야]] 하나, [[독과점화를 막기 위해 규제]]가 필요한가?",
+      "이미 [[독과점화]] 되었나? 그 [[독과점의 폐해]]가 나타나고 있는가?",
+      "온라인 플랫폼에 대한 [[해외 동향과 시사점]]은?"],
+   c:[["온라인 플랫폼 강의의 핵심 질문 4가지?","① 4차산업혁명 혁신사례 – 시장에 맡길까, 독과점 막기 위해 규제할까? ② 이미 독과점화 되었나? ③ 독과점 폐해가 나타나는가? ④ 해외 동향과 시사점은?"]]},
+  {p:"3", t:"한국 ① 카카오 논란 · 경쟁 이슈 · 기만 광고",
+   b:[["[[카카오]] 관련 논란", ["카카오택시: [[스마트호출 차별]]","[[골목상권 진출]] 및 [[문어발식 경영]]: 네일샵, 미용실, 꽃배달 등","계열사 [[115개]] (2025년 5월 기준, 공정위) cf. 삼성 [[60여개]]"]],
+      ["경쟁 이슈", ["[[자사우대]]: [[네이버 검색]]에서의 자사 우대 (→ [[AI 알고리즘에 대한 불신]] 증대)","[[경쟁배제]]: 메이저 플랫폼 사업자가 이용 사업자의 [[타사 플랫폼 사용 금지]] 강제","[[합병]]: [[배달플랫폼 합병]], [[신세계SSG + 이베이]], [[알리 + G마켓]] 등"]],
+      ["온라인 플랫폼 [[소비자 기만성 광고]]: [[전자상거래 소비자보호법]] 위반", ["[[숙박앱]] 검색 추천에서 [[추천을 가장한 광고]] → 광고는 소비자에게 [[광고임을 알려야]] 한다"]]],
+   m:["카카오 / 자·경·합 / 숙박앱","경쟁 이슈 = 자사우대(네이버) · 경쟁배제 · 합병(배달·SSG+이베이·알리+G마켓)"],
+   c:[["카카오 관련 논란 2가지?","카카오택시 스마트호출 차별 / 골목상권 진출·문어발식 경영(네일샵·미용실·꽃배달, 계열사 115개 – 2025.5, cf. 삼성 60여개)"],
+      ["한국 플랫폼 경쟁 이슈 3가지와 예시?","자사우대 – 네이버 검색 / 경쟁배제 – 타사 플랫폼 사용 금지 강제 / 합병 – 배달플랫폼, 신세계SSG+이베이, 알리+G마켓"],
+      ["숙박앱의 ‘추천을 가장한 광고’는 어떤 문제?","소비자 기만성 광고 → 전자상거래 소비자보호법 위반 (광고임을 알려야 함)"]]},
+  {p:"4", t:"한국 ② 입점업체 갈등 · 플랫폼 노동 · 규제 법안",
+   b:[["플랫폼과 [[입점 소상공인+중소기업]]의 갈등", ["예: 배달플랫폼 – [[수수료 인상]], [[배달비용 전가]], [[광고비 인상]] 등","미국과 비교: 미국은 배달플랫폼 이용 비용을 [[소비자가 부담]] → 플랫폼–입점업체 갈등 크지 않음 (이용가격 약 [[30%]] 더 비쌈)"]],
+      "[[플랫폼 노동자]] 보호: [[특고]](특수고용직: 배달기사 등)",
+      ["온라인 플랫폼 관련 규제", ["온라인 플랫폼 규제 법안은 여러 개가 [[발의되어 계류 중]]","일명 [[구글갑질방지법]](= [[인앱결제강제금지법]]): [[전기통신사업법]] 개정 ([[2021.8]])","[[트럼프정부]]의 통상압력: [[비관세장벽]] 철폐 요구 → 플랫폼 규제법안을 비관세장벽으로 규정·압박"]]],
+   m:["수·배·광 / 미국은 소비자가 30% 더","배달플랫폼 갈등 = 수수료↑·배달비 전가·광고비↑"],
+   c:[["배달플랫폼과 입점 소상공인 갈등의 내용 3가지?","수수료 인상 / 배달비용 전가 / 광고비 인상"],
+      ["미국에서 배달플랫폼–입점업체 갈등이 크지 않은 이유?","이용 비용을 소비자가 부담 (이용가격이 약 30% 더 비쌈)"],
+      ["구글갑질방지법의 다른 이름과 근거 법 개정 시점?","인앱결제강제금지법 / 전기통신사업법 개정(2021.8)"],
+      ["트럼프정부는 한국의 플랫폼 규제법안을 무엇으로 규정하나?","비관세장벽 (통상압력으로 철폐 요구)"]]},
+  {p:"5", t:"한국 ③ 쿠팡의 독주와 분쟁", essay:true,
+   b:["온라인쇼핑 시장에서의 [[쿠팡의 독주]]와 분쟁","최근의 [[쿠팡 사태]] 문제는 무엇인가?","쿠팡 사태가 [[정부와 시장]]에 주는 시사점?"],
+   n:"<b>주의</b> 슬라이드에는 질문만 있습니다. 수업 시간에 나온 답(쿠팡 사태의 내용·시사점)을 필기에서 꼭 채워 넣으세요. 서술형으로 나오기 좋은 자리입니다.",
+   c:[["쿠팡 관련 슬라이드의 질문 2가지? (서술 대비)","최근 쿠팡 사태의 문제는 무엇인가? / 쿠팡 사태가 정부와 시장에 주는 시사점은? (→ 수업 필기로 답 정리)"]]},
+  {p:"6", t:"미국: GAFA와 반독점",
+   b:["[[GAFA]]로의 [[경제력 집중]]",
+      "미국의 플랫폼 규제 움직임은 [[반독점 중심]]",
+      ["쟁점", ["[[이해상충]]","[[입점업체와의 경쟁]]","[[거래조건·검색노출순위 차별]]: AI 알고리즘 조작? → 각국 규제당국은 [[알고리즘 조작 금지]] 규제 강화 움직임","[[데이터 우위]]","[[킬러 인수합병]]"]],
+      ["플랫폼 분야 경쟁법 및 규제: [[아직까지 도입되진 않음]]", ["[[미국 하원 플랫폼 반독점 규제법]]: [[2021년 말]] 하원 [[법사위원회 통과]]","[[미국 상원 오픈 앱마켓법]]"]]],
+   m:["이·입·차·데·킬","이해상충 / 입점업체 경쟁 / 차별(알고리즘) / 데이터 우위 / 킬러 M&A"],
+   c:[["미국 플랫폼 경쟁 쟁점 5가지?","이해상충 / 입점업체와의 경쟁 / 거래조건·검색노출순위 차별(AI 알고리즘 조작?) / 데이터 우위 / 킬러 인수합병"],
+      ["미국 플랫폼 규제의 특징과 관련 법안 2개?","반독점 중심, 아직 도입되지 않음 / 하원 플랫폼 반독점 규제법(2021년 말 하원 법사위 통과), 상원 오픈 앱마켓법"]]},
+  {p:"7", t:"유럽연합(EU) 경쟁정책 동향",
+   b:[["[[Digital Markets Act(DMA)]] 발의 ([[2020.12]])", ["[[사전규제]] 강화","[[자사서비스 우대 금지]]","[[데이터 접근 허용]]","플랫폼 [[입점사업자 자율]] 인정","플랫폼 간 [[개인정보 결합 금지]]","플랫폼의 [[투명성]] 강화","특히 [[게이트키퍼(Gatekeeper)]]에 대한 규제 강화"]],
+      "[[Digital Services Act(DSA)]] 발의 ([[2020.12]])",
+      "[[온라인 플랫폼 공정성·투명성 규제]] 제정 ([[2019.7]]) 및 시행 ([[2020.7]])",
+      ["EU의 [[애플]] 불공정행위 조사 및 심사보고서 제출: 애플의 시장지배적 지위 남용", ["[[30%]] 수수료를 부과하는 [[인앱결제방식 강제]]","앱스토어에서 시지를 이용해 자사 음원 스트리밍 앱 [[애플뮤직 우대]]"]]],
+   m:["사·자·데·입·개·투·게","DMA 7개: 사전규제 / 자사우대 금지 / 데이터 접근 / 입점사업자 자율 / 개인정보 결합 금지 / 투명성 / 게이트키퍼"],
+   c:[["EU DMA의 주요 내용 7가지?","사전규제 강화 / 자사서비스 우대 금지 / 데이터 접근 허용 / 입점사업자 자율 인정 / 플랫폼 간 개인정보 결합 금지 / 투명성 강화 / 게이트키퍼 규제 강화"],
+      ["EU 플랫폼 규제 3개와 시점?","DMA 발의 2020.12 / DSA 발의 2020.12 / 온라인 플랫폼 공정성·투명성 규제 제정 2019.7·시행 2020.7"],
+      ["EU가 문제 삼은 애플의 시지남용 2가지?","30% 수수료 인앱결제방식 강제 / 앱스토어에서 자사 애플뮤직 우대"]]},
+  {p:"8", t:"미국과 한국의 플랫폼 비교",
+   b:[["온라인 플랫폼의 [[규모 차이]]", ["[[GAFA]] = Google, Apple, Facebook(Meta), Amazon 시가총액 vs. 네이버, 카카오 시가총액"]]],
+   tbl:[["2024 매출","금액"],["아마존","[[920조원]]"],["애플","[[555.2조원]]"],["구글","[[436.6조원]]"],["메타","[[204.2조원]]"],["쿠팡","[[41.3조원]]"],["네이버","[[10.7조원]]"],["카카오","[[7.9조원]]"]],
+   b2:["시장점유율: 상대적으로 [[미국 높고, 한국 낮다]]?",
+      ["경쟁 압력 비교", ["미국은 주력시장에서 [[경쟁자가 없음]]","한국은 [[유효 경쟁]]이 이루어짐? 유효경쟁이 있는가?"]],
+      ["인수합병시장 비교", ["미국은 잠재적 경쟁자를 인수해 제거하는 [[킬러 인수합병]]으로 [[신규 창업 감소]]?","한국은 [[M&A 저조]]"]]],
+   m:["아애구메 쿠네카","2024 매출 순서: 아마존 > 애플 > 구글 > 메타 > 쿠팡 > 네이버 > 카카오"],
+   c:[["미국 vs 한국 플랫폼 비교 4개 축?","규모(시총·매출) / 시장점유율(미국↑ 한국↓?) / 경쟁 압력(미국 경쟁자 없음, 한국 유효경쟁?) / 인수합병시장(미국 킬러 M&A로 창업 감소?, 한국 M&A 저조)"],
+      ["2024 매출: 쿠팡·네이버·카카오는 각각?","쿠팡 41.3조 / 네이버 10.7조 / 카카오 7.9조"],
+      ["2024 매출: 아마존·애플·구글·메타는 각각?","아마존 920조 / 애플 555.2조 / 구글 436.6조 / 메타 204.2조"]]},
+  {p:"9", t:"규제의 필요성?", essay:true,
+   b:["[[규제 반대]]","[[규제 찬성]]","[[상생협력]]으로 해결 → 상생협력 가능할 것인가? 어떻게 가능할까?"],
+   n:"<b>서술 대비 틀</b> 반대(혁신 위축·한국은 아직 유효경쟁·통상마찰=비관세장벽) / 찬성(자사우대·경쟁배제·입점업체 갈등·킬러 M&A·EU DMA 사례) / 상생협력(수수료·비용 분담 합의 등). 앞 슬라이드 내용을 근거로 쓰면 됩니다.",
+   c:[["플랫폼 규제에 대한 세 가지 입장?","규제 반대 / 규제 찬성 / 상생협력으로 해결 (가능한가? 어떻게?)"]]}
+  ]},
+
+{ id:3, short:"③ 머천다이징", title:"소매 머천다이징 이해",
+  story:"유통은 상품이다 → MD란(Buyer vs MD) → CAT 육성 전략 → CAT 현황 → MD 전략 3단계(개발·구색·가격) → 환경분석·개발방향·Process → 선택매입·SKU 기준 → 판매지침 → 경쟁력 PDS → 사례들",
+  S:[
+  {p:"4", t:"유통은 상품이다",
+   b:["유통의 기본 조건: [[고객]], [[상품]], [[매장]]",
+      "→ “유통은 [[매장]]에서 [[고객]]에게 [[상품]]을 파는 것이다”",
+      "→ “[[좋은 상품]]을 [[합리적 가격]]으로 파는 것이다”",
+      "고객의 목적: “고객은 좋은 상품을 합리적인 가격으로 사기 위해 유통을 찾는다”",
+      "상품은 [[차별화]]가 핵심이다 → “[[THE DIFFERENCE IS VALUE]]”"],
+   m:["고·상·매","유통의 기본 조건 = 고객·상품·매장 / 핵심 = 차별화(The difference is value)"],
+   c:[["유통의 기본 조건 3가지?","고객, 상품, 매장"],["상품의 핵심은? (영문 문구)","차별화 – “THE DIFFERENCE IS VALUE”"]]},
+  {p:"5", t:"머천다이징(Merchandising) = 상품판매기획",
+   b:["머천다이징 = [[상품판매기획]]: [[무엇을 어떻게 팔 것인가]]?",
+      "판매할 상품에 관한 결정, 즉 상품의 [[기능·크기·디자인·포장]] 등의 [[제품 기획]]",
+      "그 상품의 [[판매량]], [[판매시기]] 결정",
+      "[[가격]]에 관한 결정을 포함",
+      "상품 판매기획을 위해서는 [[시장조사]]가 중요"],
+   c:[["머천다이징의 정의와 내용 4가지?","상품판매기획(무엇을 어떻게 팔 것인가) – ① 제품 기획(기능·크기·디자인·포장) ② 판매량·판매시기 결정 ③ 가격 결정 ④ 시장조사가 중요"]]},
+  {p:"6–7", t:"MD(상품기획자)와 Buyer의 차이",
+   b:["MD(머천다이저) = [[판매 상품을 기획하는 자]]","[[소매유통의 꽃은 MD]]이다",
+      "Buyer: 상품을 [[구매하는 자]]",
+      "MD: 바이어 기능을 포함 + [[취급할 상품 결정]] + [[어떻게 팔지]] + [[상품전략·판촉전략·가격전략]]을 수행하는 [[소매 전문가]]",
+      "단어 차이: [[구입하다(BUY)]] vs [[상품화하다(MERCHANDISE)]]",
+      "운영의 차이: [[한국: 바이어]] 중심 vs [[미국(유럽): MD]] 중심",
+      "직무개념의 분화: BUYER = [[선택(CHOICE)]], MD = [[개발(DEVELOPMENT)]]"],
+   m:["바이어=선택·한국 / MD=개발·미국","B-C(Buyer-Choice), M-D(MD-Development)로 짝지어 외우기"],
+   c:[["Buyer와 MD의 직무개념 차이?","Buyer: 선택(CHOICE) – 구입하다(BUY) / MD: 개발(DEVELOPMENT) – 상품화하다(MERCHANDISE)"],
+      ["한국과 미국(유럽)의 운영 차이?","한국은 바이어 중심, 미국(유럽)은 MD 중심"],
+      ["MD가 수행하는 3가지 전략?","상품전략, 판촉전략, 가격전략 (+바이어 기능, 취급 상품 결정, 판매 방법)"]]},
+  {p:"8", t:"CAT(Category) 육성 전략 (7항목)",
+   tbl:[["항목","Contents"],
+     ["[[환경 분석]]","CAT의 속성/고객 및 트렌드 · 시장의 흐름과 구조, 규모"],
+     ["[[상품 개발]] 전략","MD의 [[차별화]]를 어떻게 만들 것인가? → 환경분석, 개발 Process관리, [[PL]], [[해외소싱]]"],
+     ["[[Assortment]] 전략","고객이 찾는 상품을 [[어디까지 구비]]할 것인가? · [[NB, PL, 소싱 상품]]을 어떻게 구성할 것인가?"],
+     ["상품 [[PRICE]] 전략","[[PRICE LINE]]을 어떻게 설정할 것인가? – [[EDLP]], [[KVI]], High-end/Premium, Volume, Save"],
+     ["[[진열·판매·프로모션]] 전략","어떻게 진열하고 홍보하여 판매할 것인가? → [[진열 대장]], [[ISP(In-store Promotion)]] / 마케팅, 프로모션 계획"],
+     ["[[협력사 운영]] 전략","어느 협력사를 전략적으로 육성할 것인가? → [[주력 협력사]] 운영 계획 / [[상생프로그램]]"],
+     ["[[CAT 운영]] 전략","[[매출, 이익, 객수, 재고]] 수준을 어떻게 달성할 것인가?"]],
+   m:["환·개·구·가·진·협·운","환경분석 → 개발 → 구색(Assortment) → 가격 → 진열·판촉 → 협력사 → 운영"],
+   c:[["CAT 육성 전략 7항목?","환경 분석 / 상품 개발 전략 / Assortment 전략 / 상품 PRICE 전략 / 진열·판매·프로모션 전략 / 협력사 운영 전략 / CAT 운영 전략"],
+      ["CAT 운영 전략에서 달성해야 할 4가지 수준?","매출, 이익, 객수, 재고"],
+      ["상품 PRICE 전략의 PRICE LINE 종류 5가지?","EDLP, KVI, High-end/Premium, Volume, Save"]],
+   n:"<b>보충(약어)</b> NB = National Brand(제조사 브랜드) · PL = Private Label(유통업체 자체 브랜드) · EDLP = Every Day Low Price(상시 저가) · KVI = Key Value Item(고객이 가격을 기억·비교하는 핵심 상품) · ISP = In-store Promotion"},
+  {p:"9", t:"CAT 현황 (상품 분류)",
+   b:["상품 분류: [[CAT]] ⇒ [[대분류]] ⇒ [[중분류]] ⇒ [[소분류]] ⇒ [[SKU]]","SKU = [[Stock Keeping Unit]]"],
+   tbl:[["본부","담당","CAT 수","CAT 예"],
+     ["FOOD ([[18]])","신선","[[7]]","과일, 채소, 축산, 수산, 건해산, 올가닉, 양곡"],
+     ["","가공","[[7]]","조미료, 대용식, 과자, 커피음료, 유제품, 주류, 건강"],
+     ["","HMR","[[4]]","HMR, 델리, 반찬, 식음서비스"],
+     ["LIFE STYLE ([[17]])","생활","[[8]]","뷰티케어, 제지, 세제, 인테리어, Bed &amp; Bath, 키친, 애완원예, 자주"],
+     ["","가전","[[4]]","대형가전, 소형가전, 디지털가전, 문구완구"],
+     ["","패션","[[5]]","데이즈, 브랜드, 피혁잡화, 섬유잡화, 스포츠"]],
+   m:["35 = 18(7·7·4) + 17(8·4·5)","FOOD 신선7·가공7·HMR4 / LIFE STYLE 생활8·가전4·패션5"],
+   c:[["상품 분류 체계 5단계?","CAT ⇒ 대분류 ⇒ 중분류 ⇒ 소분류 ⇒ SKU(Stock Keeping Unit)"],
+      ["CAT 현황: 본부별·담당별 CAT 수?","FOOD 18 = 신선 7 + 가공 7 + HMR 4\nLIFE STYLE 17 = 생활 8 + 가전 4 + 패션 5\n총 35"]]},
+  {p:"10", t:"Retail에서의 MD 전략 3단계",
+   tbl:[["단계","세부 내용"],
+     ["Ⅰ. [[상품개발]] (MD [[Development]])","상품 개발 환경 분석 / Process 관리 · MD 차별화의 Frame / 상품개발 방향 · [[PL 차별화 전략]] · [[해외 소싱]]의 전략적 확대"],
+     ["Ⅱ. [[상품구색]] (MD [[Assortment]])","구색 개념 / [[CAT 역할 정립]] · [[CAT 육성 전략]] · [[SKU/협력회사 운영기준]]"],
+     ["Ⅲ. [[상품가격]] (MD [[Pricing]])","영업의 구조 / [[EDLP]] 개념 · EDLP 상품 개발 전략 · [[High-Low]] 전략 · [[Odd Number Pricing]] · [[최저가격보상제]] · [[시장침투가격]] · [[Skimming Pricing]]"]],
+   m:["D·A·P (개발·구색·가격)","가격 전략 7개 = EDLP개념 / EDLP개발 / High-Low / Odd Number / 최저가보상 / 시장침투 / Skimming"],
+   c:[["Retail MD 전략 3단계?","Ⅰ 상품개발(MD Development) → Ⅱ 상품구색(MD Assortment) → Ⅲ 상품가격(MD Pricing)"],
+      ["MD Pricing(상품가격) 단계의 내용?","영업의 구조/EDLP 개념, EDLP 상품 개발 전략, High-Low 전략, Odd Number Pricing, 최저가격보상제, 시장침투가격, Skimming Pricing"],
+      ["MD Development(상품개발) 단계의 내용?","환경 분석/Process 관리, MD 차별화 Frame/개발 방향, PL 차별화 전략, 해외 소싱의 전략적 확대"]]},
+  {p:"11", t:"상품개발 환경분석",
+   b:[["[[마케팅 분석]]", ["[[사회 트렌드]] 분석: 경제성장, 인구(실버) 및 세대(단독) 변화, 소득(가처분) 및 계층(중산층) 추이, 모바일 사용","[[상권분석]]: 전통주택, 아파트, 역세권, 도심, 학교","[[고객 Trend]] 분석(고객은 누구인가?): 고객 INSIGHT(심리, 행동) / Life Style(Stage): Single, Silver, 단독세대 / Trend: [[Health, Convenience, Fun]]"]],
+      ["[[영업분석]]", ["[[시장 분석]](시장흐름): 구조 분석 ⇒ 규모, 성장성, Risk, 해외시장 영향력","[[내부 DATA]] 분석: 신장/역신장, 단량, Price zone, Package, 품질","[[상품 분석]]: 원재료, 설비, 공정, 제조 비용, Quality"]]],
+   m:["마케팅(사회·상권·고객) / 영업(시장·내부·상품)","3 + 3 구조로 외우기"],
+   c:[["상품개발 환경분석: 마케팅 분석 3가지와 영업분석 3가지?","마케팅: 사회 트렌드 분석 / 상권분석 / 고객 Trend 분석\n영업: 시장 분석 / 내부 DATA 분석 / 상품 분석"],
+      ["고객 Trend 분석에서의 Trend 3가지?","Health, Convenience, Fun"]]},
+  {p:"12", t:"상품 개발 방향",
+   tbl:[["개발 Theme","개발 대상","개발 Point"],
+     ["[[Life]] (삶)","Well being","[[건강]]"],["","Convenience","[[Easy choice]]"],["","Save","[[부가 기능 제거]]"],
+     ["[[Family]] (가족)","단독세대 / Single","[[소량]]"],["","Silver / 유아","[[Safety]]"],
+     ["[[L&amp;H]] (레저/취미)","Sports","[[Beginner/전문가]]"],["","Gift","[[기념일]]"],["","Unique","[[Idea]]"]],
+   m:["L·F·L&H (3·2·3)","Life(웰빙·편의·절약) / Family(싱글·실버유아) / L&H(스포츠·선물·유니크)"],
+   c:[["상품 개발 방향의 Theme 3가지?","Life(삶) / Family(가족) / L&H(레저/취미)"],
+      ["Life 테마의 대상별 개발 Point?","Well being → 건강 / Convenience → Easy choice / Save → 부가 기능 제거"],
+      ["Family 테마의 대상별 개발 Point?","단독세대/Single → 소량 / Silver·유아 → Safety"],
+      ["L&H 테마의 대상별 개발 Point?","Sports → Beginner/전문가 / Gift → 기념일 / Unique → Idea"]]},
+  {p:"13", t:"개발 PROCESS 관리 (6단계)",
+   b:["1. [[국내 소싱 / 해외 소싱]]","2. [[협력 업체 선정]]","3. [[물량, 가격, 납품 기일]] 결정: [[SPEC]]","4. [[마케팅 PLAN]]: [[STORY 개발]] (차별성)","5. [[POG]](Planogram: [[진열대장]], 매장 상품진열관리) 작성: [[점포 입점]]","6. [[신상품평가]] ([[3개월]]): 축소·확대"],
+   m:["소·협·스·마·포·평","소싱 → 협력업체 → SPEC → 마케팅(STORY) → POG → 평가(3개월)"],
+   c:[["개발 PROCESS 6단계?","국내/해외 소싱 → 협력업체 선정 → 물량·가격·납품기일 결정(SPEC) → 마케팅 PLAN(STORY 개발) → POG 작성(점포 입점) → 신상품평가(3개월, 축소·확대)"],
+      ["POG의 뜻은?","Planogram – 진열대장, 매장 상품진열관리"]]},
+  {p:"14", t:"선택매입 (BUYER)",
+   b:["개념: [[협력업체가 제안한 상품]] 중에서 자사 상품운영 원칙과 기준에 의거해 [[입점 여부를 결정]]",
+      ["[[기본원칙 3]]", ["고객으로부터 [[지지]]를 받아야 한다 (잘 팔려야 한다)","[[이익]]이 남아야 한다","[[법적 기준]]을 준수해야 한다 (준법경영)"]],
+      ["[[선택기준 6]]", ["자사 [[상품구색 운영정책]]에 일치","상품차별화의 [[POINT가 명확]]한 상품","고객의 [[LIFE STYLE과 타깃]]에 일치","자사·점포의 [[가격정책과 PRICE LINE]]에 일치","[[트렌드]]에 맞아 향후 성장할 상품군","[[데이터 분석]]상 확실히 잘 팔릴 상품"]],
+      ["[[배제기준 4]]: 매입하지 않는 기준(브랜드, 디자인, 원료, 맛, 산지, 규격)을 만든다", ["[[비 호조상품]](무판매상품, 체화재고)의 원인을 분석해 기준을 만든다","[[PRICE LINE]], 판매가격 상한선 위반 시 배제","[[최저품질기준]]을 하향하는 품목·협력사는 배제","높은 [[미납률]], [[납기 위반]] 등 불안정한 공급 협력사는 배제"]]],
+   m:["원칙: 팔·이·법 / 선택: 구·차·타·가·트·데 / 배제: 비·가·품·납","원칙 3 · 선택 6 · 배제 4"],
+   c:[["선택매입의 기본원칙 3가지?","① 고객 지지(잘 팔려야) ② 이익이 남아야 ③ 법적 기준 준수(준법경영)"],
+      ["선택매입의 선택기준 6가지?","상품구색 운영정책 일치 / 차별화 POINT 명확 / LIFE STYLE·타깃 일치 / 가격정책·PRICE LINE 일치 / 트렌드상 성장 상품군 / 데이터상 잘 팔릴 상품"],
+      ["선택매입의 배제기준 4가지?","비호조상품(무판매·체화재고) 원인분석 기준 / PRICE LINE·판매가 상한선 위반 / 최저품질기준 하향 / 높은 미납률·납기 위반 협력사"]]},
+  {p:"15", t:"SKU / 협력사 운영 기준",
+   b:[["기본 원칙", ["SKU는 [[브랜드(업체)별 / 속성별]] 중복되지 않도록 → 속성을 [[주속성 / 부속성 / 보조속성]]으로 구분","협력업체는 [[주력업체]]를 선정하며 [[복수 경쟁]]을 유도"]]],
+   tbl:[["평가 대상","운영기준(평가 기준)"],
+     ["SKU","매출 [[30%]], 고객 지지율 [[20%]], 이익액 [[20%]], [[GMROI]] [[20%]], 품질 불량률 [[10%]]"],
+     ["협력업체","상품경쟁력 [[30%]], 공장운영(설비·기술) [[30%]], 마케팅 및 영업력 [[10%]], 품질관리 수준 [[15%]], 재무건전성 [[10%]], 기타 [[5%]]"]],
+   m:["SKU 3·2·2·2·1 / 협력사 3·3·1·1.5·1·0.5","SKU: 매출·지지·이익·GMROI·불량 / 협력사: 상품·공장·마케팅·품질·재무·기타"],
+   c:[["SKU 평가 기준과 비중?","매출 30%, 고객 지지율 20%, 이익액 20%, GMROI 20%, 품질 불량률 10%"],
+      ["협력업체 평가 기준과 비중?","상품경쟁력 30%, 공장운영(설비·기술) 30%, 마케팅·영업력 10%, 품질관리 수준 15%, 재무건전성 10%, 기타 5%"],
+      ["GMROI의 뜻?","Gross Margin Return on Investment (총마진수익률)"],
+      ["SKU/협력사 운영의 기본 원칙 2가지?","SKU는 브랜드별·속성별 중복 금지(주속성/부속성/보조속성 구분) / 협력업체는 주력업체 선정 + 복수 경쟁 유도"]]},
+  {p:"16", t:"판매지침: “상품의 가치를 최대한 높여 판매한다”",
+   tbl:[["단계","원칙","실행"],
+     ["[[발주]]","판매는 [[발주가 시작이고 끝]]이다","발주정확도 향상(창고재고) · 발주범위, CYCLE, LEAD-TIME 조절 · [[자동발주, 예외발주]]"],
+     ["[[진열]]","상품특성에 맞는 진열을 해야 [[상품이 살아난다]]","[[CAT·속성별 진열 (브랜드별 X)]] · 풍성한 진열, [[전면진열]] · ISP, 상품설명서 정위치"],
+     ["[[판매]]","상품의 [[특성과 스토리]]를 주장한다","판매의 열정: 판매방법 차별 · 품절기준, 무판매 상품관리 · 판매동향 파악(고객과의 대화)"],
+     ["[[재고]]","재고는 [[품절 없이 적정재고]]를 유지해야 한다","재고의 건전성 유지([[회전율]]) · CAT 평균 지표관리(평균재고) · 체화·악성재고 기준, 집중관리"],
+     ["[[처분]]","처분은 [[과감하고 신속]]해야 한다","단계별 처분관리: [[1차·2차 가격인하 → 처분매장 → 점포 자체 처분]]"],
+     ["[[문제제기]]","[[고객의 소리]]를 경청하고 끊임없이 문제를 제기","판매호조·비호조 원인파악 · 상품의 품질문제 · 고객의 트렌드 파악"]],
+   m:["발·진·판·재·처·문","발주 → 진열 → 판매 → 재고 → 처분 → 문제제기"],
+   c:[["판매지침 6단계?","발주 / 진열 / 판매 / 재고 / 처분 / 문제제기 (“상품의 가치를 최대한 높여 판매한다”)"],
+      ["판매지침: 진열의 원칙과 실행?","상품특성에 맞는 진열을 해야 상품이 살아난다 – CAT·속성별 진열(브랜드별 X), 풍성한 진열·전면진열, ISP·상품설명서 정위치"],
+      ["판매지침: 처분의 단계?","처분은 과감하고 신속하게 – 1차·2차 가격인하 → 처분매장 → 점포 자체 처분"],
+      ["판매지침: 발주의 원칙?","판매는 발주가 시작이고 끝이다 – 발주정확도 향상, 발주범위·CYCLE·LEAD-TIME 조절, 자동발주·예외발주"]]},
+  {p:"17–18", t:"소매 유통의 경쟁력 / 홈플러스 사례",
+   b:["소매 유통의 경쟁력: [[Price]], [[Difference]], [[Service]]",
+      ["[[홈플러스]]는 왜 [[기업회생절차]]까지 이르게 되었는가?", ["홈플러스의 문제는 무엇이었나?","[[가격 경쟁력]]의 문제인가, [[차별화 경쟁력]]의 문제인가?","아니면 다른 무엇이 쇠락을 야기했는가?"]]],
+   m:["P·D·S","Price · Difference · Service"],
+   n:"<b>보충(슬라이드 외)</b> 홈플러스는 2025년 3월 기업회생절차를 신청했습니다. 사모펀드(MBK) 인수 이후의 차입 부담, 점포 매각, 투자 부족과 온라인 전환 지연이 원인으로 흔히 거론됩니다. 수업에서 교수님이 강조한 답을 우선하세요.",
+   c:[["소매 유통 경쟁력의 3요소?","Price, Difference, Service"],
+      ["홈플러스 사례에서 던진 질문?","왜 기업회생절차까지? – 가격 경쟁력 문제인가, 차별화 경쟁력 문제인가, 아니면 다른 무엇인가?"]]},
+  {p:"19–23", t:"사례: 진열·B2B·드럭스토어·돈키호테·이마트 실패",
+   b:["진열의 최고 경쟁력: 일본 [[세이조이시이]] 슈퍼마켓",
+      "[[업무용 슈퍼마켓]]: 일종의 [[B2B 슈퍼마켓]]",
+      ["드럭스토어", ["아시아 1등: [[마츠모토키요시]]","세계 최대: [[월그린스]](미)","국내 최대 H&amp;B 스토어: [[올리브영]]"]],
+      "불황기에 성장하는 소매점: [[돈키호테]] = [[쇼핑 + Fun]]",
+      ["해외에서는 성공한 업태, 왜 국내에서는 어려운가? [[이마트]]의 도전과 실패", ["드럭스토어: [[분스(Boons)]]","도심형 할인점: [[삐에로]] 등"]]],
+   m:["세이조=진열 / 마츠모토=아시아 / 월그린스=세계 / 올리브영=국내","이마트 실패 = 분스(드럭) + 삐에로(도심형 할인점)"],
+   c:[["진열 경쟁력 최고로 소개된 일본 슈퍼마켓?","세이조이시이"],
+      ["드럭스토어: 아시아 1등 / 세계 최대 / 국내 최대 H&B?","마츠모토키요시 / 월그린스(미) / 올리브영"],
+      ["이마트가 도전했다 실패한 업태 2개?","드럭스토어 분스(Boons), 도심형 할인점 삐에로"],
+      ["불황기에 성장하는 소매점 사례와 컨셉?","돈키호테 – 쇼핑 + Fun"]]},
+  {p:"24–27", t:"사례: 아마존 · 홀푸드 · 트레이더 조스",
+   b:["아마존: [[온라인 서적]]으로 시작 → [[세계 최대의 온라인쇼핑기업]]",
+      "아마존, [[무인점포]]를 선도하다",
+      ["아마존, 오프라인 진출로 온라인의 취약점을 보완: [[홀푸드마켓 인수]]", ["[[미국 최대의 유기농 프리미엄 슈퍼마켓]] 체인","아마존이 오프라인에 진출하면서 인수","승승장구하던 홀푸드는 [[에스닉 푸드]]와 [[가성비]]를 내세운 유기농 & 에스닉 푸드 슈퍼마켓과의 경쟁에 밀리고 있음"]],
+      ["[[트레이더 조스(Trader Joe’s)]]: 홀푸드를 누르고 유기농 프리미엄 슈퍼마켓의 새로운 강자", ["[[독일 알디 그룹]]이 인수","가격 상대적으로 [[저렴]], [[에스닉 푸드]] 취급 (한국 식품 취급)"]]],
+   m:["홀푸드(프리미엄) < 트레이더 조스(가성비+에스닉, 알디)","아마존 = 온라인서적 → 온라인쇼핑 1위 → 무인점포 → 홀푸드 인수"],
+   c:[["아마존이 홀푸드마켓을 인수한 의미?","오프라인 진출로 온라인의 취약점을 보완 (홀푸드 = 미국 최대 유기농 프리미엄 슈퍼마켓 체인)"],
+      ["홀푸드가 밀리는 이유와 새 강자?","에스닉 푸드·가성비를 내세운 유기농&에스닉 슈퍼에 밀림 → 트레이더 조스(독일 알디 그룹 인수, 저렴, 에스닉 푸드·한국 식품)"]]}
+  ]},
+
+{ id:4, short:"④ 글로벌 유통트렌드", title:"글로벌 유통트렌드",
+  story:"트렌드=변화의 움직임 → 토플러 제3의 물결 특징 3가지(지식·맞춤·융합)와 2nd vs 3rd 비교 → 세계 유통 순위 → 아마존·무인화 → 시애틀·파머스마켓 → IT+유통 → 하이브리드·신업태 → 국제화 이슈와 동기",
+  S:[
+  {p:"2–3", t:"트렌드와 앨빈 토플러",
+   b:["트렌드(Trend)를 알면 [[블루오션(Blue Ocean)]]이 보인다?","Trend는 ‘[[변화의 움직임]]’이다",
+      "[[앨빈 토플러]]: [[미래학자]]",
+      "주요 저서: [[제3의 물결]], [[미래의 충격]], [[권력 이동]], [[부의 미래]] 등"],
+   m:["물결·충격·권력·부","제3의 물결 / 미래의 충격 / 권력 이동 / 부의 미래"],
+   c:[["Trend의 정의?","‘변화의 움직임’ (트렌드를 알면 블루오션이 보인다)"],
+      ["앨빈 토플러의 주요 저서 4개?","제3의 물결, 미래의 충격, 권력 이동, 부의 미래"]]},
+  {p:"4–5", t:"Third Wave 특징 ①② 지식사회 · 맞춤형 (프로슈머·트랜슈머)",
+   b:[["1. [[지식과 정보]]가 지배하는 사회", ["생산요소 중 가장 중요한 요소가 [[지식(Knowledge)]]","노동이 중요하던 시대엔 [[남성]]이 경제를 지배 → 지식이 지배하는 지금은 [[남녀에 관계없이]] 지식이 지배"]],
+      ["2. [[대량생산과 매스마케팅]]에서 [[개별 및 맞춤식]] 생산과 마케팅으로 전환", ["‘[[모든 사람을 만족시키려 한다면 아무도 만족시킬 수 없다]]’","[[프로슈머(Prosumer)]] = [[Producer + Consumer]]: 생산자이자 동시에 소비자, 소비자가 생산에 참여","[[Mass Media]](신문, TV 등)의 역할이 줄고 고객이 직접 프로그램에 참여·생산","소비자는 궁극적으로 [[맞춤식 상품(Customized Products)]]을 원함","예: 미국 [[우체국]]은 고객이 원하면 [[고객 사진이 담긴 우표]] 발행"]],
+      ["[[트랜슈머]] = [[Trans + Consumer]]: [[이동하면서]] 물건이나 서비스를 구매하는 소비자", ["[[시간을 알뜰하게]] 활용하려는 욕구 + [[이동통신 및 온라인 발달]]의 결과","온라인 정보 → 오프라인 구매, 반대로 오프라인 확인 → 온라인 구매","[[모바일쇼핑(M-commerce)]] 증가세","지하철역·기차역·고속버스터미널·공항 등 이동 중 소비자에게 [[체험전시관]]으로 구매 유도 (애플체험관, 소니체험관, 삼성체험관, 가상스토어 등)"]]],
+   m:["프로=생산 / 트랜스=이동","Prosumer = Producer+Consumer / Transumer = Trans+Consumer"],
+   c:[["Third Wave 시대의 주요 특징 3가지?","① 지식과 정보가 지배하는 사회 ② 대량생산·매스마케팅 → 개별·맞춤식 생산·마케팅 ③ 영역(경계) 파괴: 융합(Convergence)의 증대"],
+      ["프로슈머의 뜻?","Producer + Consumer – 생산자이자 동시에 소비자, 소비자가 생산에 참여"],
+      ["트랜슈머의 뜻과 등장 배경?","Trans + Consumer – 이동하면서 구매하는 소비자 / 시간을 알뜰하게 쓰려는 욕구 + 이동통신·온라인 발달"],
+      ["맞춤식 상품의 예로 든 미국 사례?","미국 우체국이 고객 사진이 담긴 우표 발행"]]},
+  {p:"6", t:"Third Wave 특징 ③ 영역(경계)파괴: 융합(Convergence)",
+   b:["[[융합이 트렌드]]이다",
+      "스마트폰: [[카메라 + 폰 + MP3 + 인터넷 + DMB]]","드라마 + [[광고]]","[[개그]] + 뉴스","[[성적 경계]]의 파괴 (성전환)","[[IT(정보기술) + BT(생명공학기술)]]","[[디즈니크루즈]]: [[여행 + 놀이공원]]"],
+   c:[["융합(Convergence)의 예 6가지?","스마트폰(카메라+폰+MP3+인터넷+DMB) / 드라마+광고 / 개그+뉴스 / 성적 경계 파괴 / IT+BT / 디즈니크루즈(여행+놀이공원)"]]},
+  {p:"7–8", t:"The 2nd Wave vs. The 3rd Wave",
+   tbl:[["구분","2nd Wave Age","3rd Wave Age"],
+     ["생산요소","[[토지, 노동, 자본]]","[[지식과 정보]]"],
+     ["Work","[[육체노동]] / [[반복적]] / [[교체 용이]] / 공장이나 사무실에서","[[지식이 지배]] / [[창조적]] / [[교체가 쉽지 않음]] / [[재택근무]], 어디에서나 가능"],
+     ["생산","[[대량생산]]","[[맞춤식 생산]]"],
+     ["거래의 속도","[[Fast Approach]]","[[Real time]]"],
+     ["사회(경제) 기반시설","[[교통]]이 중요 (도로, 항만 등)","[[커뮤니케이션]]이 중요 (정보망)"],
+     ["사회","[[동질적 대중사회]] (Homogeneous mass society)","[[이질적 탈대중사회]] (Heterogeneous de-massified society) – 개별 개성이 중요"],
+     ["가정","가정의 [[단일체제]]","가정의 [[복합체제]] (이혼과 재혼 증가)"]],
+   m:["경제 시스템 5 + 사회 시스템 2","생산요소·Work·생산·거래속도·인프라 / 사회·가정"],
+   c:[["2nd vs 3rd Wave: 생산요소와 인프라?","2nd: 토지·노동·자본, 교통(도로·항만) / 3rd: 지식과 정보, 커뮤니케이션(정보망)"],
+      ["2nd vs 3rd Wave: Work의 차이?","2nd: 육체노동·반복적·교체 용이·공장/사무실 / 3rd: 지식 지배·창조적·교체 어려움·재택근무, 어디서나"],
+      ["2nd vs 3rd Wave: 사회와 가정?","2nd: 동질적 대중사회, 가정의 단일체제 / 3rd: 이질적 탈대중사회(개성 중요), 가정의 복합체제(이혼·재혼 증가)"],
+      ["2nd vs 3rd Wave: 생산과 거래 속도?","대량생산 → 맞춤식 생산 / Fast Approach → Real time"]]},
+  {p:"9", t:"The Changing Face of Global Retailing (US $billions)",
+   tbl:[["순위","2004","2012","2019","2024"],
+     ["1","Wal-Mart [[230]]","Wal-Mart [[447]]","Wal-Mart [[510]]","Wal-Mart [[676]]"],
+     ["2","[[Carrefour]] 65","[[Carrefour]] 113","[[Amazon]] 233","[[Amazon]] 393"],
+     ["3","Home Depot 58","Tesco 102","Costco","[[Schwarz]] 182"],
+     ["4","Kroger 52","Metro 93","Schwarz","[[Aldi]] 155"],
+     ["5","Metro 48","Kroger 90","Walgreens","[[Costco]] 146"],
+     ["6","Target 43","Costco 89","The Home Depot","Ahold Delhaize"],
+     ["7","Ahold 41","Schwarz 88","Aldi","Carrefour"],
+     ["8","Tesco 40","Aldi 73","Carrefour","Seven &amp; I"],
+     ["9","Costco 38","Walgreen 72","Aeon","IKEA"],
+     ["10","Sears 36","Home Depot 70","Tesco","The Home Depot"],
+     ["11~","","","Ahold Delhaize, Rewe Group, JD.com","Walgreens, Alibaba, Inditex, Fast Retailing"]],
+   m:["월마트 230→447→510→676 · 2위 까르푸→까르푸→아마존→아마존","2024 Top5: 월마트·아마존·슈바르츠·알디·코스트코 (출처 NRF)"],
+   c:[["세계 소매 1위 월마트의 매출 변화 (2004/2012/2019/2024)?","230 → 447 → 510 → 676 (US $billions)"],
+      ["연도별 세계 소매 2위?","2004 Carrefour(65) / 2012 Carrefour(113) / 2019 Amazon(233) / 2024 Amazon(393)"],
+      ["2024 세계 소매 Top 5?","Wal-Mart 676 / Amazon 393 / Schwarz 182 / Aldi 155 / Costco 146"]],
+   n:"<b>참고</b> 슬라이드 표에서 2019년 3위 이하와 2024년 6위 이하는 금액이 비어 있습니다. 출처: www.nrf.com"},
+  {p:"10–11", t:"아마존(Amazon)과 아마존 고·프레쉬",
+   b:["지난 15년간 연평균 성장률 [[25%]]","[[1994년 7월]] 창업 (창업자 [[제프 베조스]]) / 본사: [[미국 시애틀]]","종업원 [[613,000명]] / 창업 후 [[2003년]]부터 흑자",
+      "[[온라인서점]]으로 시작 → [[종합 온라인쇼핑]]으로 발전",
+      ["새로운 도전과 사업 확대", ["[[2009년]] [[재포스(ZAPPOS)]] 인수: 신발 전문 온라인쇼핑몰","[[2017년]] [[홀푸드마켓]] 인수: 세계 최대 유기농·Non GMO 중심 프리미엄 식품 슈퍼","[[아마존 프레쉬]] (2018년 8월 오픈): 스마트 [[신선식품]] 중심 슈퍼마켓","[[아마존 고]] (2018년 1월 오픈): [[무인 점포]]","AI 도입 확대와 함께 대대적인 [[직원 감원]]"]],
+      ["[[아마존 고]]", ["폐점이 늘면서 감소 ([[비효율성]]의 문제)","[[2025.11]] 기준 [[16개]] (cf. 2021년 3월 [[32개]])","사업 지역: [[시애틀, 시카고, 샌프란시스코, 뉴욕]]"]],
+      ["[[아마존 프레쉬]]", ["신선식품 슈퍼마켓: [[온라인과 오프라인 병행]]","점포수 [[56개]](미국 내), [[영국]]에서는 20개 가까이 오픈했다가 [[철수]]","기존 아마존 고 그로서리가 [[아마존 프레쉬로 통합]] 운영으로 변경 중"]]],
+   m:["94창업·03흑자·09자포스·17홀푸드·18고","아마존 고 32개(2021.3) → 16개(2025.11) 반토막 / 프레쉬 56개"],
+   c:[["아마존 기본 정보: 창업 / 본사 / 흑자 시작 / 성장률?","1994년 7월(제프 베조스) / 시애틀 / 2003년부터 흑자 / 15년간 연평균 25%"],
+      ["아마존의 인수: 2009년과 2017년?","2009 재포스(ZAPPOS, 신발 온라인몰) / 2017 홀푸드마켓"],
+      ["아마존 고 점포 수 변화와 이유?","2021.3 32개 → 2025.11 16개, 폐점 증가(비효율성 문제) / 시애틀·시카고·샌프란시스코·뉴욕"],
+      ["아마존 프레쉬의 특징?","신선식품 슈퍼, 온·오프라인 병행 / 미국 56개, 영국 20개 가까이 열었다 철수 / 아마존 고 그로서리를 프레쉬로 통합 중"]]},
+  {p:"12–17", t:"무인화 · 퀵커머스 · 혁신 도시 시애틀",
+   b:["온라인의 무한발전 = [[무인화 시대]]: [[Kiwibot]] – 미국 [[무인 배달]]","[[퀵커머스]] 등장",
+      "혁신 도시 [[시애틀]]의 얼굴들: 아마존 본사, 스타벅스, 코스트코(PB [[커클랜드 시그니처]]), 익스피디아 등",
+      ["전통시장의 글로벌화: 시애틀 [[파이크 플레이스]]", ["[[스타벅스]]가 창업한 곳","[[Gum Wall]]: 껌으로 흉물이 된 곳이 [[유명 관광지]]로 대변신"]]],
+   c:[["미국 무인 배달 사례로 든 것은?","Kiwibot"],
+      ["시애틀 파이크 플레이스의 의미 2가지?","스타벅스가 창업한 곳 / Gum Wall: 껌으로 흉물이 된 곳이 유명 관광지로 대변신 (전통시장의 글로벌화)"]]},
+  {p:"18", t:"해외사례: 미국 파머스마켓(Farmer’s Market)",
+   b:[["주요 사례", ["[[LA 길모어 파머스마켓]]: 전통시장과 현대적 쇼핑몰 [[The Grove]]의 [[상생]] 사례","[[시애틀 파이크 플레이스]]"]],
+      ["주요 경쟁력: [[대면의 경쟁력]]과 [[스토리]]를 통한 차별화!", ["[[생산자 대면판매]]","[[스토리]]를 담다","현대적이 아닌 [[전통적 가치]]를 내세운다","현대사회의 메마름에 [[정(情)]]을 제공한다","[[가격경쟁이 아닌 비가격경쟁]]"]]],
+   m:["대면·스토리·전통·정·비가격","길모어(+The Grove 상생) / 파이크 플레이스"],
+   c:[["미국 파머스마켓의 주요 경쟁력?","대면의 경쟁력과 스토리를 통한 차별화 – 생산자 대면판매, 스토리, 전통적 가치, 정 제공, 비가격경쟁"],
+      ["LA 길모어 파머스마켓이 상생 사례인 이유?","전통시장과 현대적 쇼핑몰(The Grove)의 상생"]]},
+  {p:"19", t:"IT와 유통의 결합",
+   b:["[[IT + 유통 = 경쟁력]] → [[비용↓]], [[서비스↑]], [[효율성↑]] → [[유통혁신]]",
+      "[[퓨처스토아(Future Store)]]: 독일 최대의 유통기업 [[메트로그룹]]의 최첨단 소매매장",
+      "[[스마트카트]], [[스마트드레싱룸]], [[스마트쇼핑선반]] …"],
+   c:[["IT와 유통 결합의 효과 3가지?","비용↓, 서비스↑, 효율성↑ → 유통혁신"],
+      ["퓨처스토아는 어느 기업의 매장?","독일 최대 유통기업 메트로그룹"]]},
+  {p:"20", t:"Hybrid화 및 신업태 ① 돈키호테",
+   b:["이벤트 할인점: [[돈키호테]](일) = [[Fun + 할인점]]",
+      "[[1989년]] [[소형 잡화점]] 창업으로 시작 → 글로벌 유통기업으로 성장",
+      "[[2025년 11월]] 기준 점포수 [[783개]] (해외 [[123개]]점 포함)",
+      "연평균 성장률 [[10% 이상]] → 세계 소매업체 성장률 [[Top 50]] 내 랭크",
+      "[[도심형 할인점]], [[젊은층]] 고객 취향에 맞는 레이아웃 및 매장 컨셉"],
+   m:["89 · 783(123) · 10% · Top50","돈키호테 숫자 세트"],
+   c:[["돈키호테의 컨셉과 창업?","이벤트 할인점(Fun + 할인점) / 1989년 소형 잡화점 창업"],
+      ["돈키호테 점포 수와 성장률?","2025.11 기준 783개(해외 123개 포함) / 연평균 10% 이상, 세계 소매업체 성장률 Top 50"]]},
+  {p:"21–22", t:"Hybrid화 및 신업태 ② 웰빙 식품소매",
+   b:["신업태 식품소매점: [[웰빙 전문 식품점]] (슈퍼마켓, 편의점)",
+      "예: [[Whole Foods Market]](미), [[Trader Joe’s]](미), [[Natural Lawson]](일), [[Harry &amp; David]](미)",
+      ["미국 [[홀푸드마켓]] ([[프리미엄 유기농식품슈퍼마켓]])", ["[[유기농산물, 유기식품, 로컬식품]] 취급으로 [[웰빙 수요]] 부응","경쟁 소매업체와 [[취급제품 차별화]]","“[[로컬과 웰빙]]을 마케팅하다”"]],
+      "미국 [[Trader Joe’s]]: [[중저가 유기농식품슈퍼]], [[에스닉푸드]]로 차별화"],
+   c:[["웰빙 전문 식품점의 예 4개?","Whole Foods Market(미), Trader Joe’s(미), Natural Lawson(일), Harry & David(미)"],
+      ["홀푸드 vs 트레이더 조스?","홀푸드: 프리미엄 유기농, 유기농산물·유기식품·로컬식품으로 웰빙 수요 부응 / 트레이더 조스: 중저가 유기농, 에스닉푸드로 차별화"]]},
+  {p:"23–25", t:"Value Store · DIY · 반스앤노블",
+   b:["[[Value Store]]: [[다이소]](100엔숍), [[Dollar General]](1달러숍)",
+      "[[Do-it-yourself]]",
+      ["온라인에 대응하는 오프라인: [[Barnes &amp; Noble]]", ["매장에서 [[어린이]]를 위한 [[스토리텔링 무대]] 제공","[[스타벅스]]와 협업 → [[서점 카페]] 서비스"]]],
+   c:[["Value Store의 예 2개?","다이소(100엔숍), Dollar General(1달러숍)"],
+      ["반스앤노블이 온라인에 대응한 방법 2가지?","어린이를 위한 스토리텔링 무대 제공 / 스타벅스와 협업한 서점 카페"]]},
+  {p:"26–27", t:"International Retailing",
+   b:[["[[Geography of Retailing]]", ["[[Physical]] Geography","[[Cultural]] Geography","[[Economic]] Geography"]],
+      ["The major issues for international marketing", ["[[Standardization]] vs. [[Adaptation]]","[[Globalization]] vs. [[Localization]]","[[Off-Line(↓)]] vs. [[On-line(↑)]]"]],
+      "→ [[오프라인의 대응]]은 어떻게?"],
+   m:["P·C·E / 표준-적응 · 글로벌-로컬 · 오프-온","Geography 3 / 이슈 3쌍"],
+   c:[["Geography of Retailing 3가지?","Physical / Cultural / Economic Geography"],
+      ["International marketing의 주요 이슈 3쌍?","Standardization vs. Adaptation / Globalization vs. Localization / Off-line(↓) vs. On-line(↑)"]]},
+  {p:"28", t:"글로벌화의 주요 동기",
+   b:["[[국내시장 포화]]: 국내시장 포화, [[성장 둔화]]",
+      "[[신규시장 잠재성]]: [[아시아, 동유럽, BRICs]] (잠재적 성장시장: Brazil, Russia, India, China)",
+      "[[국내시장 정부규제]]: [[유럽·일본]]은 정부규제가 대체로 강함, [[미국]]은 [[자유시장]] 원칙",
+      "[[규모의 경제]]: 규모의 경제를 위한 [[성장의 불가피]]",
+      "[[자유화 확대]]: [[WTO]]하에서의 자유화 확대, [[FTA]]"],
+   m:["포·잠·규·규·자","포화 / 잠재성 / 규제 / 규모의 경제 / 자유화(WTO·FTA)"],
+   c:[["글로벌화의 주요 동기 5가지?","국내시장 포화(성장 둔화) / 신규시장 잠재성(아시아·동유럽·BRICs) / 국내시장 정부규제(유럽·일본 강함, 미국 자유시장) / 규모의 경제 / 자유화 확대(WTO, FTA)"],
+      ["BRICs 4개국?","Brazil, Russia, India, China"]]}
+  ]}
+];
+
+/* ---------- 객관식 문제 (o[0]이 정답) ---------- */
+const QZ = [
+{c:1,q:"공정거래위원회 위원 9인의 구성으로 옳은 것은?",o:["위원장 1, 부위원장 1, 상임위원 3, 비상임위원 4","위원장 1, 부위원장 2, 상임위원 2, 비상임위원 4","위원장 1, 부위원장 1, 상임위원 4, 비상임위원 3","위원장 1, 상임위원 4, 비상임위원 4"],e:"1·1·3·4로 외우세요."},
+{c:1,q:"공정위 소회의에 대한 설명으로 옳은 것은?",o:["상임위원 1인(주심) 포함 3인, 전원출석·전원찬성으로 의결","위원장이 주재하고 재적위원 과반수 찬성으로 의결","매주 수요일에 개최되어 당일 합의","법령·고시의 제·개정과 이의신청사건을 다룸"],e:"나머지 셋은 전원회의 설명입니다. 소회의는 원칙적으로 매주 금요일."},
+{c:1,q:"공정위 사무처(조사)의 지방사무소가 아닌 곳은?",o:["인천","부산","광주","대구"],e:"서울·부산·광주·대전·대구 (서부광대대)."},
+{c:1,q:"공정거래 법위반이 대체로 많은 순서로 옳은 것은?",o:["하도급법 > 소비자보호관련법 > 공정거래법 > 가맹사업법","공정거래법 > 하도급법 > 가맹사업법 > 소비자보호관련법","소비자보호관련법 > 하도급법 > 공정거래법 > 가맹사업법","하도급법 > 공정거래법 > 소비자보호관련법 > 가맹사업법"],e:"하소공가."},
+{c:1,q:"시정명령의 종류에 해당하지 않는 것은?",o:["과징금 납부명령","행위금지명령","통지명령","공표명령"],e:"시정명령 = 행위금지·피해금 지급·통지·공표. 과징금은 별도 처리결과."},
+{c:1,q:"공정위의 역할 3가지에 해당하지 않는 것은?",o:["시장 조성자","시장 심판자","상생 촉진자","국제 협력자"],e:"심판자·촉진자·협력자."},
+{c:1,q:"공정거래 관련 유통법들이 주로 90년대 이후 제정된 배경으로 가장 적절한 것은?",o:["1996년 유통시장 전면 개방 후 거래상 힘의 균형이 제조업에서 유통업으로 이동","1988년 올림픽 이후 소비 급증","2000년대 온라인 플랫폼의 급성장","외환위기 이후 대기업 구조조정"],e:"96 개방 → 규모화 경쟁 → 힘이 유통으로."},
+{c:1,q:"대규모유통업법이 규율하는 거래 관계는?",o:["대규모유통업체 ↔ 공급업체(납품 및 입점)","가맹본부 ↔ 가맹점","제조업체 ↔ 대리점","원사업자 ↔ 수급사업자"],e:"가맹본부=가맹사업법, 제조업체-대리점=대리점법, 원사업자=하도급법."},
+{c:1,q:"표시광고법이 규제하는 광고에 포함되지 않는 것은?",o:["비교 광고","허위 광고","비방 광고","기만적 광고"],e:"허위·과장·비방·기만적 광고."},
+{c:1,q:"퀄컴 사건에 대한 설명으로 옳은 것은?",o:["시장지배적지위 남용, 1조 300억원 과징금, 2023.4 대법원에서 공정위 최종 승소","부당공동행위, 1조 300억원 과징금, 2021년 대법원 확정","시장지배적지위 남용, 3,800억원 과징금, 2023.4 대법원 확정","불공정거래행위, 1조 3,000억원 과징금, 공정위 패소"],e:"2017년 부과(슬라이드 기준), 38조 × 2.8%, 공정위 역사상 최고."},
+{c:1,q:"부당공동행위(담합)의 유형으로 슬라이드에 없는 것은?",o:["물량몰아주기","가격담합","입찰담합","지역분할 담합"],e:"물량몰아주기는 특수관계인 부당이익 제공행위."},
+{c:1,q:"대규모유통업법상 법정 정산기한의 변화로 옳은 것은?",o:["60일 → 35일","90일 → 60일","60일 → 40일","30일 → 15일"],e:"부당한 정산시기 연장 금지 관련."},
+{c:1,q:"다음 중 대리점법 위반 사례는?",o:["물량 밀어내기","예비 가맹점주에게 예상 수입 허위 제공","사전에 계약서면 미발급","납품업체에 부당한 인력파견 요구"],e:"순서대로 대리점법 / 가맹사업법 / 하도급법 / 대규모유통업법."},
+{c:1,q:"가맹사업법 위반 사례에 해당하지 않는 것은?",o:["위탁내용의 부당한 취소·변경","필수공급품목 확대를 통한 가맹점 수익 악화","비인기 품목의 강제 주문 요구","광고 판촉비 부당 강요"],e:"위탁내용 부당 취소·변경은 하도급법 위반."},
+{c:1,q:"부당한 지원행위 5가지에 해당하지 않는 것은?",o:["사업기회 제공","부당한 자금지원","부동산 임대차를 이용한 지원","인력제공을 통한 지원"],e:"사업기회 제공은 특수관계인 부당이익 제공행위. 지원행위 = 자·자·부·상·인."},
+{c:1,q:"‘특수관계인’의 정의로 옳은 것은?",o:["동일인 및 그 친족","동일인 및 계열회사 임원","대주주 및 그 배우자","총수 및 계열사 전체"],e:""},
+{c:1,q:"피심인이 영세한 중소기업일 때 최소한의 법적 방어권을 위해 제안된 제도는?",o:["국선대리인 제도","리니언시 제도","동의의결 제도","납품단가 연동제"],e:""},
+{c:1,q:"동의의결 제도에 대해 슬라이드가 제안한 개선 방향은?",o:["사회적책임 사업 대신 피해자 구제와 상생기금으로 징수","동의의결 제도 전면 폐지","과징금을 두 배로 상향","신청 당사자에게 사회적책임 사업을 맡김"],e:""},
+{c:1,q:"공정거래정책 주요 과제 중 ‘공급망 공정화’의 내용은?",o:["납품단가 연동제 정착","리니언시 제도 개선","기술 탈취 근절","규제 안정성 확보"],e:"디·공·기·소·정·공."},
+{c:1,q:"공정위 역할에 대해 슬라이드가 기대하는 변화는?",o:["규제자 → 불공정 예방자와 상생 촉진자","심판자 → 국제 협력자","예방자 → 규제자","상생 촉진자 → 시장 심판자"],e:""},
+{c:2,q:"카카오 계열사 수(2025년 5월, 공정위 기준)와 비교 대상으로 옳은 것은?",o:["115개, cf. 삼성 60여개","60여개, cf. 삼성 115개","150개, cf. 삼성 80여개","115개, cf. SK 60여개"],e:""},
+{c:2,q:"네이버 검색에서의 자사 우대는 어떤 경쟁 이슈에 해당하는가?",o:["자사우대","경쟁배제","합병","소비자 기만 광고"],e:"AI 알고리즘에 대한 불신 증대와 연결."},
+{c:2,q:"숙박앱의 ‘추천을 가장한 광고’는 어떤 법 위반 사례로 소개되었나?",o:["전자상거래 소비자보호법","표시광고법","공정거래법","전기통신사업법"],e:"광고는 소비자에게 광고임을 알려야 한다."},
+{c:2,q:"미국에서 배달플랫폼과 입점업체의 갈등이 크지 않은 이유는?",o:["이용 비용을 소비자가 부담하기 때문 (약 30% 더 비쌈)","정부가 수수료 상한을 정했기 때문","배달플랫폼이 하나뿐이기 때문","입점업체가 수수료를 내지 않기 때문"],e:""},
+{c:2,q:"일명 ‘구글갑질방지법’에 대한 설명으로 옳은 것은?",o:["인앱결제강제금지법, 전기통신사업법 개정(2021.8)","DMA 국내 도입법, 2020.12","온라인플랫폼공정화법, 2023 시행","전자상거래법 개정, 2021.8"],e:""},
+{c:2,q:"트럼프정부가 한국의 플랫폼 규제법안을 압박하며 규정한 개념은?",o:["비관세장벽","덤핑","환율조작","보조금"],e:""},
+{c:2,q:"미국 플랫폼 경쟁 쟁점으로 슬라이드에 없는 것은?",o:["인앱결제 수수료 상한제","이해상충","데이터 우위","킬러 인수합병"],e:"미국 쟁점 = 이해상충·입점업체 경쟁·차별·데이터 우위·킬러 M&A."},
+{c:2,q:"미국 플랫폼 규제에 관한 설명으로 옳은 것은?",o:["반독점 중심이며 아직 규제가 도입되진 않음","DMA와 같은 사전규제를 이미 시행 중","플랫폼 규제를 하지 않기로 의회가 결의","2019년 플랫폼 공정성 규칙 시행"],e:"하원 플랫폼 반독점 규제법은 2021년 말 하원 법사위 통과, 상원은 오픈 앱마켓법."},
+{c:2,q:"EU Digital Markets Act(DMA)의 내용이 아닌 것은?",o:["자사서비스 우대 허용","게이트키퍼 규제 강화","플랫폼 간 개인정보 결합 금지","데이터 접근 허용"],e:"DMA는 자사서비스 우대를 ‘금지’."},
+{c:2,q:"EU 온라인 플랫폼 공정성·투명성 규제의 제정·시행 시점은?",o:["2019.7 제정, 2020.7 시행","2020.12 제정, 2021.12 시행","2018.5 제정, 2019.5 시행","2021.8 제정, 2022.8 시행"],e:"DMA·DSA는 2020.12 발의."},
+{c:2,q:"EU가 문제 삼은 애플의 시장지배적 지위 남용 내용은?",o:["30% 수수료 인앱결제 강제와 애플뮤직 우대","아이폰 가격 담합","개인정보 해외 이전","앱 개발자 하도급 대금 미지급"],e:""},
+{c:2,q:"2024년 매출이 큰 순서로 옳은 것은?",o:["쿠팡 > 네이버 > 카카오","네이버 > 쿠팡 > 카카오","네이버 > 카카오 > 쿠팡","카카오 > 네이버 > 쿠팡"],e:"쿠팡 41.3조 / 네이버 10.7조 / 카카오 7.9조."},
+{c:2,q:"미·한 인수합병시장 비교로 옳은 것은?",o:["미국은 킬러 인수합병으로 신규 창업 감소?, 한국은 M&A 저조","미국은 M&A 저조, 한국은 킬러 인수합병 활발","양국 모두 M&A 금지","한국이 미국보다 M&A 규모가 큼"],e:""},
+{c:3,q:"유통의 기본 조건 3가지는?",o:["고객, 상품, 매장","가격, 품질, 서비스","생산, 유통, 소비","상품, 물류, 정보"],e:"유통은 매장에서 고객에게 상품을 파는 것."},
+{c:3,q:"Buyer와 MD의 직무개념 분화로 옳은 것은?",o:["Buyer = 선택(Choice), MD = 개발(Development)","Buyer = 개발, MD = 선택","Buyer = 판매, MD = 구매","Buyer = 가격, MD = 진열"],e:"한국은 바이어 중심, 미국(유럽)은 MD 중심."},
+{c:3,q:"상품 분류 체계의 순서로 옳은 것은?",o:["CAT ⇒ 대분류 ⇒ 중분류 ⇒ 소분류 ⇒ SKU","SKU ⇒ 소분류 ⇒ 중분류 ⇒ 대분류 ⇒ CAT","대분류 ⇒ CAT ⇒ 중분류 ⇒ 소분류 ⇒ SKU","CAT ⇒ SKU ⇒ 대분류 ⇒ 중분류 ⇒ 소분류"],e:"SKU = Stock Keeping Unit."},
+{c:3,q:"CAT 현황에서 LIFE STYLE 본부 ‘생활’ 담당의 CAT 수는?",o:["8","7","5","4"],e:"FOOD 18(신선7·가공7·HMR4) / LIFE STYLE 17(생활8·가전4·패션5)."},
+{c:3,q:"Retail MD 전략 중 ‘상품가격(MD Pricing)’ 단계에 속하지 않는 것은?",o:["PL 차별화 전략","High-Low 전략","Odd Number Pricing","Skimming Pricing"],e:"PL 차별화 전략은 상품개발(MD Development) 단계."},
+{c:3,q:"CAT 육성 전략 중 ‘NB, PL, 소싱 상품을 어떻게 구성할 것인가?’를 다루는 항목은?",o:["Assortment 전략","상품 PRICE 전략","협력사 운영 전략","CAT 운영 전략"],e:""},
+{c:3,q:"개발 PROCESS에서 POG 작성 단계의 내용으로 옳은 것은?",o:["Planogram(진열대장) 작성 – 점포 입점","물량·가격·납품기일 결정 – SPEC","STORY 개발 – 차별성","신상품평가 – 3개월"],e:"소·협·스·마·포·평 중 ‘포’."},
+{c:3,q:"신상품평가 기간은?",o:["3개월","1개월","6개월","1년"],e:"평가 후 축소·확대."},
+{c:3,q:"SKU 운영기준(평가기준)에서 비중이 가장 큰 항목은?",o:["매출 30%","고객 지지율 30%","GMROI 30%","이익액 30%"],e:"매출30·지지20·이익20·GMROI20·불량10."},
+{c:3,q:"협력업체 평가기준에서 ‘품질관리 수준’의 비중은?",o:["15%","10%","20%","30%"],e:"상품30·공장30·마케팅10·품질15·재무10·기타5."},
+{c:3,q:"선택매입의 기본원칙에 해당하지 않는 것은?",o:["경쟁사보다 최저가여야 한다","고객으로부터 지지를 받아야 한다","이익이 남아야 한다","법적 기준을 준수해야 한다"],e:""},
+{c:3,q:"판매지침에서 진열의 원칙으로 옳은 것은?",o:["CAT·속성별 진열 (브랜드별 X)","브랜드별 진열","가격순 진열","입고순 진열"],e:""},
+{c:3,q:"판매지침에서 처분 단계의 순서로 옳은 것은?",o:["1차·2차 가격인하 → 처분매장 → 점포 자체 처분","처분매장 → 가격인하 → 반품","점포 자체 처분 → 처분매장 → 가격인하","반품 → 가격인하 → 폐기"],e:"처분은 과감하고 신속하게."},
+{c:3,q:"소매 유통의 경쟁력 3요소는?",o:["Price, Difference, Service","Product, Place, Promotion","Price, Delivery, Speed","People, Data, Store"],e:"P·D·S."},
+{c:3,q:"‘세계 최대의 드럭스토어’로 소개된 기업은?",o:["월그린스","마츠모토키요시","올리브영","부츠"],e:"마츠모토키요시 = 아시아 1등, 올리브영 = 국내 최대 H&B."},
+{c:3,q:"트레이더 조스를 인수한 그룹은?",o:["독일 알디 그룹","아마존","독일 슈바르츠 그룹","코스트코"],e:""},
+{c:3,q:"이마트가 도전했다 실패한 업태로 소개된 것은?",o:["드럭스토어 분스(Boons), 도심형 할인점 삐에로","노브랜드, 트레이더스","이마트24, SSG닷컴","일렉트로마트, 피코크"],e:""},
+{c:3,q:"상품 개발 방향에서 Family 테마의 ‘Silver/유아’의 개발 Point는?",o:["Safety","소량","Easy choice","기념일"],e:"단독세대/Single → 소량."},
+{c:4,q:"트렌드(Trend)의 정의로 슬라이드에 제시된 것은?",o:["변화의 움직임","소비자의 유행","시장의 평균","기술의 진보"],e:""},
+{c:4,q:"프로슈머(Prosumer)의 뜻은?",o:["Producer + Consumer","Professional + Consumer","Promotion + Consumer","Progressive + Consumer"],e:""},
+{c:4,q:"트랜슈머(Transumer)에 대한 설명으로 옳은 것은?",o:["이동하면서 물건이나 서비스를 구매하는 소비자","생산에 참여하는 소비자","국경을 넘어 직구하는 소비자","중고거래를 하는 소비자"],e:"시간을 알뜰하게 쓰려는 욕구 + 이동통신·온라인 발달."},
+{c:4,q:"3rd Wave 시대의 사회(경제) 기반시설로 중요한 것은?",o:["커뮤니케이션(정보망)","교통(도로, 항만)","토지와 자본","대량생산 설비"],e:"2nd = 교통."},
+{c:4,q:"2nd Wave 시대의 ‘사회’에 해당하는 것은?",o:["동질적 대중사회","이질적 탈대중사회","가정의 복합체제","재택근무 사회"],e:""},
+{c:4,q:"융합(Convergence)의 예로 슬라이드에 제시된 ‘디즈니크루즈’의 결합은?",o:["여행 + 놀이공원","영화 + 호텔","크루즈 + 쇼핑","놀이공원 + 광고"],e:""},
+{c:4,q:"2024년 세계 소매업 2위 기업과 매출은?",o:["Amazon, 393 (US $billions)","Carrefour, 113","Schwarz, 182","Costco, 146"],e:"2004·2012 2위는 Carrefour, 2019·2024 2위는 Amazon."},
+{c:4,q:"아마존에 대한 설명으로 옳지 않은 것은?",o:["2003년 홀푸드마켓 인수","1994년 7월 창업","본사는 미국 시애틀","2009년 재포스(ZAPPOS) 인수"],e:"홀푸드 인수는 2017년, 2003년은 흑자 시작 연도."},
+{c:4,q:"아마존 고 점포 수 변화로 옳은 것은?",o:["2021.3 32개 → 2025.11 16개","2021.3 16개 → 2025.11 32개","2021.3 56개 → 2025.11 32개","2018 32개 → 2025.11 56개"],e:"56개는 아마존 프레쉬(미국)."},
+{c:4,q:"돈키호테에 대한 설명으로 옳은 것은?",o:["1989년 소형 잡화점으로 창업, 2025.11 기준 783개(해외 123개)","1999년 창업, 2025.11 기준 123개","100엔숍에서 출발한 Value Store","교외형 대형 할인점 컨셉"],e:"Fun + 할인점, 도심형, 연평균 10% 이상."},
+{c:4,q:"퓨처스토아(Future Store)를 운영한 기업은?",o:["독일 메트로그룹","미국 월마트","프랑스 까르푸","독일 알디"],e:""},
+{c:4,q:"미국 파머스마켓의 주요 경쟁력으로 옳지 않은 것은?",o:["가격경쟁을 통한 최저가 판매","생산자 대면판매","스토리를 담은 차별화","현대사회의 메마름에 정을 제공"],e:"가격경쟁이 아닌 비가격경쟁."},
+{c:4,q:"스타벅스가 창업한 곳으로 소개된 전통시장은?",o:["시애틀 파이크 플레이스","LA 길모어 파머스마켓","뉴욕 첼시마켓","샌프란시스코 페리빌딩"],e:"Gum Wall도 여기."},
+{c:4,q:"Geography of Retailing에 해당하지 않는 것은?",o:["Political Geography","Physical Geography","Cultural Geography","Economic Geography"],e:""},
+{c:4,q:"글로벌화의 주요 동기에 해당하지 않는 것은?",o:["국내시장의 빠른 성장","국내시장 포화","신규시장 잠재성(BRICs 등)","WTO·FTA 하의 자유화 확대"],e:"포·잠·규·규·자."},
+{c:4,q:"정부규제와 관련해 슬라이드의 설명으로 옳은 것은?",o:["유럽·일본은 정부규제가 대체로 강하고 미국은 자유시장 원칙","미국은 규제가 강하고 유럽은 자유시장","일본은 자유시장, 유럽은 규제 강함","모든 선진국은 규제가 약함"],e:""},
+{c:4,q:"반스앤노블이 온라인에 대응한 방법은?",o:["어린이 스토리텔링 무대 + 스타벅스 협업 서점 카페","전 매장 무인화","전자책 단말기 무료 배포","온라인 전면 철수"],e:""},
+{c:4,q:"Value Store의 예로 옳은 것은?",o:["다이소, Dollar General","홀푸드, 트레이더 조스","코스트코, 샘스클럽","아마존 고, 아마존 프레쉬"],e:""}
+];
+
+/* ---------- 숫자·연도 ---------- */
+const NUMS = [
+ {c:1,l:"공정위 위원 수 (위원장·부위원장·상임·비상임)",v:"9명 (1·1·3·4)"},
+ {c:1,l:"사무처 수 / 지방사무소 수",v:"2개 / 5개"},
+ {c:1,l:"전원회의 / 소회의 개최 요일",v:"수요일 / 금요일"},
+ {c:1,l:"소회의 구성 인원",v:"3인 (상임위원 1인 주심 포함)"},
+ {c:1,l:"유통시장 전면 개방",v:"1996년"},
+ {c:1,l:"퀄컴 과징금 (부과 연도)",v:"1조 300억원 (2017)"},
+ {c:1,l:"퀄컴 대법원 최종 확정",v:"2023.4"},
+ {c:1,l:"퀄컴 한국시장 수입 × 과징금 비율",v:"7년간 38조원 × 2.8%"},
+ {c:1,l:"대규모유통업법 법정 정산기한",v:"60일 → 35일"},
+ {c:2,l:"카카오 계열사 수 (2025.5) vs 삼성",v:"115개 vs 60여개"},
+ {c:2,l:"미국 배달플랫폼 이용가격 (한국 대비)",v:"약 30% 더 비쌈"},
+ {c:2,l:"구글갑질방지법 (전기통신사업법 개정)",v:"2021.8"},
+ {c:2,l:"미국 하원 플랫폼 반독점법 법사위 통과",v:"2021년 말"},
+ {c:2,l:"EU DMA·DSA 발의",v:"2020.12"},
+ {c:2,l:"EU 플랫폼 공정성·투명성 규제 제정 / 시행",v:"2019.7 / 2020.7"},
+ {c:2,l:"애플 인앱결제 수수료",v:"30%"},
+ {c:2,l:"2024 매출: 쿠팡 / 네이버 / 카카오",v:"41.3조 / 10.7조 / 7.9조"},
+ {c:2,l:"2024 매출: 아마존 / 애플 / 구글 / 메타",v:"920조 / 555.2조 / 436.6조 / 204.2조"},
+ {c:3,l:"CAT 총수 (FOOD / LIFE STYLE)",v:"35 (18 / 17)"},
+ {c:3,l:"FOOD: 신선 / 가공 / HMR",v:"7 / 7 / 4"},
+ {c:3,l:"LIFE STYLE: 생활 / 가전 / 패션",v:"8 / 4 / 5"},
+ {c:3,l:"신상품평가 기간",v:"3개월"},
+ {c:3,l:"SKU 평가: 매출 / 지지율 / 이익액 / GMROI / 불량률",v:"30 / 20 / 20 / 20 / 10 %"},
+ {c:3,l:"협력업체 평가: 상품 / 공장 / 마케팅 / 품질 / 재무 / 기타",v:"30 / 30 / 10 / 15 / 10 / 5 %"},
+ {c:4,l:"월마트 매출 2004 / 2012 / 2019 / 2024 (US $bn)",v:"230 / 447 / 510 / 676"},
+ {c:4,l:"아마존 매출 2019 / 2024 (US $bn)",v:"233 / 393"},
+ {c:4,l:"2024 Schwarz / Aldi / Costco (US $bn)",v:"182 / 155 / 146"},
+ {c:4,l:"2004 / 2012 까르푸 (2위)",v:"65 / 113"},
+ {c:4,l:"아마존 창업 / 흑자 시작",v:"1994.7 / 2003년"},
+ {c:4,l:"아마존 연평균 성장률 (15년) / 종업원",v:"25% / 613,000명"},
+ {c:4,l:"재포스 인수 / 홀푸드 인수",v:"2009 / 2017"},
+ {c:4,l:"아마존 고 오픈 / 아마존 프레쉬 오픈 (슬라이드)",v:"2018.1 / 2018.8"},
+ {c:4,l:"아마존 고 점포 수 2021.3 → 2025.11",v:"32개 → 16개"},
+ {c:4,l:"아마존 프레쉬 점포 (미국) / 영국",v:"56개 / 20개 가까이 열었다 철수"},
+ {c:4,l:"돈키호테 창업 / 점포(2025.11) / 해외",v:"1989 / 783개 / 123개"},
+ {c:4,l:"돈키호테 연평균 성장률",v:"10% 이상 (Top 50)"}
+];
+
+/* ---------- 오타 수정 ---------- */
+const TYPO = [
+ {c:1,p:"5",f:"재적의원 과반수",t:"재적위원 과반수",w:"공정위는 ‘위원’으로 구성"},
+ {c:1,p:"6",f:"소지자보호관련법",t:"소비자보호관련법",w:""},
+ {c:1,p:"9",f:"공정거래를 법들 중에서",t:"공정거래 법들 중에서",w:"조사 오타"},
+ {c:1,p:"9",f:"불공정거래을 막기 위해",t:"불공정거래를 막기 위해",w:"조사 오타"},
+ {c:1,p:"10",f:"전자상거래에 이한 소비자 보호",t:"전자상거래에 의한 소비자 보호",w:""},
+ {c:1,p:"12",f:"리니언시(leiniency)",t:"리니언시(leniency)",w:"영문 철자"},
+ {c:2,p:"4",f:"전기통신사업자법 개정",t:"전기통신사업법 개정",w:"법률 정식 명칭은 ‘전기통신사업법’"},
+ {c:2,p:"7",f:"온라인 플랫폼 공정성 투명서 규제",t:"온라인 플랫폼 공정성·투명성 규제",w:""},
+ {c:3,p:"8",f:"협력 사운영 전략",t:"협력사 운영 전략",w:"띄어쓰기"},
+ {c:3,p:"8",f:"EDLP, KVI. High-end",t:"EDLP, KVI, High-end",w:"마침표 → 쉼표"},
+ {c:3,p:"14",f:"데이터 분석상 확실이 잘 팔일 상품이다",t:"데이터 분석상 확실히 잘 팔릴 상품이다",w:""},
+ {c:3,p:"26",f:"홀프드마켓 인수",t:"홀푸드마켓 인수",w:""},
+ {c:4,p:"2",f:"블루오션(Blue Oecan)",t:"블루오션(Blue Ocean)",w:"영문 철자"},
+ {c:4,p:"4",f:"남여에 관계없이 지식 (문장이 끊김)",t:"남녀에 관계없이 지식이 지배",w:"맞춤법 + 슬라이드에서 문장이 잘려 있어 의미에 맞게 보충"},
+ {c:4,p:"5",f:"소비체험관",t:"소니체험관 (추정)",w:"애플·삼성과 나란히 나열된 것으로 보아 ‘소니’의 오타로 추정. 확실하지 않음"},
+ {c:4,p:"17–18",f:"시애틀 파이크 프레이스",t:"시애틀 파이크 플레이스 (Pike Place)",w:"외래어 표기"},
+ {c:4,p:"21",f:"Trader’s Joe",t:"Trader Joe’s",w:"같은 슬라이드 위쪽에는 올바르게 적혀 있음"},
+ {c:4,p:"23",f:"General Dollar(1달러숍)",t:"Dollar General(1달러숍)",w:"미국 기업명"},
+ {c:4,p:"25",f:"Barns & Noble Case",t:"Barnes & Noble Case",w:"미국 서점 체인명"}
+];
+const CHECK = [
+ {c:1,p:"8",t:"할부거래법의 주요 내용에 ‘방문판매, 다단계’가 들어 있습니다. 실제로 방문판매·다단계는 별도의 방문판매법(방문판매 등에 관한 법률) 소관입니다. p.10에도 방문판매법이 따로 나옵니다. 시험에서 표를 그대로 묻는다면 슬라이드대로 쓰세요."},
+ {c:1,p:"11",t:"퀄컴 과징금은 공정위 의결이 2016년 12월이었습니다. 슬라이드는 2017년으로 적고 있으니 시험에는 2017로 쓰는 것이 안전합니다."},
+ {c:4,p:"10",t:"아마존 프레쉬 오프라인 매장 1호점은 2020년 하반기에 열린 것으로 알려져 있습니다. 슬라이드에는 ‘2018년 8월 오픈’으로 되어 있으니 시험에는 슬라이드 기준으로 쓰세요."},
+ {c:2,p:"5",t:"‘쿠팡 사태’는 슬라이드에 질문만 있고 내용이 없습니다. 수업 필기로 보충이 필요합니다."}
+];
+
+/* =========================================================
+   ENGINE
+   ========================================================= */
+const NAME = {1:"공정거래정책",2:"온라인 플랫폼",3:"머천다이징",4:"글로벌 유통트렌드"};
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const LS = { get(k,d){ try{ const v=localStorage.getItem("ydm_"+k); return v===null?d:JSON.parse(v) }catch(e){ return d } },
+             set(k,v){ try{ localStorage.setItem("ydm_"+k, JSON.stringify(v)) }catch(e){} } };
+let curCh = LS.get("ch", 0), done = LS.get("done", {}), hideMode = LS.get("hide","none"), view = LS.get("view","notes");
+const kw = s => String(s).replace(/\[\[(.+?)\]\]/g, '<span class="k">$1</span>');
+const plain = s => String(s).replace(/\[\[(.+?)\]\]/g, "$1").replace(/<[^>]+>/g,"").replace(/&amp;/g,"&");
+const nl = s => String(s).replace(/\n/g,"<br>");
+const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]} return a };
+const hash = s => { let h=0; for(const c of s) h=(h*31+c.charCodeAt(0))|0; return "h"+(h>>>0).toString(36) };
+const inCh = id => !curCh || id===curCh;
+const CHECK_SVG = '<svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+
+/* ---------- aisles ---------- */
+function renderAisles(){
+  $("#aisles").innerHTML = `<button class="aisle all" data-c="0" aria-pressed="${curCh===0}"><b>전체</b><span>시험범위</span></button>` +
+    CH.map(c=>`<button class="aisle c${c.id}" data-c="${c.id}" aria-pressed="${curCh===c.id}"><b>${c.id}</b><span>${NAME[c.id]}</span></button>`).join("");
+}
+$("#aisles").addEventListener("click", e=>{
+  const b=e.target.closest(".aisle"); if(!b) return;
+  curCh=+b.dataset.c; LS.set("ch",curCh); renderAisles(); renderAll();
+  b.scrollIntoView({inline:"nearest",block:"nearest",behavior:"smooth"});
+});
+
+/* ---------- notes ---------- */
+const liHTML = x => Array.isArray(x) ? `<li>${kw(x[0])}<ul>${x[1].map(liHTML).join("")}</ul></li>` : `<li>${kw(x)}</li>`;
+const tblHTML = t => `<div class="tbl"><table class="t"><thead><tr>${t[0].map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${
+  t.slice(1).map(r=>`<tr>${r.map(d=>`<td>${kw(d)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+function renderNotes(){
+  const q = $("#search").value.trim();
+  let h="";
+  CH.filter(c=>inCh(c.id)).forEach(c=>{
+    const secs = c.S.filter(s=>!q || plain(JSON.stringify(s)).includes(q));
+    if(!secs.length) return;
+    h += `<section class="chap c${c.id}"><header class="sign"><span class="no">${c.id}</span><div><h2>${c.title}</h2></div><p class="flow">${c.story}</p></header><div class="shelf">`;
+    secs.forEach(s=>{
+      const id=c.id+"-"+s.p, d=!!done[id];
+      h += `<article class="sl ${d?'done':''}" data-id="${id}">
+        <div class="sl-h"><span class="pg">p.${s.p}</span><h3>${s.t}${s.essay?'<span class="essay">서술형</span>':''}</h3>
+          <button class="got" aria-pressed="${d}" title="외운 슬라이드로 표시">${CHECK_SVG}외움</button></div>
+        <div class="sl-b">
+          ${s.b?`<ul>${s.b.map(liHTML).join("")}</ul>`:""}
+          ${s.tbl?tblHTML(s.tbl):""}
+          ${s.b2?`<ul>${s.b2.map(liHTML).join("")}</ul>`:""}
+          ${s.m?`<div class="mn"><span class="lock">암기법 보기</span><span class="big">${s.m[0]}</span><span class="why">${s.m[1]}</span></div>`:""}
+          ${s.n?`<div class="nt">${s.n}</div>`:""}
+          <button class="reveal">이 슬라이드 스티커 다 떼기</button>
+        </div></article>`;
+    });
+    h += `</div></section>`;
+  });
+  $("#notes").innerHTML = h || `<p class="lede">‘${q}’가 들어간 슬라이드가 없습니다. 다른 낱말로 찾아보세요.</p>`;
+  applyHide();
+  updateProg();
+}
+function applyHide(){
+  document.body.classList.toggle("hideall", hideMode==="all");
+  document.body.classList.toggle("half", hideMode==="half");
+  $$("#hideSeg button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.h===hideMode));
+  $$("#notes .k").forEach(k=>{ k.classList.remove("hide","show"); if(hideMode==="half" && Math.random()<.5) k.classList.add("hide"); });
+  $$("#notes .mn.open").forEach(m=>m.classList.remove("open"));
+  $("#notesLede").textContent = hideMode==="none"
+    ? "노란 밑줄이 외울 키워드입니다. 다 외운 슬라이드는 ‘외움’을 눌러 접어 두세요."
+    : "노란 스티커를 눌러 하나씩 떼어 보세요. 떼기 전에 답을 먼저 말해 보는 것이 핵심입니다.";
+}
+$("#hideSeg").onclick = e => { const b=e.target.closest("button"); if(!b) return; hideMode=b.dataset.h; LS.set("hide",hideMode); applyHide(); };
+$("#notes").addEventListener("click", e=>{
+  const k=e.target.closest(".k");
+  if(k && (hideMode==="all"||k.classList.contains("hide")) && !k.classList.contains("show")){ k.classList.add("show"); return; }
+  const mn=e.target.closest(".mn"); if(mn && hideMode==="all"){ mn.classList.add("open"); return; }
+  const rv=e.target.closest(".reveal");
+  if(rv){ const sl=rv.closest(".sl"); sl.querySelectorAll(".k").forEach(x=>x.classList.add("show")); sl.querySelector(".mn")?.classList.add("open"); return; }
+  const g=e.target.closest(".got");
+  if(g){ const sl=g.closest(".sl"), id=sl.dataset.id, on=g.getAttribute("aria-pressed")!=="true";
+    if(on) done[id]=1; else delete done[id]; LS.set("done",done);
+    g.setAttribute("aria-pressed",on); sl.classList.toggle("done",on); updateProg(); }
+});
+$("#openDone").onchange = e => document.body.classList.toggle("notes-open", e.target.checked);
+let st0; $("#search").oninput = () => { clearTimeout(st0); st0=setTimeout(renderNotes,150); };
+
+function updateProg(){
+  const all = CH.flatMap(c=>c.S.map(s=>c.id+"-"+s.p));
+  const n = all.filter(id=>done[id]).length;
+  $("#meter").style.width = (n/all.length*100)+"%";
+  $("#meter").parentElement.title = `외운 슬라이드 ${n} / ${all.length}`;
+}
+
+/* ---------- flashcards ---------- */
+let ftype = LS.get("ftype","all"), queue=[], cur=null, flipped=false;
+function buildCards(type){
+  const out=[];
+  CH.forEach(c=>c.S.forEach(s=>{
+    const ctx = `p.${s.p} ${s.t}`;
+    if(type!=="cloze") (s.c||[]).forEach(([q,a])=>out.push({ch:c.id, ctx, q:nl(q), a:nl(a), kind:"list", id:hash("L"+q)}));
+    if(type!=="list"){
+      const flat=[]; const walk=x=>{ if(Array.isArray(x)){flat.push(x[0]); x[1].forEach(walk)} else flat.push(x) };
+      (s.b||[]).forEach(walk); (s.b2||[]).forEach(walk);
+      if(s.tbl){ const hd=s.tbl[0]; let carry="";
+        s.tbl.slice(1).forEach(r=>{ if(r[0]) carry=r[0];
+          flat.push(r.map((v,i)=>{ const val = i===0 && !v ? carry.replace(/\[\[|\]\]/g,"") : String(v); return val ? `${hd[i]}: ${val}` : ""; }).filter(Boolean).join("\n")); }); }
+      flat.forEach(t=>{
+        if(!/\[\[/.test(t) || plain(t).length<6) return;
+        out.push({ch:c.id, ctx, q:nl(t.replace(/\[\[(.+?)\]\]/g,'<span class="gap"></span>')), a:nl(kw(t)), kind:"cloze", id:hash("C"+t)});
+      });
+    }
+  }));
+  return out;
+}
+function deckCards(){ return buildCards(ftype).filter(c=>inCh(c.ch)); }
+function newQueue(){
+  const st=LS.get("fc",{});
+  let cards=deckCards();
+  if($("#skipKnown").checked) cards=cards.filter(c=>(st[c.id]?.b??0)<3);
+  queue=[0,1,2,3].flatMap(b=>shuffle(cards.filter(c=>(st[c.id]?.b??0)===b)));
+  $$("#cardSeg button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.ft===ftype));
+  nextCard();
+}
+function tally(){
+  const st=LS.get("fc",{}), cards=deckCards(), cnt=[0,0,0,0]; let seen=0;
+  cards.forEach(c=>{ const s=st[c.id]; if(s){cnt[s.b]++; seen++;} });
+  const n=cards.length||1;
+  return `<div class="tally"><span>남은 카드 <b>${queue.length+(cur?1:0)}</b></span><span>처음 보는 카드 <b>${cards.length-seen}</b></span>
+    <span><i class="dot" style="background:var(--no)"></i>몰라 <b>${cnt[0]}</b></span><span><i class="dot" style="background:var(--meh)"></i>애매 <b>${cnt[1]}</b></span><span><i class="dot" style="background:var(--ok)"></i>알아 <b>${cnt[2]+cnt[3]}</b></span></div>
+    <div class="stack"><i style="width:${cnt[0]/n*100}%;background:var(--no)"></i><i style="width:${cnt[1]/n*100}%;background:var(--meh)"></i><i style="width:${(cnt[2]+cnt[3])/n*100}%;background:var(--ok)"></i></div>`;
+}
+function nextCard(){ cur=queue.shift()||null; flipped=false; drawCard(); }
+function drawCard(){
+  const d=$("#deck");
+  if(!cur){ d.innerHTML=tally()+`<div class="endcard"><p>이번 판의 카드를 모두 넘겼습니다.</p><button class="btn" id="again">새로 섞어서 다시 하기</button></div>`; $("#again").onclick=newQueue; return; }
+  const prev=LS.get("fc",{})[cur.id];
+  const was=prev?["지난번에 몰랐던 카드","지난번에 애매했던 카드","지난번에 맞힌 카드","두 번 맞힌 카드"][prev.b]:"";
+  d.innerHTML=tally()+`
+    <article class="tag c${cur.ch}" id="tag" tabindex="0" aria-label="카드. 눌러서 답 보기">
+      <div class="tag-h"><span class="no">${cur.ch}</span><span>${cur.ctx}</span></div>
+      <div class="tag-q">${cur.q}</div>
+      ${cur.kind==="list"?`<textarea id="scratch" rows="2" placeholder="생각나는 만큼 적어 보기 (안 적어도 됩니다)"></textarea>`:""}
+      <div class="tag-a">${cur.a}</div>
+      <div class="tag-tip">${cur.kind==="list"?"목록 외우기":"빈칸 채우기"}${was?`, ${was}`:""}. 눌러서 답 보기</div>
+    </article>
+    <div class="rate">
+      <button class="r0" data-r="0" disabled>몰라<small>곧 다시</small></button>
+      <button class="r1" data-r="1" disabled>애매<small>판 끝에 다시</small></button>
+      <button class="r2" data-r="2" disabled>알아<small>넘기기</small></button>
+    </div>`;
+  const tag=$("#tag");
+  tag.onclick=e=>{ if(e.target.id!=="scratch") flip(); };
+  $$(".rate button").forEach(b=>b.onclick=()=>rate(+b.dataset.r));
+  let x0=null,y0=null;
+  tag.addEventListener("touchstart",e=>{ if(e.target.id==="scratch") return; x0=e.touches[0].clientX; y0=e.touches[0].clientY; },{passive:true});
+  tag.addEventListener("touchmove",e=>{ if(x0===null||!flipped) return; const dx=e.touches[0].clientX-x0;
+    tag.classList.toggle("nudge-r",dx>40); tag.classList.toggle("nudge-l",dx<-40); },{passive:true});
+  tag.addEventListener("touchend",e=>{ if(x0===null) return; const dx=e.changedTouches[0].clientX-x0, dy=e.changedTouches[0].clientY-y0; x0=null;
+    tag.classList.remove("nudge-r","nudge-l");
+    if(flipped && Math.abs(dx)>70 && Math.abs(dx)>Math.abs(dy)*1.5){ e.preventDefault(); rate(dx>0?2:0); } });
+}
+function flip(){ if(!cur||flipped) return; flipped=true; $("#tag").classList.add("flip"); $$(".rate button").forEach(b=>b.disabled=false); }
+function rate(r){
+  if(!cur||!flipped) return;
+  const st=LS.get("fc",{}), prev=st[cur.id]?.b;
+  st[cur.id]={b: r===2 ? (prev>=2?3:2) : r, t:Date.now()}; LS.set("fc",st);
+  if(r===0) queue.splice(Math.min(3,queue.length),0,cur);
+  if(r===1) queue.push(cur);
+  nextCard();
+}
+$("#cardSeg").onclick=e=>{ const b=e.target.closest("button"); if(!b) return; ftype=b.dataset.ft; LS.set("ftype",ftype); newQueue(); };
+$("#skipKnown").onchange=newQueue;
+
+/* ---------- quiz ---------- */
+let qs=[], qi=0, qscore=0, qwrong=[], qanswered=false;
+function startQuiz(list){
+  qs=shuffle(list||QZ.filter(q=>inCh(q.c))).map(q=>({...q, opts:shuffle(q.o)}));
+  qi=0; qscore=0; qwrong=[]; drawQ();
+}
+function drawQ(){
+  const box=$("#quiz");
+  if(qi>=qs.length){
+    const pct=Math.round(qscore/qs.length*100);
+    box.innerHTML=`<div class="result"><div class="score">${qscore}<small> / ${qs.length}문제</small></div>
+      <p>${pct>=90?"거의 다 외웠습니다. 틀린 문제만 한 번 더 보세요.":pct>=70?"틀린 문제가 나온 슬라이드를 노트에서 다시 읽어 보세요.":"노트를 ‘전부 가리기’로 한 바퀴 돈 다음 다시 풀어 보세요."}</p>
+      ${qwrong.map(w=>`<div class="miss"><div>${w.q}</div><div class="a">${w.o[0]}</div>${w.e?`<div class="e">${w.e}</div>`:""}</div>`).join("")}
+      <div class="row-btns">${qwrong.length?`<button class="btn" id="rW">틀린 ${qwrong.length}문제만 다시 풀기</button>`:""}<button class="btn line" id="rA">처음부터 다시 풀기</button></div></div>`;
+    $("#rA").onclick=()=>startQuiz();
+    if($("#rW")) $("#rW").onclick=()=>startQuiz(qwrong);
+    return;
+  }
+  const q=qs[qi]; qanswered=false;
+  box.innerHTML=`<div class="qhead"><span>${qi+1} / ${qs.length}</span><span class="bar"><i style="width:${qi/qs.length*100}%"></i></span><span>맞힘 ${qscore}</span></div>
+    <div class="qcard c${q.c}"><div class="from">${q.c}. ${NAME[q.c]}</div><h3>${q.q}</h3>
+      ${q.opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="n">${i+1}</span><span>${o}</span></button>`).join("")}
+      <div class="verdict" id="verdict"></div></div>
+    <div class="qfoot"><button class="btn line" id="qRe">처음부터</button><button class="btn" id="qNext" hidden>다음 문제</button></div>`;
+  $$(".opt").forEach(b=>b.onclick=()=>answer(+b.dataset.i));
+  $("#qNext").onclick=()=>{qi++;drawQ();window.scrollTo({top:0});};
+  $("#qRe").onclick=()=>startQuiz();
+}
+function answer(i){
+  if(qanswered) return; qanswered=true;
+  const q=qs[qi], ok=q.opts[i]===q.o[0];
+  $$(".opt").forEach((b,j)=>{ b.disabled=true; if(q.opts[j]===q.o[0]) b.classList.add("ok"); else if(j===i) b.classList.add("no"); else b.classList.add("dim"); });
+  if(ok) qscore++; else qwrong.push(q);
+  const v=$("#verdict"); v.innerHTML=(ok?`<b class="y">맞았습니다.</b> `:`<b class="x">틀렸습니다.</b> 정답은 ‘${q.o[0]}’입니다. `)+(q.e||""); v.classList.add("on");
+  $("#qNext").hidden=false; $("#qNext").focus({preventScroll:true});
+}
+
+/* ---------- mnemonics ---------- */
+function renderMn(){
+  let h="";
+  CH.filter(c=>inCh(c.id)).forEach(c=>{
+    const rows=c.S.filter(s=>s.m); if(!rows.length) return;
+    h+=`<div class="c${c.id}"><div class="minisign"><span class="no">${c.id}</span>${NAME[c.id]}</div><div class="mlist">`+
+      rows.map(s=>`<button class="mrow"><span class="big">${s.m[0]}</span><span class="why"><span class="k hide">${s.m[1]}</span></span><span class="src">p.${s.p} ${s.t}</span></button>`).join("")+`</div></div>`;
+  });
+  $("#mnlist").innerHTML=h;
+}
+$("#mnlist").addEventListener("click",e=>{ const r=e.target.closest(".mrow"); if(r) r.querySelector(".k").classList.toggle("show"); });
+
+/* ---------- numbers ---------- */
+function renderNums(){
+  const hid=$("#numHide").checked; let h="";
+  CH.filter(c=>inCh(c.id)).forEach(c=>{
+    const ns=NUMS.filter(n=>n.c===c.id); if(!ns.length) return;
+    h+=`<div class="sec c${c.id}"><span class="no">${c.id}</span>${NAME[c.id]}</div><div class="prices">`+
+      ns.map(n=>`<button class="price c${c.id}"><span class="l">${n.l}</span><span class="v"><span class="k ${hid?'hide':''}">${n.v}</span></span></button>`).join("")+`</div>`;
+  });
+  $("#numlist").innerHTML=h;
+}
+$("#numlist").addEventListener("click",e=>{ const p=e.target.closest(".price"); if(p) p.querySelector(".k").classList.toggle("show"); });
+$("#numHide").onchange=renderNums;
+
+/* ---------- typos ---------- */
+function renderTypo(){
+  let h="";
+  CH.filter(c=>inCh(c.id)).forEach(c=>{
+    const ts=TYPO.filter(t=>t.c===c.id); if(!ts.length) return;
+    h+=`<div class="sec c${c.id}"><span class="no">${c.id}</span>${NAME[c.id]}</div><div class="tlist">`+
+      ts.map(t=>`<div class="trow c${c.id}"><span class="p">p.${t.p}</span><del>${t.f}</del> → <ins>${t.t}</ins>${t.w?`<span class="w">${t.w}</span>`:""}</div>`).join("")+`</div>`;
+  });
+  const ck=CHECK.filter(x=>inCh(x.c));
+  if(ck.length) h+=`<div class="sec">사실 확인이 필요한 곳</div><div class="tlist">`+ck.map(x=>`<div class="trow c${x.c}"><span class="p">${x.c}강 p.${x.p}</span>${x.t}</div>`).join("")+`</div>`;
+  $("#typolist").innerHTML=h;
+}
+$("#typoBtn").textContent=`오타 ${TYPO.length}건`;
+
+/* ---------- views & keys ---------- */
+function setView(v){
+  view=v; LS.set("view",v);
+  $$("[data-v]").forEach(b=>b.setAttribute("aria-current", b.dataset.v===v ? "page" : "false"));
+  $$(".view").forEach(s=>s.classList.toggle("on", s.id==="v-"+v));
+  if(v==="cards" && !cur && !queue.length) newQueue();
+  if(v==="quiz" && !qs.length) startQuiz();
+  window.scrollTo({top:0});
+}
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-v]"); if(b) setView(b.dataset.v); });
+function renderAll(){
+  renderNotes(); renderMn(); renderNums(); renderTypo();
+  queue=[]; cur=null; qs=[];
+  if(view==="cards") newQueue();
+  if(view==="quiz") startQuiz();
+}
+document.addEventListener("keydown",e=>{
+  if(e.target.matches("input,textarea")){ if(e.key==="Escape") e.target.blur(); return; }
+  if(e.metaKey||e.ctrlKey||e.altKey) return;
+  if(view==="notes" && /^[bBㅠ]$/.test(e.key)){ hideMode = hideMode==="all"?"none":"all"; LS.set("hide",hideMode); applyHide(); }
+  if(view==="cards"){
+    if(e.code==="Space"||e.key==="Enter"){ e.preventDefault(); flip(); }
+    else if(["1","2","3"].includes(e.key)) rate(+e.key-1);
+  }
+  if(view==="quiz"){
+    if(["1","2","3","4"].includes(e.key)) answer(+e.key-1);
+    else if(e.key==="Enter" && qanswered && document.activeElement?.id!=="qNext"){ e.preventDefault(); qi++; drawQ(); }
+  }
+});
+
+renderAisles(); renderAll(); setView(view);
+</script>
+</body>
+</html>
