@@ -132,6 +132,14 @@ kbd{font-family:var(--body);font-size:12px;font-weight:700;border:1px solid var(
 .pick-out{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:700;
   color:var(--pick);box-shadow:inset 0 0 0 1.5px var(--pick)}
 .pick-out[hidden]{display:none}
+body:not(.onepass) .r1-only{display:none!important}
+.weak-btn[aria-disabled="true"]{opacity:.5;cursor:default}
+#tg.drill .tg-nodrill{display:none}
+.tg-row{margin:12px 0 0;padding-top:8px;border-top:1px dashed var(--rule2)}
+.tg-row:first-child{border-top:0;margin-top:4px}
+.tg-src{font-size:12px;font-weight:700;color:var(--ink2);line-height:1.4}
+.tg-row ul{margin:2px 0 0!important}
+.tg-row .tbl{margin-top:4px}
 #pickDlg{border:0;border-radius:16px;padding:20px 18px;width:min(560px,calc(100vw - 32px));background:var(--paper);color:var(--ink);box-shadow:0 10px 40px rgba(0,0,0,.25)}
 #pickDlg::backdrop{background:rgba(0,0,0,.4)}
 #pickDlg h3{margin:0 0 6px;font-size:18px}
@@ -377,6 +385,7 @@ table.t td:first-child{font-weight:650;white-space:nowrap}
         <span class="seg" id="hideSeg"><button data-h="none">없음</button><button data-h="half">절반</button><button data-h="all">전부</button></span></span>
       <label class="sw"><input type="checkbox" id="openDone"> 외운 슬라이드도 펼치기</label>
       <label class="sw pk pick-only"><input type="checkbox" id="pickMode"> 1회독 고르기</label>
+      <button class="pick-out r1-only weak-btn" id="weakBtn" title="초성·빈칸 단계에서 막힌 단어를 모아 빈칸으로 칩니다">약한 단어 <b id="weakN">0</b>개 모아 치기</button>
       <button class="pick-out pick-only" id="pickOut" hidden>고른 키워드 <b id="pickN">0</b>개 내보내기</button>
       <input class="search" id="search" type="search" placeholder="키워드 찾기 (예: 리니언시)" enterkeyhint="search">
     </div>
@@ -438,12 +447,12 @@ table.t td:first-child{font-weight:650;white-space:nowrap}
     <div class="tg-f" id="tgPlay">
       <input id="tgIn" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="분홍 칸에 들어갈 말을 치고 Enter">
       <div id="tgMsg"></div>
-      <div class="tg-meta"><span id="tgLeft"></span><span><span class="keys"><kbd>Enter</kbd> 확인 · <kbd>Tab</kbd> 힌트 · <kbd>←</kbd><kbd>→</kbd> 단계 이동 · <kbd>↓</kbd> 이 단계 다시 · <kbd>Del</kbd> 지금 단어 빼기(입력칸이 비었을 때) · <kbd>Esc</kbd> 닫기</span><button class="tg-hint" id="tgHintBtn">힌트 보기</button><button class="tg-hint" id="tgSkipBtn">이 단어 빼기</button></span></div>
+      <div class="tg-meta"><span id="tgLeft"></span><span><span class="keys"><kbd>Enter</kbd> 확인 · <kbd>Tab</kbd> 힌트 · <span class="tg-nodrill"><kbd>←</kbd><kbd>→</kbd> 단계 이동 · </span><kbd>↓</kbd> 처음부터 다시 · <kbd>Del</kbd> 지금 단어 빼기(입력칸이 비었을 때) · <kbd>Esc</kbd> 닫기</span><button class="tg-hint" id="tgHintBtn">힌트 보기</button><button class="tg-hint" id="tgSkipBtn">이 단어 빼기</button></span></div>
     </div>
     <div class="tg-f" id="tgEnd" hidden>
       <div id="tgStat"></div>
       <div class="row-btns" id="tgBtns"></div>
-      <p style="margin:10px 0 0"><span class="keys"><kbd>→</kbd> 다음 단계 · <kbd>←</kbd> 이전 단계 · <kbd>↓</kbd> 이 단계 다시</span></p>
+      <p style="margin:10px 0 0"><span class="keys"><span class="tg-nodrill"><kbd>→</kbd> 다음 단계 · <kbd>←</kbd> 이전 단계 · </span><kbd>↓</kbd> 처음부터 다시</span></p>
     </div>
   </dialog>
 
@@ -1193,6 +1202,7 @@ function renderNotes(){
   tagPicks();
   applyHide();
   updateProg();
+  if(typeof updateWeakBtn==="function") updateWeakBtn();
 }
 function applyHide(){
   const m = picking ? "none" : hideMode;   // 고르는 동안에는 키워드를 모두 보여 줌
@@ -1288,12 +1298,46 @@ const CHO="ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
 const chosung = w => [...w].map(ch=>{ const c=ch.charCodeAt(0)-0xAC00; return c>=0 && c<11172 ? CHO[(c/588)|0] : ch; }).join("")
   .replace(/[A-Za-z]{2,}/g, m=>m[0]+"_".repeat(m.length-1));
 const tgNorm = s => String(s).toLowerCase().replace(/[\s·・.,()\[\]{}'"‘’“”\-–—\/~!?:;&]/g,"");
-const tgAccept = w => new Set([tgNorm(w), tgNorm(w.replace(/\([^)]*\)/g,""))].filter(Boolean));   // 괄호 속은 빼고 쳐도 정답
+// 너그러운 채점: 표시되는 원래 표기는 그대로 두고, 정답으로 받아 줄 표기만 넓힘
+//  - 'A / B'      → A만, B만 쳐도 정답
+//  - '말(설명)'    → 괄호 빼고 / 괄호 속이 영어나 짧은 말이면 앞말 대신 괄호 속을 쳐도 정답 (리니언시(leniency) → leniency)
+//  - 영어 낱말     → 한글로 쳐도 정답 (고객 Trend → 고객 트렌드)
+const TG_EN = {trend:["트렌드","트랜드"], data:["데이터","데이타"], plan:["플랜","계획"], point:["포인트"], "life style":["라이프스타일"],
+  "price line":["프라이스라인","가격라인"], cat:["카테고리","캣"], pl:["피엘","자체상표","자체브랜드"], pb:["피비","자체브랜드"], nb:["엔비","제조업체브랜드"],
+  ai:["에이아이","인공지능"], md:["엠디"], sku:["에스케이유"], it:["아이티"], fun:["펀","재미"], story:["스토리"], buy:["바이"]};
+function tgAccept(w){
+  const V=new Set([w]), each=f=>[...V].forEach(v=>[].concat(f(v)).forEach(x=>x && V.add(x)));
+  if(w.includes("/")) w.split("/").forEach(x=>V.add(x));
+  each(v=>v.replace(/\s*\([^)]*\)/g,""));
+  each(v=>v.replace(/([^\s()\/]+)\(([^)]*)\)/g,(m,a,b)=>/[A-Za-z]/.test(b) || tgNorm(b).length<=4 ? b : m));
+  for(const [en,kos] of Object.entries(TG_EN)){
+    const re=new RegExp(`(^|[^A-Za-z])${en.replace(" ","\\s*")}(?![A-Za-z])`,"gi");
+    each(v=>{ re.lastIndex=0; return re.test(v) ? kos.map(ko=>v.replace(re,(m,pre)=>pre+ko)) : null; });
+  }
+  return new Set([...V].map(tgNorm).filter(Boolean));
+}
 const esc = s => String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const TG_ST = [["따라 치기","흐리게 보이는 답을 그대로 쳐 보세요. 손으로 한 번 써 보는 단계입니다."],
                ["초성 힌트","초성만 보고 떠올려서 치세요. 틀리거나 힌트를 본 키워드는 끝에 한 번 더 나옵니다."],
                ["빈칸","힌트 없이 떠올려서 치세요. 틀리거나 힌트를 본 키워드는 끝에 한 번 더 나옵니다."]];
 let TG=null, tgPending=false, tgSkip=LS.get("tgSkip",{});   // tgSkip: 게임에서 뺀 키워드 (1회독 표시와는 별개)
+// 약한 단어: 초성·빈칸 단계에서 틀리거나 힌트를 본 키워드. {열쇠: {n:막힌 횟수, c:연속으로 막힘 없이 맞힌 횟수}}
+// 빈칸(3단계)이나 모아 치기에서 막힘 없이 2번 연속 맞히면 목록에서 빠짐
+let tgWeak=LS.get("tgWeak",{});
+const WEAK_PASS=2, WEAK_MAX=30;
+const KEYINFO=new Map(ALLKEYS.map(x=>[x.key,x]));
+function weakMiss(key){ const e=tgWeak[key]||(tgWeak[key]={n:0,c:0}); e.n++; e.c=0; LS.set("tgWeak",tgWeak); }
+function weakClean(key){ const e=tgWeak[key]; if(!e) return null;
+  if(++e.c>=WEAK_PASS){ delete tgWeak[key]; LS.set("tgWeak",tgWeak); return "out"; }
+  LS.set("tgWeak",tgWeak); return "up"; }
+const weakKeys = () => Object.keys(tgWeak).filter(k=>KEYINFO.has(k) && inCh(KEYINFO.get(k).c) && isPick(k) && !tgSkip[k]);
+function updateWeakBtn(){
+  const n=weakKeys().length, b=$("#weakBtn"); $("#weakN").textContent=n;
+  b.setAttribute("aria-disabled", !n);
+  b.title = n ? "초성·빈칸 단계에서 막힌 단어만 모아 빈칸으로 칩니다" : "아직 약한 단어가 없습니다. 슬라이드 타자 게임의 초성·빈칸 단계에서 막힌 단어가 여기 모입니다.";
+}
+const slideBody = s => (s.b?`<ul>${s.b.map(liHTML).join("")}</ul>`:"")+(s.tbl?tblHTML(s.tbl):"")+(s.b2?`<ul>${s.b2.map(liHTML).join("")}</ul>`:"");
+const tgDrillOn = () => TG && TG.mode==="drill";
 // 정답·오답 효과음 (파일 없이 Web Audio로 합성)
 let tgAC=null, tgSndOn=LS.get("tgSnd",true);
 function tgBeep(ok){
@@ -1316,25 +1360,62 @@ function tgBeep(ok){
 function tgSndDraw(){ const b=$("#tgSnd"); b.setAttribute("aria-pressed",tgSndOn); b.textContent=tgSndOn?"소리 켬":"소리 끔"; }
 function tgOpen(id){
   const [c,p]=id.split("-"), s=CH.find(x=>x.id===+c).S.find(x=>x.p===p), keys=slideKeys(+c,s), body=$("#tgBody");
-  body.innerHTML=(s.b?`<ul>${s.b.map(liHTML).join("")}</ul>`:"")+(s.tbl?tblHTML(s.tbl):"")+(s.b2?`<ul>${s.b2.map(liHTML).join("")}</ul>`:"");
+  body.innerHTML=slideBody(s);
   const items=[];
   body.querySelectorAll(".k").forEach((k,i)=>{
     if(!isPick(keys[i])){ k.className=""; return; }
     const w=k.textContent.trim(); k.className="gk"; k.style.minWidth=Math.max(2.4, w.length*1.05)+"em";
-    items.push({w, ok:tgAccept(w), el:k, miss:0, key:keys[i], skip:!!tgSkip[keys[i]]});
+    items.push({w, ok:tgAccept(w), full:tgNorm(w), el:k, miss:0, key:keys[i], skip:!!tgSkip[keys[i]]});
   });
   if(!items.length) return;
   TG={id, s, items, t0:Date.now()};
+  $("#tgSteps").hidden=false; $("#tg").classList.remove("drill");
   $("#tgTitle").textContent=`p.${s.p} ${plain(s.t)}`;
   if(!$("#tg").open) $("#tg").showModal();
   tgStage(0);
+}
+// 약한 단어 모아 치기: 막혔던 키워드가 든 줄만 슬라이드 곳곳에서 모아 빈칸으로 침
+function tgDrill(){
+  const ks=weakKeys().sort((a,b)=>tgWeak[b].n-tgWeak[a].n).slice(0,WEAK_MAX);
+  if(!ks.length){ if($("#tg").open) $("#tg").close(); updateWeakBtn(); return; }
+  const want=new Set(ks), rows=new Map(), tmp=document.createElement("div");
+  // 슬라이드별로 원래 모양대로 그린 뒤, 약한 키워드가 든 줄(li·표의 행)만 떼어 옴. 같은 줄의 약한 키워드는 한 줄에 함께
+  [...new Set(ks.map(k=>k.split("|")[0]))].forEach(id=>{
+    const {c,s}=KEYINFO.get(ks.find(k=>k.startsWith(id+"|"))), keys=slideKeys(c,s);
+    tmp.innerHTML=slideBody(s);
+    tmp.querySelectorAll(".k").forEach((k,i)=>{
+      if(!want.has(keys[i])) return;
+      const box=k.closest("li, tr"); k.dataset.key=keys[i];
+      if(!rows.has(box)) rows.set(box,{c,s,box});
+    });
+    rows.forEach(r=>{ if(r.s!==s || r.html) return;
+      const cl=r.box.cloneNode(true);
+      if(cl.tagName==="LI") cl.querySelectorAll("ul").forEach(u=>u.remove());
+      r.html = cl.tagName==="LI" ? `<ul>${cl.outerHTML}</ul>`
+        : `<div class="tbl"><table class="t"><thead>${r.box.closest("table").tHead.innerHTML}</thead><tbody>${cl.outerHTML}</tbody></table></div>`;
+    });
+  });
+  const body=$("#tgBody"), list=shuffle([...rows.values()]);
+  body.innerHTML=list.map(r=>`<div class="tg-row"><div class="tg-src">${r.c}강 p.${r.s.p} ${esc(plain(r.s.t))}</div>${r.html}</div>`).join("");
+  const items=[];
+  body.querySelectorAll(".k").forEach(k=>{
+    const key=k.dataset.key;
+    if(!key || !want.has(key)){ k.className=""; return; }
+    const w=k.textContent.trim(); k.className="gk"; k.style.minWidth=Math.max(2.4, w.length*1.05)+"em";
+    items.push({w, ok:tgAccept(w), full:tgNorm(w), el:k, miss:0, key, skip:false});
+  });
+  TG={mode:"drill", id:null, items, t0:Date.now(), weakOut:0};
+  $("#tgTitle").textContent=`약한 단어 모아 치기 · ${curCh ? curCh+"강" : "전체"}`;
+  $("#tgSteps").hidden=true; $("#tg").classList.add("drill");
+  if(!$("#tg").open) $("#tg").showModal();
+  tgStage(2);
 }
 function tgMsg(t, cls=""){ const m=$("#tgMsg"); m.textContent=t; m.className=cls; }
 function tgStage(st){
   Object.assign(TG,{stage:st, queue:TG.items.map((_,i)=>i).filter(i=>!TG.items[i].skip), cur:null, help:0, t0:Date.now()});
   TG.items.forEach(it=>{ it.done=false; it.miss=0; });   // 기록은 단계마다 새로
   $$("#tgSteps button").forEach((b,i)=>b.setAttribute("aria-pressed", i===st));
-  $("#tgHow").textContent=TG_ST[st][1];
+  $("#tgHow").textContent = tgDrillOn() ? `막혔던 단어만 모아 빈칸으로 나옵니다. 막힘 없이 ${WEAK_PASS}번 연속 맞히면 약한 단어에서 빠집니다.` : TG_ST[st][1];
   $("#tgPlay").hidden=false; $("#tgEnd").hidden=true; tgMsg("");
   tgNext();
 }
@@ -1356,7 +1437,7 @@ function tgDraw(){
     it.el.textContent = txt || "\u00a0";
     it.el.classList.toggle("cur", cur); it.el.classList.toggle("done", !!it.done); it.el.classList.toggle("ghost", !it.done && !!txt);
   });
-  $("#tgLeft").textContent = TG.cur===null ? "" : `${TG.stage+1}단계 · 남은 키워드 ${TG.queue.length+1}개`;
+  $("#tgLeft").textContent = TG.cur===null ? "" : `${tgDrillOn() ? "약한 단어" : TG.stage+1+"단계"} · 남은 키워드 ${TG.queue.length+1}개`;
   $("#tgHintBtn").hidden = TG.cur===null || Math.min(2, base+TG.help)===2;
   $("#tgSkipBtn").hidden = TG.cur===null;
   const ns=TG.items.filter(x=>x.skip).length, ub=$("#tgUnskip");
@@ -1367,12 +1448,15 @@ function tgSubmit(){
   const inp=$("#tgIn"), v=tgNorm(inp.value), it=TG.items[TG.cur]; if(!v) return;
   if(it.ok.has(v)){
     it.done=true; tgBeep(true); it.el.classList.remove("pop"); void it.el.offsetWidth; it.el.classList.add("pop");
+    const alt = v!==it.full ? ` 원래 표기는 ‘${it.w}’입니다.` : "";
+    const wk = TG.stage===2 && !it.miss ? weakClean(it.key) : null;   // 빈칸에서 한 번에 맞힘
+    if(wk==="out") TG.weakOut=(TG.weakOut||0)+1;
     if(TG.stage>0 && TG.help>0){ TG.queue.push(TG.cur); tgMsg(`정답. 막혔던 ‘${it.w}’는 끝에 한 번 더 나옵니다.`,"ok"); }
-    else tgMsg("정답!","ok");
+    else tgMsg("정답!"+alt+(wk==="out" ? ` ‘${it.w}’는 약한 단어에서 빠졌습니다.` : wk==="up" && tgDrillOn() ? " 한 번 더 맞히면 약한 단어에서 빠집니다." : ""),"ok");
     tgNext();
   } else {
     tgBeep(false);
-    if(TG.stage>0){ it.miss++; TG.help++; }
+    if(TG.stage>0){ it.miss++; TG.help++; weakMiss(it.key); }
     inp.classList.remove("bad"); void inp.offsetWidth; inp.classList.add("bad"); inp.select();
     const lv=Math.min(2,[2,1,0][TG.stage]+TG.help);
     tgMsg(TG.stage===0 ? "글자가 다릅니다. 흐린 답을 보고 다시 쳐 보세요." : lv===2 ? "틀렸습니다. 이제 답이 보이니 그대로 쳐 보세요." : "틀렸습니다. 초성을 보고 다시 떠올려 보세요.","no");
@@ -1382,7 +1466,7 @@ function tgSubmit(){
 function tgHint(){
   if(!TG || TG.cur===null || TG.stage===0) return;
   const base=[2,1,0][TG.stage]; if(base+TG.help>=2) return;
-  TG.help++; TG.items[TG.cur].miss++; tgDraw(); $("#tgIn").focus();
+  TG.help++; TG.items[TG.cur].miss++; weakMiss(TG.items[TG.cur].key); tgDraw(); $("#tgIn").focus();
   tgMsg(base+TG.help>=2 ? "답을 보여 드렸습니다. 그대로 쳐 보세요." : "초성을 보여 드렸습니다.");
 }
 function tgFinish(){
@@ -1394,11 +1478,22 @@ function tgFinish(){
   }
   const st=TG.stage, last=st===2, n=act.length, sec=Math.round((Date.now()-TG.t0)/1000),
         hard=act.filter(x=>x.miss).sort((a,b)=>b.miss-a.miss), misses=hard.reduce((a,x)=>a+x.miss,0);
+  updateWeakBtn();
+  if(tgDrillOn()){
+    const left=weakKeys().length;
+    $("#tgStat").innerHTML =
+      `<p class="tg-big">약한 단어 ${n}개를 모두 쳤습니다.</p>
+       <p>걸린 시간 ${Math.floor(sec/60)}분 ${sec%60}초 · 틀리거나 힌트 본 횟수 ${misses}번${TG.weakOut ? ` · 약한 단어에서 빠진 단어 ${TG.weakOut}개` : ""}</p>` +
+      (hard.length ? `<p>이번에도 막힌 키워드: ${hard.slice(0,8).map(x=>`<b>${esc(x.w)}</b>${x.miss>1?` ×${x.miss}`:""}`).join(", ")}</p>` : "") +
+      `<p>${left ? `남은 약한 단어 ${left}개 (${curCh ? curCh+"강" : "전체"})` : "약한 단어를 모두 털어 냈습니다!"}</p>`;
+    $("#tgBtns").innerHTML = (left ? `<button class="btn" data-act="drill">남은 약한 단어 다시 치기</button>` : "") + `<button class="btn ${left?"line":""}" data-act="close">닫기</button>`;
+    $("#tgPlay").hidden=true; $("#tgEnd").hidden=false; $("#tgBtns button").focus(); return;
+  }
   const ids=$$("#notes .sl").map(x=>x.dataset.id), nx=ids[ids.indexOf(TG.id)+1];
   $("#tgStat").innerHTML =
     `<p class="tg-big">${last ? `3단계 ‘빈칸’까지 끝! 분홍 키워드 ${n}개를 모두 쳤습니다.` : `${st+1}단계 ‘${TG_ST[st][0]}’ 끝! (${n}개)`}</p>
      <p>걸린 시간 ${Math.floor(sec/60)}분 ${sec%60}초${st>0 ? ` · 틀리거나 힌트 본 횟수 ${misses}번` : ""}${ns ? ` · 뺀 단어 ${ns}개 제외` : ""}</p>` +
-    (st===0 ? "" : hard.length ? `<p>막힌 키워드: ${hard.slice(0,8).map(x=>`<b>${esc(x.w)}</b>${x.miss>1?` ×${x.miss}`:""}`).join(", ")}</p>`
+    (st===0 ? "" : hard.length ? `<p>막힌 키워드: ${hard.slice(0,8).map(x=>`<b>${esc(x.w)}</b>${x.miss>1?` ×${x.miss}`:""}`).join(", ")}</p><p>막힌 키워드는 1회독 탭의 ‘약한 단어 모아 치기’에 모였습니다.</p>`
                                : `<p>한 번도 막히지 않았습니다.${last ? " 외움 표시를 해 두어도 좋겠습니다." : ""}</p>`);
   const B = last
     ? [["again","빈칸 다시"],["prev","← 이전 단계"],!done1[TG.id]&&["done","외움 표시"],nx&&["slide","다음 슬라이드 →"]]
@@ -1433,7 +1528,7 @@ function tgUnskipAll(){
   let wasEmpty=false; TG.items.forEach((x,i)=>{ if(x.skip) wasEmpty=tgSetSkip(i,false)||wasEmpty; });
   tgSkipEnd("뺀 단어를 모두 다시 넣었습니다.", wasEmpty);
 }
-function tgGo(d){ const n=TG.stage+d; if(n>=0 && n<=2) tgStage(n); }
+function tgGo(d){ if(tgDrillOn()) return; const n=TG.stage+d; if(n>=0 && n<=2) tgStage(n); }
 const tgIn=$("#tgIn");
 tgIn.addEventListener("keydown", e=>{
   if(e.key==="Enter"){ e.preventDefault();
@@ -1453,11 +1548,14 @@ $("#tgBody").addEventListener("click", e=>{
 });
 $("#tgSteps").onclick = e => { const b=e.target.closest("button"); if(b && TG) tgStage([...b.parentNode.children].indexOf(b)); };
 $("#tgClose").onclick = () => $("#tg").close();
+$("#tg").addEventListener("close", updateWeakBtn);
+$("#weakBtn").onclick = () => { if(weakKeys().length) tgDrill(); };
 tgSndDraw();
 $("#tgSnd").onclick = () => { tgSndOn=!tgSndOn; LS.set("tgSnd",tgSndOn); tgSndDraw(); if(tgSndOn) tgBeep(true); tgIn.focus(); };
 $("#tgBtns").onclick = e => {
   const a=e.target.closest("button")?.dataset.act; if(!a) return;
   if(a==="next") tgGo(1); else if(a==="prev") tgGo(-1); else if(a==="again") tgStage(TG.stage);
+  else if(a==="drill") tgDrill(); else if(a==="close") $("#tg").close();
   else if(a==="slide") tgOpen(TG.next);
   else if(a==="done"){ done1[TG.id]=1; LS.set("done1",done1);
     const sl=$(`#notes .sl[data-id="${TG.id}"]`); if(sl){ sl.classList.add("done"); sl.querySelector(".got").setAttribute("aria-pressed",true); }
@@ -1468,7 +1566,7 @@ $("#tg").addEventListener("keydown", e=>{
   if(!TG || !["ArrowRight","ArrowLeft","ArrowDown"].includes(e.key) || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.isComposing) return;
   if(e.target===tgIn && tgIn.value) return;
   e.preventDefault();
-  if(e.key==="ArrowDown") tgStage(TG.stage); else tgGo(e.key==="ArrowRight" ? 1 : -1);
+  if(e.key==="ArrowDown"){ if(tgDrillOn()) tgDrill(); else tgStage(TG.stage); } else tgGo(e.key==="ArrowRight" ? 1 : -1);
 });
 
 $("#notes").addEventListener("click", e=>{
