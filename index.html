@@ -173,6 +173,7 @@ kbd{font-family:var(--body);font-size:12px;font-weight:700;border:1px solid var(
 .sl.done h3{color:var(--ink2)}
 .reveal{font-size:12.5px;font-weight:700;color:var(--ink2);text-decoration:underline;text-underline-offset:3px;margin-top:10px;display:none}
 .hideall .reveal,.half .reveal{display:inline-block}
+.reveal.stick{margin-left:16px}
 .tbl{overflow-x:auto;margin:10px 0 2px;-webkit-overflow-scrolling:touch}
 table.t{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.55}
 table.t th,table.t td{border-bottom:1px solid var(--rule2);padding:7px 10px 7px 0;text-align:left;vertical-align:top}
@@ -1097,7 +1098,7 @@ function renderNotes(){
           ${s.b2?`<ul>${s.b2.map(liHTML).join("")}</ul>`:""}
           ${s.m?`<div class="mn"><span class="lock">암기법 보기</span><span class="big">${s.m[0]}</span><span class="why">${s.m[1]}</span></div>`:""}
           ${s.n?`<div class="nt">${s.n}</div>`:""}
-          <button class="reveal">이 슬라이드 스티커 다 떼기</button>
+          <button class="reveal">이 슬라이드 스티커 다 떼기</button><button class="reveal stick">이 슬라이드 스티커 다 붙이기</button>
         </div></article>`;
     });
     h += `</div></section>`;
@@ -1209,6 +1210,10 @@ $("#notes").addEventListener("click", e=>{
     else k.classList.add("hide");                 // 안 가려진 것은 새로 가리기
     return; }
   const mn=e.target.closest(".mn"); if(mn && document.body.classList.contains("hideall")){ mn.classList.toggle("open"); return; }   // 암기법도 누를 때마다 열기/접기
+  const st=e.target.closest(".stick");   // 이 슬라이드 키워드를 모두 다시 가림 (1회독 탭에서는 분홍만)
+  if(st){ const sl=st.closest(".sl");
+    sl.querySelectorAll(r1On() ? ".k.pick" : ".k").forEach(x=>{ x.classList.remove("show"); if(hideMode!=="all") x.classList.add("hide"); });
+    sl.querySelector(".mn")?.classList.remove("open"); return; }
   const rv=e.target.closest(".reveal");
   if(rv){ const sl=rv.closest(".sl"); sl.querySelectorAll(".k").forEach(x=>x.classList.add("show")); sl.querySelector(".mn")?.classList.add("open"); return; }
   const g=e.target.closest(".got");
