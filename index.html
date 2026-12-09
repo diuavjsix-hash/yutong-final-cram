@@ -112,7 +112,7 @@ kbd{font-family:var(--body);font-size:12px;font-weight:700;border:1px solid var(
   box-shadow:inset 0 -2px 0 var(--stk-edge);user-select:none;padding:0 2px}
 .hideall #notes .k:not(.show) *,.k.hide:not(.show) *{visibility:hidden}
 .k.show{animation:peel .45s cubic-bezier(.2,.7,.3,1)}
-body:not(.hideall):not(.half) #notes .k{cursor:pointer}
+#notes .k{cursor:pointer}
 /* 1회독으로 고른 키워드: 내 색(분홍) */
 .onepass #notes .k.pick,.picking #notes .k.pick{background:linear-gradient(transparent 52%,color-mix(in srgb,var(--pick) 34%,transparent) 52%);box-shadow:inset 0 -2.5px 0 var(--pick)}
 .onepass.hideall #notes .k.pick:not(.show),.onepass #notes .k.pick.hide:not(.show){background:color-mix(in srgb,var(--pick) 60%,var(--paper));box-shadow:inset 0 -2px 0 var(--pick)}
@@ -1123,10 +1123,10 @@ function applyHide(){
     ? "1회독으로 가져갈 노란 키워드를 누르면 분홍색으로 칠해지고, 다시 누르면 빠집니다. 다 골랐으면 ‘내보내기’로 목록을 복사하세요."
     : r1On() ? (hideMode==="none"
       ? "직접 고른 분홍 키워드만 외우는 화면입니다. 분홍 키워드를 누르면 가려지고 한 번 더 누르면 다시 보입니다. ‘외움’ 표시는 요약노트와 따로 저장됩니다."
-      : "분홍 스티커만 가려 두었습니다. 떼기 전에 답을 먼저 말해 보세요.")
+      : "분홍 스티커만 가려 두었습니다. 떼기 전에 답을 먼저 말해 보세요. 뗀 스티커는 한 번 더 누르면 다시 붙습니다.")
     : hideMode==="none"
     ? "노란 밑줄이 외울 키워드입니다. 누르면 가려지고 한 번 더 누르면 다시 보입니다. 다 외운 슬라이드는 ‘외움’을 눌러 접어 두세요."
-    : "노란 스티커를 눌러 하나씩 떼어 보세요. 떼기 전에 답을 먼저 말해 보는 것이 핵심입니다.";
+    : "노란 스티커를 눌러 하나씩 떼어 보세요. 떼기 전에 답을 먼저 말해 보는 것이 핵심입니다. 뗀 스티커는 한 번 더 누르면 다시 붙습니다.";
 }
 $("#hideSeg").onclick = e => { const b=e.target.closest("button"); if(!b) return; hideMode=b.dataset.h; LS.set("hide",hideMode);
   if(picking) setPicking(false); else applyHide(); };
@@ -1202,9 +1202,12 @@ $("#notes").addEventListener("click", e=>{
   const k=e.target.closest(".k");
   if(k && picking){ togglePick(k); return; }
   if(k && r1On() && !k.classList.contains("pick")) return;
-  if(k && hideMode==="none"){ const hidden=k.classList.contains("hide") && !k.classList.contains("show");
-    k.classList.toggle("hide",!hidden); k.classList.toggle("show",hidden); return; }
-  if(k && (hideMode==="all"||k.classList.contains("hide")) && !k.classList.contains("show")){ k.classList.add("show"); return; }
+  // 키워드를 누를 때마다 가리기/보이기를 오감 (가리기 없음·절반·전부 모두 같은 규칙)
+  if(k){ const stuck = hideMode==="all" || k.classList.contains("hide"), covered = stuck && !k.classList.contains("show");
+    if(covered) k.classList.add("show");          // 가려져 있으면 떼기
+    else if(stuck) k.classList.remove("show");    // 뗀 것을 다시 붙이기
+    else k.classList.add("hide");                 // 안 가려진 것은 새로 가리기
+    return; }
   const mn=e.target.closest(".mn"); if(mn && hideMode==="all"){ mn.classList.add("open"); return; }
   const rv=e.target.closest(".reveal");
   if(rv){ const sl=rv.closest(".sl"); sl.querySelectorAll(".k").forEach(x=>x.classList.add("show")); sl.querySelector(".mn")?.classList.add("open"); return; }
