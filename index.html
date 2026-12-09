@@ -201,6 +201,10 @@ kbd{font-family:var(--body);font-size:12px;font-weight:700;border:1px solid var(
 .gk.cur{outline:2px solid var(--pick);outline-offset:1px;background:color-mix(in srgb,var(--pick) 16%,transparent)}
 .gk.done{color:var(--pick);background:none;border-bottom-color:var(--pick)}
 .gk.pop{animation:gkpop .35s ease}
+#tgBody .gk{cursor:pointer}
+.gk.skip{color:var(--ink2);background:none;border-bottom:2px dashed var(--rule);text-decoration:line-through;font-weight:500;opacity:.6}
+.tg-skipline{margin:4px 0 0;font-size:12.5px;color:var(--ink2)}
+.tg-skipline .tg-hint{margin-left:6px}
 @keyframes gkpop{40%{transform:scale(1.12)}}
 .tg-f{padding:12px 16px 14px;border-top:1px solid var(--rule2)}
 #tgIn{width:100%;height:50px;border-radius:12px;border:2px solid var(--rule);background:var(--ground);color:var(--ink);
@@ -428,12 +432,13 @@ table.t td:first-child{font-weight:650;white-space:nowrap}
       <div class="row"><h3 id="tgTitle"></h3><button class="tg-snd" id="tgSnd" aria-pressed="true" title="정답·오답 소리 켜기/끄기">소리 켬</button><button class="tg-x" id="tgClose" aria-label="닫기">×</button></div>
       <span class="seg" id="tgSteps"><button>1 따라 치기</button><button>2 초성 힌트</button><button>3 빈칸</button></span>
       <p id="tgHow"></p>
+      <p class="tg-skipline">분홍 칸을 누르면 그 단어를 게임에서 빼고, 다시 누르면 넣습니다.<button class="tg-hint" id="tgUnskip" hidden></button></p>
     </div>
     <div id="tgBody"></div>
     <div class="tg-f" id="tgPlay">
       <input id="tgIn" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="분홍 칸에 들어갈 말을 치고 Enter">
       <div id="tgMsg"></div>
-      <div class="tg-meta"><span id="tgLeft"></span><span><span class="keys"><kbd>Enter</kbd> 확인 · <kbd>Tab</kbd> 힌트 · <kbd>←</kbd><kbd>→</kbd> 단계 이동 · <kbd>↓</kbd> 이 단계 다시(입력칸이 비었을 때) · <kbd>Esc</kbd> 닫기</span><button class="tg-hint" id="tgHintBtn">힌트 보기</button></span></div>
+      <div class="tg-meta"><span id="tgLeft"></span><span><span class="keys"><kbd>Enter</kbd> 확인 · <kbd>Tab</kbd> 힌트 · <kbd>←</kbd><kbd>→</kbd> 단계 이동 · <kbd>↓</kbd> 이 단계 다시 · <kbd>Del</kbd> 지금 단어 빼기(입력칸이 비었을 때) · <kbd>Esc</kbd> 닫기</span><button class="tg-hint" id="tgHintBtn">힌트 보기</button><button class="tg-hint" id="tgSkipBtn">이 단어 빼기</button></span></div>
     </div>
     <div class="tg-f" id="tgEnd" hidden>
       <div id="tgStat"></div>
@@ -1288,7 +1293,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&
 const TG_ST = [["따라 치기","흐리게 보이는 답을 그대로 쳐 보세요. 손으로 한 번 써 보는 단계입니다."],
                ["초성 힌트","초성만 보고 떠올려서 치세요. 틀리거나 힌트를 본 키워드는 끝에 한 번 더 나옵니다."],
                ["빈칸","힌트 없이 떠올려서 치세요. 틀리거나 힌트를 본 키워드는 끝에 한 번 더 나옵니다."]];
-let TG=null, tgPending=false;
+let TG=null, tgPending=false, tgSkip=LS.get("tgSkip",{});   // tgSkip: 게임에서 뺀 키워드 (1회독 표시와는 별개)
 // 정답·오답 효과음 (파일 없이 Web Audio로 합성)
 let tgAC=null, tgSndOn=LS.get("tgSnd",true);
 function tgBeep(ok){
@@ -1316,7 +1321,7 @@ function tgOpen(id){
   body.querySelectorAll(".k").forEach((k,i)=>{
     if(!isPick(keys[i])){ k.className=""; return; }
     const w=k.textContent.trim(); k.className="gk"; k.style.minWidth=Math.max(2.4, w.length*1.05)+"em";
-    items.push({w, ok:tgAccept(w), el:k, miss:0});
+    items.push({w, ok:tgAccept(w), el:k, miss:0, key:keys[i], skip:!!tgSkip[keys[i]]});
   });
   if(!items.length) return;
   TG={id, s, items, t0:Date.now()};
@@ -1326,7 +1331,7 @@ function tgOpen(id){
 }
 function tgMsg(t, cls=""){ const m=$("#tgMsg"); m.textContent=t; m.className=cls; }
 function tgStage(st){
-  Object.assign(TG,{stage:st, queue:TG.items.map((_,i)=>i), cur:null, help:0, t0:Date.now()});
+  Object.assign(TG,{stage:st, queue:TG.items.map((_,i)=>i).filter(i=>!TG.items[i].skip), cur:null, help:0, t0:Date.now()});
   TG.items.forEach(it=>{ it.done=false; it.miss=0; });   // 기록은 단계마다 새로
   $$("#tgSteps button").forEach((b,i)=>b.setAttribute("aria-pressed", i===st));
   $("#tgHow").textContent=TG_ST[st][1];
@@ -1343,6 +1348,9 @@ function tgNext(){
 function tgDraw(){
   const base=[2,1,0][TG.stage];   // 2=답이 흐리게, 1=초성, 0=빈칸
   TG.items.forEach((it,i)=>{
+    it.el.classList.toggle("skip", !!it.skip);
+    it.el.title = it.skip ? "게임에서 뺀 단어 · 누르면 다시 넣기" : "누르면 게임에서 빼기";
+    if(it.skip){ it.el.textContent=it.w; it.el.classList.remove("cur","done","ghost"); return; }
     const cur=i===TG.cur, lv=cur ? Math.min(2, base+TG.help) : base;
     const txt = it.done || lv===2 ? it.w : lv===1 ? chosung(it.w) : "";
     it.el.textContent = txt || "\u00a0";
@@ -1350,6 +1358,9 @@ function tgDraw(){
   });
   $("#tgLeft").textContent = TG.cur===null ? "" : `${TG.stage+1}단계 · 남은 키워드 ${TG.queue.length+1}개`;
   $("#tgHintBtn").hidden = TG.cur===null || Math.min(2, base+TG.help)===2;
+  $("#tgSkipBtn").hidden = TG.cur===null;
+  const ns=TG.items.filter(x=>x.skip).length, ub=$("#tgUnskip");
+  ub.hidden=!ns; ub.textContent=`뺀 단어 ${ns}개 모두 되돌리기`;
 }
 function tgSubmit(){
   if(!TG || TG.cur===null) return;
@@ -1376,12 +1387,17 @@ function tgHint(){
 }
 function tgFinish(){
   TG.cur=null; tgDraw();
-  const st=TG.stage, last=st===2, n=TG.items.length, sec=Math.round((Date.now()-TG.t0)/1000),
-        hard=TG.items.filter(x=>x.miss).sort((a,b)=>b.miss-a.miss), misses=hard.reduce((a,x)=>a+x.miss,0);
+  const act=TG.items.filter(x=>!x.skip), ns=TG.items.length-act.length;
+  if(!act.length){
+    $("#tgStat").innerHTML=`<p class="tg-big">이 슬라이드의 분홍 키워드를 모두 게임에서 뺐습니다.</p><p>위에서 분홍 칸을 누르거나 ‘모두 되돌리기’를 누르면 다시 넣을 수 있습니다.</p>`;
+    $("#tgBtns").innerHTML=""; $("#tgPlay").hidden=true; $("#tgEnd").hidden=false; return;
+  }
+  const st=TG.stage, last=st===2, n=act.length, sec=Math.round((Date.now()-TG.t0)/1000),
+        hard=act.filter(x=>x.miss).sort((a,b)=>b.miss-a.miss), misses=hard.reduce((a,x)=>a+x.miss,0);
   const ids=$$("#notes .sl").map(x=>x.dataset.id), nx=ids[ids.indexOf(TG.id)+1];
   $("#tgStat").innerHTML =
     `<p class="tg-big">${last ? `3단계 ‘빈칸’까지 끝! 분홍 키워드 ${n}개를 모두 쳤습니다.` : `${st+1}단계 ‘${TG_ST[st][0]}’ 끝! (${n}개)`}</p>
-     <p>걸린 시간 ${Math.floor(sec/60)}분 ${sec%60}초${st>0 ? ` · 틀리거나 힌트 본 횟수 ${misses}번` : ""}</p>` +
+     <p>걸린 시간 ${Math.floor(sec/60)}분 ${sec%60}초${st>0 ? ` · 틀리거나 힌트 본 횟수 ${misses}번` : ""}${ns ? ` · 뺀 단어 ${ns}개 제외` : ""}</p>` +
     (st===0 ? "" : hard.length ? `<p>막힌 키워드: ${hard.slice(0,8).map(x=>`<b>${esc(x.w)}</b>${x.miss>1?` ×${x.miss}`:""}`).join(", ")}</p>`
                                : `<p>한 번도 막히지 않았습니다.${last ? " 외움 표시를 해 두어도 좋겠습니다." : ""}</p>`);
   const B = last
@@ -1391,6 +1407,32 @@ function tgFinish(){
   TG.next=nx;
   $("#tgPlay").hidden=true; $("#tgEnd").hidden=false; $("#tgBtns button").focus();
 }
+// 게임에서 단어 빼기/넣기. 진행 중이면 대기열만 고치고 단계는 그대로 이어감
+function tgSetSkip(i, on){
+  const it=TG.items[i]; if(it.skip===on) return;
+  const playing=!$("#tgPlay").hidden, wasEmpty=TG.items.every(x=>x.skip);
+  it.skip=on; if(on) tgSkip[it.key]=1; else delete tgSkip[it.key];
+  if(on){ TG.queue=TG.queue.filter(x=>x!==i); if(playing && TG.cur===i) TG.cur=-1; }
+  else { it.done=false; it.miss=0; if(playing) TG.queue.push(i); }
+  return wasEmpty;
+}
+function tgSkipEnd(msg, wasEmpty){
+  LS.set("tgSkip",tgSkip);
+  if(wasEmpty && TG.items.some(x=>!x.skip)){ tgStage(TG.stage); tgMsg(msg); return; }   // 모두 뺐다가 다시 넣으면 바로 시작
+  if(TG.cur===-1){ tgNext(); if($("#tgPlay").hidden) return; }   // 치던 단어를 뺐으면 다음 단어로
+  else tgDraw();
+  if(!$("#tgPlay").hidden){ tgMsg(msg); tgIn.focus(); }
+}
+const eulReul = w => { const c=w.trim().slice(-1).charCodeAt(0)-0xAC00; return c>=0 && c<11172 && c%28 ? "을" : "를"; };
+function tgToggleSkip(i){
+  const it=TG.items[i], on=!it.skip, wasEmpty=tgSetSkip(i,on), playing=!$("#tgPlay").hidden, q=`‘${it.w}’${eulReul(it.w)}`;
+  tgSkipEnd(on ? `${q} 게임에서 뺐습니다. 다시 누르면 돌아옵니다.`
+               : `${q} 다시 넣었습니다.${wasEmpty ? "" : playing ? " 이 단계 끝에 나옵니다." : " ‘이 단계 다시’를 하면 함께 나옵니다."}`, wasEmpty);
+}
+function tgUnskipAll(){
+  let wasEmpty=false; TG.items.forEach((x,i)=>{ if(x.skip) wasEmpty=tgSetSkip(i,false)||wasEmpty; });
+  tgSkipEnd("뺀 단어를 모두 다시 넣었습니다.", wasEmpty);
+}
 function tgGo(d){ const n=TG.stage+d; if(n>=0 && n<=2) tgStage(n); }
 const tgIn=$("#tgIn");
 tgIn.addEventListener("keydown", e=>{
@@ -1398,11 +1440,18 @@ tgIn.addEventListener("keydown", e=>{
     if(e.isComposing || e.keyCode===229){ tgPending=true; setTimeout(()=>{ if(tgPending){ tgPending=false; tgSubmit(); } },80); return; }   // 한글 조합 중 Enter
     tgSubmit(); }
   else if(e.key==="Tab"){ e.preventDefault(); tgHint(); }
+  else if(e.key==="Delete" && !tgIn.value && TG && TG.cur!==null){ e.preventDefault(); tgToggleSkip(TG.cur); }
 });
 tgIn.addEventListener("compositionend", ()=>{ if(tgPending){ tgPending=false; setTimeout(tgSubmit,0); } });
 tgIn.addEventListener("input", e=>{ tgIn.classList.remove("bad");
   if(!e.isComposing && TG && TG.cur!==null && TG.items[TG.cur].ok.has(tgNorm(tgIn.value))) tgSubmit(); });
 $("#tgHintBtn").onclick = tgHint;
+$("#tgSkipBtn").onclick = () => { if(TG && TG.cur!==null) tgToggleSkip(TG.cur); };
+$("#tgUnskip").onclick = () => TG && tgUnskipAll();
+$("#tgBody").addEventListener("click", e=>{
+  const el=e.target.closest(".gk"); if(!el || !TG) return;
+  const i=TG.items.findIndex(x=>x.el===el); if(i>=0) tgToggleSkip(i);
+});
 $("#tgSteps").onclick = e => { const b=e.target.closest("button"); if(b && TG) tgStage([...b.parentNode.children].indexOf(b)); };
 $("#tgClose").onclick = () => $("#tg").close();
 tgSndDraw();
