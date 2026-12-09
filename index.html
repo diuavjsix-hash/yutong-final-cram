@@ -73,7 +73,7 @@ button{cursor:pointer;background:none;border:0;padding:0}
 
 /* ---------- bottom nav ---------- */
 .botnav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--paper);border-top:1px solid var(--rule);
-  padding-bottom:var(--safe);display:grid;grid-template-columns:repeat(5,1fr)}
+  padding-bottom:var(--safe);display:grid;grid-template-columns:repeat(6,1fr)}
 .botnav button{height:var(--navh);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
   font-size:11.5px;font-weight:600;color:var(--ink2);position:relative}
 .botnav svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -114,15 +114,18 @@ kbd{font-family:var(--body);font-size:12px;font-weight:700;border:1px solid var(
 .k.show{animation:peel .45s cubic-bezier(.2,.7,.3,1)}
 body:not(.hideall):not(.half) #notes .k{cursor:pointer}
 /* 1회독으로 고른 키워드: 내 색(분홍) */
-#notes .k.pick{background:linear-gradient(transparent 52%,color-mix(in srgb,var(--pick) 34%,transparent) 52%);box-shadow:inset 0 -2.5px 0 var(--pick)}
-.hideall #notes .k.pick:not(.show),#notes .k.pick.hide:not(.show){background:color-mix(in srgb,var(--pick) 60%,var(--paper));box-shadow:inset 0 -2px 0 var(--pick)}
+.onepass #notes .k.pick,.picking #notes .k.pick{background:linear-gradient(transparent 52%,color-mix(in srgb,var(--pick) 34%,transparent) 52%);box-shadow:inset 0 -2.5px 0 var(--pick)}
+.onepass.hideall #notes .k.pick:not(.show),.onepass #notes .k.pick.hide:not(.show){background:color-mix(in srgb,var(--pick) 60%,var(--paper));box-shadow:inset 0 -2px 0 var(--pick)}
 .picking #notes .k{cursor:pointer;transition:background .12s}
 /* 1회독 모드: 고른 키워드만 외울 대상, 나머지 노란 키워드는 보통 글씨 */
-.r1 #notes .k:not(.pick){color:inherit!important;background:none!important;box-shadow:none!important;font-weight:inherit;
+.onepass #notes .k:not(.pick){color:inherit!important;background:none!important;box-shadow:none!important;font-weight:inherit;
   cursor:auto!important;padding:0!important;user-select:auto!important;animation:none!important}
-.r1 #notes .k:not(.pick) *{visibility:visible!important}
-.r1 .lede{color:var(--pick);font-weight:650}
-.r1-n{font-weight:800;margin-left:2px}
+.onepass #notes .k:not(.pick) *{visibility:visible!important}
+.onepass .lede{color:var(--pick);font-weight:650}
+.onepass .pick-only{display:none!important}
+.toptabs button[data-v="r1"],.botnav button[data-v="r1"]{color:var(--pick)}
+.toptabs button[data-v="r1"][aria-current="page"]{box-shadow:0 0 0 1.5px var(--pick)}
+.botnav button[data-v="r1"][aria-current="page"]::before{background:var(--pick)}
 @media (hover:hover){ .picking #notes .k:not(.pick):hover{box-shadow:inset 0 -2.5px 0 color-mix(in srgb,var(--pick) 50%,transparent)} }
 .picking .lede{color:var(--pick);font-weight:650}
 .sw.pk input:checked{background:var(--pick)}
@@ -303,6 +306,7 @@ table.t td:first-child{font-weight:650;white-space:nowrap}
   <div class="wrap">
     <div class="logo">유통서비스경제론<small>기말 암기장</small></div>
     <nav class="toptabs" aria-label="보기">
+      <button data-v="r1">1회독</button>
       <button data-v="notes">요약노트</button>
       <button data-v="cards">카드</button>
       <button data-v="quiz">퀴즈</button>
@@ -323,9 +327,8 @@ table.t td:first-child{font-weight:650;white-space:nowrap}
       <span><span class="seg-l">가리기</span>
         <span class="seg" id="hideSeg"><button data-h="none">없음</button><button data-h="half">절반</button><button data-h="all">전부</button></span></span>
       <label class="sw"><input type="checkbox" id="openDone"> 외운 슬라이드도 펼치기</label>
-      <label class="sw pk"><input type="checkbox" id="r1Mode"> 1회독만<span class="r1-n" id="r1N"></span></label>
-      <label class="sw pk"><input type="checkbox" id="pickMode"> 1회독 고르기</label>
-      <button class="pick-out" id="pickOut" hidden>고른 키워드 <b id="pickN">0</b>개 내보내기</button>
+      <label class="sw pk pick-only"><input type="checkbox" id="pickMode"> 1회독 고르기</label>
+      <button class="pick-out pick-only" id="pickOut" hidden>고른 키워드 <b id="pickN">0</b>개 내보내기</button>
       <input class="search" id="search" type="search" placeholder="키워드 찾기 (예: 리니언시)" enterkeyhint="search">
     </div>
     <p class="lede" id="notesLede"></p>
@@ -379,6 +382,7 @@ table.t td:first-child{font-weight:650;white-space:nowrap}
 </main>
 
 <nav class="botnav" aria-label="보기">
+  <button data-v="r1"><svg viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4-6 4z"/></svg>1회독</button>
   <button data-v="notes"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4"/></svg>노트</button>
   <button data-v="cards"><svg viewBox="0 0 24 24"><path d="M4 8.5h12.5v11H4z"/><path d="M7.5 5h12.5v11"/></svg>카드</button>
   <button data-v="quiz"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m8.3 12.2 2.6 2.6 4.9-5.3"/></svg>퀴즈</button>
@@ -1049,7 +1053,7 @@ const NAME = {1:"공정거래정책",2:"온라인 플랫폼",3:"머천다이징"
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const LS = { get(k,d){ try{ const v=localStorage.getItem("ydm_"+k); return v===null?d:JSON.parse(v) }catch(e){ return d } },
              set(k,v){ try{ localStorage.setItem("ydm_"+k, JSON.stringify(v)) }catch(e){} } };
-let curCh = LS.get("ch", 0), done = LS.get("done", {}), picks = LS.get("pick", {}), unpick = LS.get("unpick", {}), picking = false, r1 = LS.get("r1", false), hideMode = LS.get("hide","none"), view = LS.get("view","notes");
+let curCh = LS.get("ch", 0), done = LS.get("done", {}), done1 = LS.get("done1", {}), picks = LS.get("pick", {}), unpick = LS.get("unpick", {}), picking = false, hideMode = LS.get("hide","none"), view = LS.get("view","notes");
 const kw = s => String(s).replace(/\[\[(.+?)\]\]/g, '<span class="k">$1</span>');
 const plain = s => String(s).replace(/\[\[(.+?)\]\]/g, "$1").replace(/<[^>]+>/g,"").replace(/&amp;/g,"&");
 const nl = s => String(s).replace(/\n/g,"<br>");
@@ -1073,7 +1077,8 @@ $("#aisles").addEventListener("click", e=>{
 const liHTML = x => Array.isArray(x) ? `<li>${kw(x[0])}<ul>${x[1].map(liHTML).join("")}</ul></li>` : `<li>${kw(x)}</li>`;
 const tblHTML = t => `<div class="tbl"><table class="t"><thead><tr>${t[0].map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${
   t.slice(1).map(r=>`<tr>${r.map(d=>`<td>${kw(d)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
-const r1On = () => r1 && !picking;   // 고르는 동안에는 모든 슬라이드를 보여 줌
+const r1On = () => view==="r1";   // 1회독 탭: 고른 키워드가 있는 슬라이드만, 분홍 키워드만 외울 대상
+const doneMap = () => r1On() ? done1 : done;   // 외움 표시는 탭마다 따로
 function renderNotes(){
   const q = $("#search").value.trim(), only = r1On();
   let h="";
@@ -1082,7 +1087,7 @@ function renderNotes(){
     if(!secs.length) return;
     h += `<section class="chap c${c.id}"><header class="sign"><span class="no">${c.id}</span><div><h2>${c.title}</h2></div><p class="flow">${c.story}</p></header><div class="shelf">`;
     secs.forEach(s=>{
-      const id=c.id+"-"+s.p, d=!!done[id];
+      const id=c.id+"-"+s.p, d=!!doneMap()[id];
       h += `<article class="sl ${d?'done':''}" data-id="${id}">
         <div class="sl-h"><span class="pg">p.${s.p}</span><h3>${s.t}${s.essay?'<span class="essay">서술형</span>':''}</h3>
           <button class="got" aria-pressed="${d}" title="외운 슬라이드로 표시">${CHECK_SVG}외움</button></div>
@@ -1098,7 +1103,7 @@ function renderNotes(){
     h += `</div></section>`;
   });
   $("#notes").innerHTML = h || (only && !q
-    ? `<p class="lede">${curCh?curCh+"강에서는":"아직"} 1회독 키워드를 고르지 않았습니다. ‘1회독 고르기’를 켜고 골라 보세요.</p>`
+    ? `<p class="lede">${curCh?curCh+"강에서는":"아직"} 1회독 키워드를 고르지 않았습니다. 요약노트 탭에서 ‘1회독 고르기’를 켜고 골라 보세요.</p>`
     : `<p class="lede">‘${q}’가 들어간 슬라이드가 없습니다. 다른 낱말로 찾아보세요.</p>`);
   tagPicks();
   applyHide();
@@ -1109,7 +1114,7 @@ function applyHide(){
   document.body.classList.toggle("hideall", m==="all");
   document.body.classList.toggle("half", m==="half");
   document.body.classList.toggle("picking", picking);
-  document.body.classList.toggle("r1", r1On());
+  document.body.classList.toggle("onepass", r1On());
   $$("#hideSeg button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.h===hideMode));
   $$("#notes .k").forEach(k=>{ k.classList.remove("hide","show");
     if(m==="half" && (!r1On() || k.classList.contains("pick")) && Math.random()<.5) k.classList.add("hide"); });
@@ -1117,8 +1122,8 @@ function applyHide(){
   $("#notesLede").textContent = picking
     ? "1회독으로 가져갈 노란 키워드를 누르면 분홍색으로 칠해지고, 다시 누르면 빠집니다. 다 골랐으면 ‘내보내기’로 목록을 복사하세요."
     : r1On() ? (hideMode==="none"
-      ? "1회독 모드입니다. 고른 슬라이드만 나오고, 분홍 키워드만 외웁니다. 분홍 키워드를 누르면 가려지고 한 번 더 누르면 다시 보입니다."
-      : "1회독 모드입니다. 분홍 스티커만 가려 두었습니다. 떼기 전에 답을 먼저 말해 보세요.")
+      ? "직접 고른 분홍 키워드만 외우는 화면입니다. 분홍 키워드를 누르면 가려지고 한 번 더 누르면 다시 보입니다. ‘외움’ 표시는 요약노트와 따로 저장됩니다."
+      : "분홍 스티커만 가려 두었습니다. 떼기 전에 답을 먼저 말해 보세요.")
     : hideMode==="none"
     ? "노란 밑줄이 외울 키워드입니다. 누르면 가려지고 한 번 더 누르면 다시 보입니다. 다 외운 슬라이드는 ‘외움’을 눌러 접어 두세요."
     : "노란 스티커를 눌러 하나씩 떼어 보세요. 떼기 전에 답을 먼저 말해 보는 것이 핵심입니다.";
@@ -1150,9 +1155,8 @@ function tagPicks(){
   updatePickN();
 }
 function updatePickN(){
-  const n=ALLKEYS.filter(x=>isPick(x.key)).length, nc=ALLKEYS.filter(x=>inCh(x.c) && isPick(x.key)).length;
+  const n=ALLKEYS.filter(x=>isPick(x.key)).length;
   $("#pickN").textContent=n; $("#pickOut").hidden = !n && !picking;
-  $("#r1N").textContent = nc ? ` ${nc}` : "";
 }
 function togglePick(k){
   const key=k.dataset.pk; if(!key) return;
@@ -1181,8 +1185,6 @@ function keepPlace(fn){
 }
 function setPicking(on){ picking=on; $("#pickMode").checked=on; keepPlace(renderNotes); }
 $("#pickMode").onchange = e => setPicking(e.target.checked);
-$("#r1Mode").checked = r1;
-$("#r1Mode").onchange = e => { r1=e.target.checked; LS.set("r1",r1); if(picking) setPicking(false); else keepPlace(renderNotes); };
 $("#pickOut").onclick = () => { $("#pickTxt").value=pickText(); $("#pickDlg").showModal(); $("#pickTxt").select(); };
 $("#pickClose").onclick = () => $("#pickDlg").close();
 $("#pickCopy").onclick = async () => {
@@ -1208,17 +1210,17 @@ $("#notes").addEventListener("click", e=>{
   if(rv){ const sl=rv.closest(".sl"); sl.querySelectorAll(".k").forEach(x=>x.classList.add("show")); sl.querySelector(".mn")?.classList.add("open"); return; }
   const g=e.target.closest(".got");
   if(g){ const sl=g.closest(".sl"), id=sl.dataset.id, on=g.getAttribute("aria-pressed")!=="true";
-    if(on) done[id]=1; else delete done[id]; LS.set("done",done);
+    const D=doneMap(); if(on) D[id]=1; else delete D[id]; LS.set(r1On()?"done1":"done",D);
     g.setAttribute("aria-pressed",on); sl.classList.toggle("done",on); updateProg(); }
 });
 $("#openDone").onchange = e => document.body.classList.toggle("notes-open", e.target.checked);
 let st0; $("#search").oninput = () => { clearTimeout(st0); st0=setTimeout(renderNotes,150); };
 
 function updateProg(){
-  const all = CH.flatMap(c=>c.S.map(s=>c.id+"-"+s.p));
-  const n = all.filter(id=>done[id]).length;
-  $("#meter").style.width = (n/all.length*100)+"%";
-  $("#meter").parentElement.title = `외운 슬라이드 ${n} / ${all.length}`;
+  const D=doneMap(), all = CH.flatMap(c=>c.S.filter(s=>!r1On() || slideKeys(c.id,s).some(isPick)).map(s=>c.id+"-"+s.p));
+  const n = all.filter(id=>D[id]).length;
+  $("#meter").style.width = (all.length ? n/all.length*100 : 0)+"%";
+  $("#meter").parentElement.title = `${r1On()?"1회독 ":""}외운 슬라이드 ${n} / ${all.length}`;
 }
 
 /* ---------- flashcards ---------- */
@@ -1379,9 +1381,11 @@ $("#typoBtn").textContent=`오타 ${TYPO.length}건`;
 
 /* ---------- views & keys ---------- */
 function setView(v){
-  view=v; LS.set("view",v);
+  const was=view; view=v; LS.set("view",v);
   $$("[data-v]").forEach(b=>b.setAttribute("aria-current", b.dataset.v===v ? "page" : "false"));
-  $$(".view").forEach(s=>s.classList.toggle("on", s.id==="v-"+v));
+  $$(".view").forEach(s=>s.classList.toggle("on", s.id==="v-"+(v==="r1"?"notes":v)));
+  if((v==="r1"||v==="notes") && v!==was){ picking=false; $("#pickMode").checked=false; renderNotes(); }
+  else if(v!=="r1" && v!=="notes") applyHide();
   if(v==="cards" && !cur && !queue.length) newQueue();
   if(v==="quiz" && !qs.length) startQuiz();
   window.scrollTo({top:0});
@@ -1396,7 +1400,7 @@ function renderAll(){
 document.addEventListener("keydown",e=>{
   if(e.target.matches("input,textarea")){ if(e.key==="Escape") e.target.blur(); return; }
   if(e.metaKey||e.ctrlKey||e.altKey) return;
-  if(view==="notes" && /^[bBㅠ]$/.test(e.key)){ hideMode = hideMode==="all"?"none":"all"; LS.set("hide",hideMode); applyHide(); }
+  if((view==="notes"||view==="r1") && /^[bBㅠ]$/.test(e.key)){ hideMode = hideMode==="all"?"none":"all"; LS.set("hide",hideMode); applyHide(); }
   if(view==="cards"){
     if(e.code==="Space"||e.key==="Enter"){ e.preventDefault(); flip(); }
     else if(["1","2","3"].includes(e.key)) rate(+e.key-1);
