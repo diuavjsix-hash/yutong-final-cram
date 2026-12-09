@@ -112,6 +112,7 @@ kbd{font-family:var(--body);font-size:12px;font-weight:700;border:1px solid var(
   box-shadow:inset 0 -2px 0 var(--stk-edge);user-select:none;padding:0 2px}
 .hideall #notes .k:not(.show) *,.k.hide:not(.show) *{visibility:hidden}
 .k.show{animation:peel .45s cubic-bezier(.2,.7,.3,1)}
+body:not(.hideall):not(.half) #notes .k{cursor:pointer}
 @keyframes peel{from{box-shadow:inset 0 0 0 1.2em var(--stk);color:var(--stk-ink)}to{box-shadow:inset 0 0 0 0 var(--stk)}}
 
 /* ---------- notes ---------- */
@@ -1053,12 +1054,14 @@ function applyHide(){
   $$("#notes .k").forEach(k=>{ k.classList.remove("hide","show"); if(hideMode==="half" && Math.random()<.5) k.classList.add("hide"); });
   $$("#notes .mn.open").forEach(m=>m.classList.remove("open"));
   $("#notesLede").textContent = hideMode==="none"
-    ? "노란 밑줄이 외울 키워드입니다. 다 외운 슬라이드는 ‘외움’을 눌러 접어 두세요."
+    ? "노란 밑줄이 외울 키워드입니다. 누르면 가려지고 한 번 더 누르면 다시 보입니다. 다 외운 슬라이드는 ‘외움’을 눌러 접어 두세요."
     : "노란 스티커를 눌러 하나씩 떼어 보세요. 떼기 전에 답을 먼저 말해 보는 것이 핵심입니다.";
 }
 $("#hideSeg").onclick = e => { const b=e.target.closest("button"); if(!b) return; hideMode=b.dataset.h; LS.set("hide",hideMode); applyHide(); };
 $("#notes").addEventListener("click", e=>{
   const k=e.target.closest(".k");
+  if(k && hideMode==="none"){ const hidden=k.classList.contains("hide") && !k.classList.contains("show");
+    k.classList.toggle("hide",!hidden); k.classList.toggle("show",hidden); return; }
   if(k && (hideMode==="all"||k.classList.contains("hide")) && !k.classList.contains("show")){ k.classList.add("show"); return; }
   const mn=e.target.closest(".mn"); if(mn && hideMode==="all"){ mn.classList.add("open"); return; }
   const rv=e.target.closest(".reveal");
