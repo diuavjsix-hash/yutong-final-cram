@@ -1443,8 +1443,7 @@ tgIn.addEventListener("keydown", e=>{
   else if(e.key==="Delete" && !tgIn.value && TG && TG.cur!==null){ e.preventDefault(); tgToggleSkip(TG.cur); }
 });
 tgIn.addEventListener("compositionend", ()=>{ if(tgPending){ tgPending=false; setTimeout(tgSubmit,0); } });
-tgIn.addEventListener("input", e=>{ tgIn.classList.remove("bad");
-  if(!e.isComposing && TG && TG.cur!==null && TG.items[TG.cur].ok.has(tgNorm(tgIn.value))) tgSubmit(); });
+tgIn.addEventListener("input", ()=>tgIn.classList.remove("bad"));   // 정답을 다 쳐도 Enter를 눌러야 넘어감
 $("#tgHintBtn").onclick = tgHint;
 $("#tgSkipBtn").onclick = () => { if(TG && TG.cur!==null) tgToggleSkip(TG.cur); };
 $("#tgUnskip").onclick = () => TG && tgUnskipAll();
