@@ -182,7 +182,7 @@ table.t td:first-child{font-weight:650;white-space:nowrap}
 .mn .big{display:block;font-family:var(--disp);font-weight:700;font-size:18px;color:var(--acc);letter-spacing:.02em;line-height:1.35}
 .mn .why{display:block;color:var(--ink2);margin-top:2px}
 .mn .lock{display:none;font-weight:700;color:var(--acc);font-size:14px}
-.hideall .mn:not(.open){cursor:pointer}
+.hideall .mn{cursor:pointer}
 .hideall .mn:not(.open) .big,.hideall .mn:not(.open) .why{display:none}
 .hideall .mn:not(.open) .lock{display:block}
 .nt{margin-top:10px;font-size:13.5px;color:var(--ink2);line-height:1.6}
@@ -1208,7 +1208,7 @@ $("#notes").addEventListener("click", e=>{
     else if(stuck) k.classList.remove("show");    // 뗀 것을 다시 붙이기
     else k.classList.add("hide");                 // 안 가려진 것은 새로 가리기
     return; }
-  const mn=e.target.closest(".mn"); if(mn && hideMode==="all"){ mn.classList.add("open"); return; }
+  const mn=e.target.closest(".mn"); if(mn && document.body.classList.contains("hideall")){ mn.classList.toggle("open"); return; }   // 암기법도 누를 때마다 열기/접기
   const rv=e.target.closest(".reveal");
   if(rv){ const sl=rv.closest(".sl"); sl.querySelectorAll(".k").forEach(x=>x.classList.add("show")); sl.querySelector(".mn")?.classList.add("open"); return; }
   const g=e.target.closest(".got");
