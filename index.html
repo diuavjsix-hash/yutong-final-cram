@@ -200,8 +200,8 @@ body:not(.onepass) .sl.has-sel .tg-open{display:inline-flex;color:var(--sel);bor
 .tg-h .row{display:flex;align-items:center;gap:10px}
 #tgTitle{flex:1;margin:0;font-size:16.5px;font-weight:800;line-height:1.4}
 .tg-x{font-size:24px;line-height:1;color:var(--ink2);padding:2px 8px}
-.tg-snd{font-size:12.5px;font-weight:700;color:var(--ink2);border:1px solid var(--rule2);border-radius:999px;padding:3px 10px;white-space:nowrap}
-.tg-snd[aria-pressed="false"]{opacity:.55}
+.tg-snd{font:inherit;font-size:12.5px;font-weight:700;color:var(--ink2);background:var(--paper);border:1px solid var(--rule2);border-radius:999px;padding:3px 8px;cursor:pointer;max-width:9.5em}
+.tg-snd.off{opacity:.55}
 #tgSteps{margin-top:10px}
 #tgSteps button[aria-pressed="true"]{color:var(--pick)}
 #tgHow{margin:8px 0 0;font-size:13.5px;color:var(--ink2)}
@@ -442,7 +442,7 @@ table.t td:first-child{font-weight:650;white-space:nowrap}
 
   <dialog id="tg" aria-labelledby="tgTitle">
     <div class="tg-h">
-      <div class="row"><h3 id="tgTitle"></h3><button class="tg-snd" id="tgSnd" aria-pressed="true" title="정답·오답 소리 켜기/끄기">소리 켬</button><button class="tg-x" id="tgClose" aria-label="닫기">×</button></div>
+      <div class="row"><h3 id="tgTitle"></h3><select class="tg-snd" id="tgSnd" title="정답·오답 소리 고르기 (고르면 미리 들려 드립니다)" aria-label="정답·오답 소리"></select><button class="tg-x" id="tgClose" aria-label="닫기">×</button></div>
       <span class="seg" id="tgSteps"><button>1 따라 치기</button><button>2 초성 힌트</button><button>3 빈칸</button></span>
       <p id="tgHow"></p>
       <p class="tg-skipline">분홍 칸을 누르면 그 단어를 게임에서 빼고, 다시 누르면 넣습니다.<button class="tg-hint" id="tgUnskip" hidden></button></p>
@@ -1361,25 +1361,56 @@ function updateWeakBtn(){
 const slideBody = s => (s.b?`<ul>${s.b.map(liHTML).join("")}</ul>`:"")+(s.tbl?tblHTML(s.tbl):"")+(s.b2?`<ul>${s.b2.map(liHTML).join("")}</ul>`:"");
 const tgDrillOn = () => TG && TG.mode==="drill";
 // 정답·오답 효과음 (파일 없이 Web Audio로 합성)
-let tgAC=null, tgSndOn=LS.get("tgSnd",true);
-function tgBeep(ok){
-  if(!tgSndOn) return;
+// 효과음: 파일 없이 Web Audio로 합성. 종류는 게임 창 위쪽에서 고름
+// [정답 소리, 오답 소리] 각각 음 목록. 음 = [주파수, 시작(초), 길이(초), 파형, 크기, 끝 주파수(미끄러짐)] 또는 ["noise", 시작, 길이, 크기, 필터 주파수]
+const TG_SOUNDS = {
+  ding:  {name:"띵동 (기본)", ok:[[880,0,.09,"sine",.22],[1320,.075,.16,"sine",.22]],
+                               no:[[170,0,.1,"square",.07],[150,.13,.14,"square",.07]]},
+  coin:  {name:"동전",        ok:[[988,0,.07,"square",.09],[1319,.06,.22,"square",.09]],
+                               no:[[220,0,.28,"sawtooth",.08,110]]},
+  bell:  {name:"부드러운 벨",  ok:[[1047,0,.45,"triangle",.2],[1319,.07,.45,"triangle",.16],[1568,.14,.55,"triangle",.14]],
+                               no:[[330,0,.22,"triangle",.22],[311,.16,.32,"triangle",.22]]},
+  pop:   {name:"뽁",          ok:[[420,0,.1,"sine",.32,950]],
+                               no:[[300,0,.18,"sine",.3,110]]},
+  retro: {name:"8비트",       ok:[[523,0,.06,"square",.08],[659,.055,.06,"square",.08],[784,.11,.06,"square",.08],[1047,.165,.14,"square",.08]],
+                               no:[[196,0,.12,"square",.08],[98,.12,.22,"square",.08]]},
+  type:  {name:"타자기",      ok:[["noise",0,.03,.5,2500],[2093,.05,.35,"sine",.15]],
+                               no:[["noise",0,.05,.5,500],["noise",.09,.05,.5,500]]},
+  soft:  {name:"작고 조용하게", ok:[[1175,0,.08,"sine",.06]],
+                               no:[[220,0,.1,"sine",.08]]},
+  off:   {name:"소리 끔"}
+};
+let tgAC=null, tgSndType=LS.get("tgSndType", LS.get("tgSnd",true)===false ? "off" : "ding");
+if(!TG_SOUNDS[tgSndType]) tgSndType="ding";
+let tgNoise=null;
+function tgBeep(ok, type=tgSndType){
+  const S=TG_SOUNDS[type]; if(!S || !S.ok) return;
   try{
     tgAC = tgAC || new (window.AudioContext||window.webkitAudioContext)();
     if(tgAC.state==="suspended") tgAC.resume();
     const t=tgAC.currentTime;
-    // 정답: 위로 올라가는 짧은 두 음 / 오답: 낮은 '부부'
-    const notes = ok ? [[880,0,.09,"sine",.22],[1320,.075,.16,"sine",.22]]
-                     : [[170,0,.1,"square",.07],[150,.13,.14,"square",.07]];
-    notes.forEach(([f,d,len,type,vol])=>{
-      const o=tgAC.createOscillator(), g=tgAC.createGain();
-      o.type=type; o.frequency.setValueAtTime(f,t+d);
+    (ok ? S.ok : S.no).forEach(n=>{
+      const g=tgAC.createGain(); g.connect(tgAC.destination);
+      if(n[0]==="noise"){   // 짧은 잡음 = 딸깍 소리
+        const [,d,len,vol,fq]=n;
+        if(!tgNoise){ tgNoise=tgAC.createBuffer(1, tgAC.sampleRate*.2, tgAC.sampleRate); const ch=tgNoise.getChannelData(0); for(let i=0;i<ch.length;i++) ch[i]=Math.random()*2-1; }
+        const src=tgAC.createBufferSource(), f=tgAC.createBiquadFilter();
+        src.buffer=tgNoise; f.type="bandpass"; f.frequency.value=fq; src.connect(f); f.connect(g);
+        g.gain.setValueAtTime(vol,t+d); g.gain.exponentialRampToValueAtTime(.0001,t+d+len);
+        src.start(t+d); src.stop(t+d+len+.02); return;
+      }
+      const [f,d,len,wave,vol,f2]=n, o=tgAC.createOscillator();
+      o.type=wave; o.frequency.setValueAtTime(f,t+d); if(f2) o.frequency.exponentialRampToValueAtTime(f2,t+d+len);
       g.gain.setValueAtTime(.0001,t+d); g.gain.exponentialRampToValueAtTime(vol,t+d+.012); g.gain.exponentialRampToValueAtTime(.0001,t+d+len);
-      o.connect(g); g.connect(tgAC.destination); o.start(t+d); o.stop(t+d+len+.03);
+      o.connect(g); o.start(t+d); o.stop(t+d+len+.03);
     });
   }catch(_){}
 }
-function tgSndDraw(){ const b=$("#tgSnd"); b.setAttribute("aria-pressed",tgSndOn); b.textContent=tgSndOn?"소리 켬":"소리 끔"; }
+function tgSndDraw(){
+  const b=$("#tgSnd");
+  if(!b.options.length) b.innerHTML=Object.entries(TG_SOUNDS).map(([k,v])=>`<option value="${k}">${k==="off"?"":"♪ "}${v.name}</option>`).join("");
+  b.value=tgSndType; b.classList.toggle("off", tgSndType==="off");
+}
 let TG_SRC="pick";   // 1회독 탭: 분홍 키워드 / 요약노트: 우클릭으로 고른 단어
 function tgOpen(id){
   TG_SRC = r1On() ? "pick" : "sel";
@@ -1575,7 +1606,11 @@ $("#tgClose").onclick = () => $("#tg").close();
 $("#tg").addEventListener("close", updateWeakBtn);
 $("#weakBtn").onclick = () => { if(weakKeys().length) tgDrill(); };
 tgSndDraw();
-$("#tgSnd").onclick = () => { tgSndOn=!tgSndOn; LS.set("tgSnd",tgSndOn); tgSndDraw(); if(tgSndOn) tgBeep(true); tgIn.focus(); };
+$("#tgSnd").onchange = e => {   // 고르면 정답 소리 → 오답 소리를 차례로 들려 줌
+  tgSndType=e.target.value; LS.set("tgSndType",tgSndType); tgSndDraw();
+  tgBeep(true); setTimeout(()=>tgBeep(false), 650);
+  if(!$("#tgPlay").hidden) tgIn.focus();
+};
 $("#tgBtns").onclick = e => {
   const a=e.target.closest("button")?.dataset.act; if(!a) return;
   if(a==="next") tgGo(1); else if(a==="prev") tgGo(-1); else if(a==="again") tgStage(TG.stage);
@@ -1593,6 +1628,8 @@ $("#tg").addEventListener("keydown", e=>{
   if(e.key==="ArrowDown"){ if(tgDrillOn()) tgDrill(); else tgStage(TG.stage); } else tgGo(e.key==="ArrowRight" ? 1 : -1);
 });
 
+// 크롬 기본 우클릭 메뉴는 띄우지 않음 (글을 쓰는 칸은 붙여넣기 때문에 예외)
+document.addEventListener("contextmenu", e=>{ if(!e.target.closest("input, textarea, select")) e.preventDefault(); });
 $("#notes").addEventListener("contextmenu", e=>{
   const k=e.target.closest(".k"); if(!k || r1On() || !k.dataset.pk) return;   // 1회독 탭에서는 보통 우클릭 메뉴
   e.preventDefault();
