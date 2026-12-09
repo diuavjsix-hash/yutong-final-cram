@@ -188,6 +188,8 @@ kbd{font-family:var(--body);font-size:12px;font-weight:700;border:1px solid var(
 .tg-h .row{display:flex;align-items:center;gap:10px}
 #tgTitle{flex:1;margin:0;font-size:16.5px;font-weight:800;line-height:1.4}
 .tg-x{font-size:24px;line-height:1;color:var(--ink2);padding:2px 8px}
+.tg-snd{font-size:12.5px;font-weight:700;color:var(--ink2);border:1px solid var(--rule2);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.tg-snd[aria-pressed="false"]{opacity:.55}
 #tgSteps{margin-top:10px}
 #tgSteps button[aria-pressed="true"]{color:var(--pick)}
 #tgHow{margin:8px 0 0;font-size:13.5px;color:var(--ink2)}
@@ -423,7 +425,7 @@ table.t td:first-child{font-weight:650;white-space:nowrap}
 
   <dialog id="tg" aria-labelledby="tgTitle">
     <div class="tg-h">
-      <div class="row"><h3 id="tgTitle"></h3><button class="tg-x" id="tgClose" aria-label="닫기">×</button></div>
+      <div class="row"><h3 id="tgTitle"></h3><button class="tg-snd" id="tgSnd" aria-pressed="true" title="정답·오답 소리 켜기/끄기">소리 켬</button><button class="tg-x" id="tgClose" aria-label="닫기">×</button></div>
       <span class="seg" id="tgSteps"><button>1 따라 치기</button><button>2 초성 힌트</button><button>3 빈칸</button></span>
       <p id="tgHow"></p>
     </div>
@@ -431,12 +433,12 @@ table.t td:first-child{font-weight:650;white-space:nowrap}
     <div class="tg-f" id="tgPlay">
       <input id="tgIn" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="분홍 칸에 들어갈 말을 치고 Enter">
       <div id="tgMsg"></div>
-      <div class="tg-meta"><span id="tgLeft"></span><span><span class="keys"><kbd>Enter</kbd> 확인 · <kbd>Tab</kbd> 힌트 · <kbd>←</kbd><kbd>→</kbd> 단계 이동(입력칸이 비었을 때) · <kbd>Esc</kbd> 닫기</span><button class="tg-hint" id="tgHintBtn">힌트 보기</button></span></div>
+      <div class="tg-meta"><span id="tgLeft"></span><span><span class="keys"><kbd>Enter</kbd> 확인 · <kbd>Tab</kbd> 힌트 · <kbd>←</kbd><kbd>→</kbd> 단계 이동 · <kbd>↓</kbd> 이 단계 다시(입력칸이 비었을 때) · <kbd>Esc</kbd> 닫기</span><button class="tg-hint" id="tgHintBtn">힌트 보기</button></span></div>
     </div>
     <div class="tg-f" id="tgEnd" hidden>
       <div id="tgStat"></div>
       <div class="row-btns" id="tgBtns"></div>
-      <p style="margin:10px 0 0"><span class="keys"><kbd>→</kbd> 다음 단계 · <kbd>←</kbd> 이전 단계</span></p>
+      <p style="margin:10px 0 0"><span class="keys"><kbd>→</kbd> 다음 단계 · <kbd>←</kbd> 이전 단계 · <kbd>↓</kbd> 이 단계 다시</span></p>
     </div>
   </dialog>
 
@@ -1287,6 +1289,26 @@ const TG_ST = [["따라 치기","흐리게 보이는 답을 그대로 쳐 보세
                ["초성 힌트","초성만 보고 떠올려서 치세요. 틀리거나 힌트를 본 키워드는 끝에 한 번 더 나옵니다."],
                ["빈칸","힌트 없이 떠올려서 치세요. 틀리거나 힌트를 본 키워드는 끝에 한 번 더 나옵니다."]];
 let TG=null, tgPending=false;
+// 정답·오답 효과음 (파일 없이 Web Audio로 합성)
+let tgAC=null, tgSndOn=LS.get("tgSnd",true);
+function tgBeep(ok){
+  if(!tgSndOn) return;
+  try{
+    tgAC = tgAC || new (window.AudioContext||window.webkitAudioContext)();
+    if(tgAC.state==="suspended") tgAC.resume();
+    const t=tgAC.currentTime;
+    // 정답: 위로 올라가는 짧은 두 음 / 오답: 낮은 '부부'
+    const notes = ok ? [[880,0,.09,"sine",.22],[1320,.075,.16,"sine",.22]]
+                     : [[170,0,.1,"square",.07],[150,.13,.14,"square",.07]];
+    notes.forEach(([f,d,len,type,vol])=>{
+      const o=tgAC.createOscillator(), g=tgAC.createGain();
+      o.type=type; o.frequency.setValueAtTime(f,t+d);
+      g.gain.setValueAtTime(.0001,t+d); g.gain.exponentialRampToValueAtTime(vol,t+d+.012); g.gain.exponentialRampToValueAtTime(.0001,t+d+len);
+      o.connect(g); g.connect(tgAC.destination); o.start(t+d); o.stop(t+d+len+.03);
+    });
+  }catch(_){}
+}
+function tgSndDraw(){ const b=$("#tgSnd"); b.setAttribute("aria-pressed",tgSndOn); b.textContent=tgSndOn?"소리 켬":"소리 끔"; }
 function tgOpen(id){
   const [c,p]=id.split("-"), s=CH.find(x=>x.id===+c).S.find(x=>x.p===p), keys=slideKeys(+c,s), body=$("#tgBody");
   body.innerHTML=(s.b?`<ul>${s.b.map(liHTML).join("")}</ul>`:"")+(s.tbl?tblHTML(s.tbl):"")+(s.b2?`<ul>${s.b2.map(liHTML).join("")}</ul>`:"");
@@ -1333,11 +1355,12 @@ function tgSubmit(){
   if(!TG || TG.cur===null) return;
   const inp=$("#tgIn"), v=tgNorm(inp.value), it=TG.items[TG.cur]; if(!v) return;
   if(it.ok.has(v)){
-    it.done=true; it.el.classList.remove("pop"); void it.el.offsetWidth; it.el.classList.add("pop");
+    it.done=true; tgBeep(true); it.el.classList.remove("pop"); void it.el.offsetWidth; it.el.classList.add("pop");
     if(TG.stage>0 && TG.help>0){ TG.queue.push(TG.cur); tgMsg(`정답. 막혔던 ‘${it.w}’는 끝에 한 번 더 나옵니다.`,"ok"); }
     else tgMsg("정답!","ok");
     tgNext();
   } else {
+    tgBeep(false);
     if(TG.stage>0){ it.miss++; TG.help++; }
     inp.classList.remove("bad"); void inp.offsetWidth; inp.classList.add("bad"); inp.select();
     const lv=Math.min(2,[2,1,0][TG.stage]+TG.help);
@@ -1382,6 +1405,8 @@ tgIn.addEventListener("input", e=>{ tgIn.classList.remove("bad");
 $("#tgHintBtn").onclick = tgHint;
 $("#tgSteps").onclick = e => { const b=e.target.closest("button"); if(b && TG) tgStage([...b.parentNode.children].indexOf(b)); };
 $("#tgClose").onclick = () => $("#tg").close();
+tgSndDraw();
+$("#tgSnd").onclick = () => { tgSndOn=!tgSndOn; LS.set("tgSnd",tgSndOn); tgSndDraw(); if(tgSndOn) tgBeep(true); tgIn.focus(); };
 $("#tgBtns").onclick = e => {
   const a=e.target.closest("button")?.dataset.act; if(!a) return;
   if(a==="next") tgGo(1); else if(a==="prev") tgGo(-1); else if(a==="again") tgStage(TG.stage);
@@ -1390,11 +1415,12 @@ $("#tgBtns").onclick = e => {
     const sl=$(`#notes .sl[data-id="${TG.id}"]`); if(sl){ sl.classList.add("done"); sl.querySelector(".got").setAttribute("aria-pressed",true); }
     updateProg(); e.target.remove(); }
 };
-// ← → 로 단계 이동. 입력칸에 글자가 있으면 원래대로 커서만 움직임
+// ← → 로 단계 이동, ↓ 로 이 단계 다시. 입력칸에 글자가 있으면 원래대로 커서만 움직임
 $("#tg").addEventListener("keydown", e=>{
-  if(!TG || (e.key!=="ArrowRight" && e.key!=="ArrowLeft") || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.isComposing) return;
+  if(!TG || !["ArrowRight","ArrowLeft","ArrowDown"].includes(e.key) || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.isComposing) return;
   if(e.target===tgIn && tgIn.value) return;
-  e.preventDefault(); tgGo(e.key==="ArrowRight" ? 1 : -1);
+  e.preventDefault();
+  if(e.key==="ArrowDown") tgStage(TG.stage); else tgGo(e.key==="ArrowRight" ? 1 : -1);
 });
 
 $("#notes").addEventListener("click", e=>{
