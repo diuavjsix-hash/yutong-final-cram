@@ -19,7 +19,7 @@
 
 :root{
   --ground:#EEF1EF; --paper:#FFFFFF; --ink:#23262B; --ink2:#5B616B; --rule:#D5DBD7; --rule2:#E6EAE7;
-  --stk:#FFD60A; --stk-edge:#D9AE00; --stk-ink:#23262B; --pick:#E0287D;
+  --stk:#FFD60A; --stk-edge:#D9AE00; --stk-ink:#23262B; --pick:#E0287D; --sel:#1F6FEB;
   --ok:#1E8E3E; --no:#D7002A; --meh:#C96A00;
   --c1:#23408E; --c2:#7B3FC4; --c3:#D9480F; --c4:#00838F; --acc:var(--ink);
   --disp:"GmarketSans","SUIT Variable","SUIT","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
@@ -28,7 +28,7 @@
 }
 @media (prefers-color-scheme: dark){
   :root{ --ground:#14171A; --paper:#1C2024; --ink:#E9ECEF; --ink2:#9AA2AB; --rule:#30373D; --rule2:#262C31;
-    --stk-edge:#B38F00; --pick:#FF5FA8; --ok:#4CC36B; --no:#FF5A6E; --meh:#FFB13B;
+    --stk-edge:#B38F00; --pick:#FF5FA8; --sel:#58A6FF; --ok:#4CC36B; --no:#FF5A6E; --meh:#FFB13B;
     --c1:#8EA8FF; --c2:#BE97FF; --c3:#FF8A4C; --c4:#3CC7D3; }
 }
 .c1{--acc:var(--c1)} .c2{--acc:var(--c2)} .c3{--acc:var(--c3)} .c4{--acc:var(--c4)}
@@ -188,6 +188,10 @@ body:not(.onepass) .r1-only{display:none!important}
   border:1.5px solid color-mix(in srgb,var(--pick) 55%,transparent);border-radius:999px;padding:3px 10px 3px 8px;min-height:32px}
 .tg-open svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .onepass .tg-open{display:inline-flex}
+/* 요약노트: 우클릭으로 고른 단어(파란 테두리)와 그 슬라이드의 타자 버튼 */
+body:not(.onepass) #notes .k.sel{outline:2px solid var(--sel);outline-offset:1px;border-radius:3px}
+body:not(.onepass) .sl.has-sel .tg-open{display:inline-flex;color:var(--sel);border-color:color-mix(in srgb,var(--sel) 55%,transparent)}
+.tg-open .tg-n:not(:empty){font-variant-numeric:tabular-nums;margin-left:1px}
 #tg{border:0;padding:0;border-radius:18px;width:min(720px,calc(100vw - 20px));max-width:none;max-height:calc(100dvh - 20px);
   background:var(--paper);color:var(--ink);box-shadow:0 10px 40px rgba(0,0,0,.3)}
 #tg[open]{display:flex;flex-direction:column}
@@ -1191,7 +1195,7 @@ function renderNotes(){
       const id=c.id+"-"+s.p, d=!!doneMap()[id];
       h += `<article class="sl ${d?'done':''}" data-id="${id}">
         <div class="sl-h"><span class="pg">p.${s.p}</span><h3>${s.t}${s.essay?'<span class="essay">서술형</span>':''}</h3>
-          <button class="tg-open" title="분홍 키워드를 타자로 외우기"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6.5 10h.01M10 10h.01M13.5 10h.01M17 10h.01M8 14h8"/></svg>타자</button>
+          <button class="tg-open" title="${only ? "분홍 키워드를" : "우클릭으로 고른 단어를"} 타자로 외우기"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6.5 10h.01M10 10h.01M13.5 10h.01M17 10h.01M8 14h8"/></svg>타자<span class="tg-n"></span></button>
           <button class="got" aria-pressed="${d}" title="외운 슬라이드로 표시">${CHECK_SVG}외움</button></div>
         <div class="sl-b">
           ${s.b?`<ul>${s.b.map(liHTML).join("")}</ul>`:""}
@@ -1228,7 +1232,7 @@ function applyHide(){
       ? "직접 고른 분홍 키워드만 외우는 화면입니다. 분홍 키워드를 누르면 가려지고 한 번 더 누르면 다시 보입니다. ‘외움’ 표시는 요약노트와 따로 저장됩니다."
       : "분홍 스티커만 가려 두었습니다. 떼기 전에 답을 먼저 말해 보세요. 뗀 스티커는 한 번 더 누르면 다시 붙습니다.")
     : hideMode==="none"
-    ? "노란 밑줄이 외울 키워드입니다. 누르면 가려지고 한 번 더 누르면 다시 보입니다. 다 외운 슬라이드는 ‘외움’을 눌러 접어 두세요."
+    ? "노란 밑줄이 외울 키워드입니다. 누르면 가려지고 한 번 더 누르면 다시 보입니다. 우클릭하면 파란 테두리로 골라져 그 슬라이드의 ‘타자’ 게임에 나옵니다."
     : "노란 스티커를 눌러 하나씩 떼어 보세요. 떼기 전에 답을 먼저 말해 보는 것이 핵심입니다. 뗀 스티커는 한 번 더 누르면 다시 붙습니다.";
 }
 $("#hideSeg").onclick = e => { const b=e.target.closest("button"); if(!b) return; hideMode=b.dataset.h; LS.set("hide",hideMode);
@@ -1250,12 +1254,22 @@ const ALLKEYS = CH.flatMap(c=>c.S.map((s,si)=>slideKeys(c.id,s).map((key,i)=>({k
 const BAKED = new Set(Object.entries(R1).flatMap(([id,ws])=>ws.map(w=>`${id}|${w.includes("|")?w:w+"|1"}`)));
 const isPick = key => !!picks[key] || (BAKED.has(key) && !unpick[key]);
 
+// 요약노트 우클릭 선택: 슬라이드별 타자 게임에 넣을 단어 (1회독 분홍과는 별개)
+let sel=LS.get("sel",{});
+const isSel = key => !!sel[key];
+function tagSel(){
+  $$("#notes .sl").forEach(sl=>{
+    let n=0; sl.querySelectorAll(".k").forEach(k=>{ const on=isSel(k.dataset.pk); k.classList.toggle("sel",on); if(on) n++; });
+    sl.classList.toggle("has-sel", n>0);
+    const t=sl.querySelector(".tg-n"); if(t) t.textContent = r1On() || !n ? "" : " "+n;
+  });
+}
 function tagPicks(){
   $$("#notes .sl").forEach(sl=>{
     const [c,p]=sl.dataset.id.split("-"), keys=slideKeys(+c, CH.find(x=>x.id===+c).S.find(s=>s.p===p));
     sl.querySelectorAll(".k").forEach((k,i)=>{ k.dataset.pk=keys[i]||""; k.classList.toggle("pick", isPick(keys[i])); });
   });
-  updatePickN();
+  updatePickN(); tagSel();
 }
 function updatePickN(){
   const n=ALLKEYS.filter(x=>isPick(x.key)).length;
@@ -1366,12 +1380,14 @@ function tgBeep(ok){
   }catch(_){}
 }
 function tgSndDraw(){ const b=$("#tgSnd"); b.setAttribute("aria-pressed",tgSndOn); b.textContent=tgSndOn?"소리 켬":"소리 끔"; }
+let TG_SRC="pick";   // 1회독 탭: 분홍 키워드 / 요약노트: 우클릭으로 고른 단어
 function tgOpen(id){
+  TG_SRC = r1On() ? "pick" : "sel";
   const [c,p]=id.split("-"), s=CH.find(x=>x.id===+c).S.find(x=>x.p===p), keys=slideKeys(+c,s), body=$("#tgBody");
   body.innerHTML=slideBody(s);
   const items=[];
   body.querySelectorAll(".k").forEach((k,i)=>{
-    if(!isPick(keys[i])){ k.className=""; return; }
+    if(!(TG_SRC==="sel" ? isSel : isPick)(keys[i])){ k.className=""; return; }
     const w=k.textContent.trim(); k.className="gk"; k.style.minWidth=Math.max(2.4, w.length*1.05)+"em";
     items.push({w, ok:tgAccept(w), full:tgNorm(w), el:k, miss:0, key:keys[i], skip:!!tgSkip[keys[i]]});
   });
@@ -1481,7 +1497,7 @@ function tgFinish(){
   TG.cur=null; tgDraw();
   const act=TG.items.filter(x=>!x.skip), ns=TG.items.length-act.length;
   if(!act.length){
-    $("#tgStat").innerHTML=`<p class="tg-big">이 슬라이드의 분홍 키워드를 모두 게임에서 뺐습니다.</p><p>위에서 분홍 칸을 누르거나 ‘모두 되돌리기’를 누르면 다시 넣을 수 있습니다.</p>`;
+    $("#tgStat").innerHTML=`<p class="tg-big">이 슬라이드의 ${TG_SRC==="sel" ? "고른 단어" : "분홍 키워드"}를 모두 게임에서 뺐습니다.</p><p>위에서 분홍 칸을 누르거나 ‘모두 되돌리기’를 누르면 다시 넣을 수 있습니다.</p>`;
     $("#tgBtns").innerHTML=""; $("#tgPlay").hidden=true; $("#tgEnd").hidden=false; return;
   }
   const st=TG.stage, last=st===2, n=act.length, sec=Math.round((Date.now()-TG.t0)/1000),
@@ -1497,14 +1513,14 @@ function tgFinish(){
     $("#tgBtns").innerHTML = (left ? `<button class="btn" data-act="drill">남은 약한 단어 다시 치기</button>` : "") + `<button class="btn ${left?"line":""}" data-act="close">닫기</button>`;
     $("#tgPlay").hidden=true; $("#tgEnd").hidden=false; $("#tgBtns button").focus(); return;
   }
-  const ids=$$("#notes .sl").map(x=>x.dataset.id), nx=ids[ids.indexOf(TG.id)+1];
+  const ids=$$(r1On() ? "#notes .sl" : "#notes .sl.has-sel").map(x=>x.dataset.id), nx=ids[ids.indexOf(TG.id)+1];
   $("#tgStat").innerHTML =
-    `<p class="tg-big">${last ? `3단계 ‘빈칸’까지 끝! 분홍 키워드 ${n}개를 모두 쳤습니다.` : `${st+1}단계 ‘${TG_ST[st][0]}’ 끝! (${n}개)`}</p>
+    `<p class="tg-big">${last ? `3단계 ‘빈칸’까지 끝! ${TG_SRC==="sel" ? "고른 단어" : "분홍 키워드"} ${n}개를 모두 쳤습니다.` : `${st+1}단계 ‘${TG_ST[st][0]}’ 끝! (${n}개)`}</p>
      <p>걸린 시간 ${Math.floor(sec/60)}분 ${sec%60}초${st>0 ? ` · 틀리거나 힌트 본 횟수 ${misses}번` : ""}${ns ? ` · 뺀 단어 ${ns}개 제외` : ""}</p>` +
     (st===0 ? "" : hard.length ? `<p>막힌 키워드: ${hard.slice(0,8).map(x=>`<b>${esc(x.w)}</b>${x.miss>1?` ×${x.miss}`:""}`).join(", ")}</p><p>막힌 키워드는 1회독 탭의 ‘약한 단어 모아 치기’에 모였습니다.</p>`
                                : `<p>한 번도 막히지 않았습니다.${last ? " 외움 표시를 해 두어도 좋겠습니다." : ""}</p>`);
   const B = last
-    ? [["again","빈칸 다시"],["prev","← 이전 단계"],!done1[TG.id]&&["done","외움 표시"],nx&&["slide","다음 슬라이드 →"]]
+    ? [["again","빈칸 다시"],["prev","← 이전 단계"],!doneMap()[TG.id]&&["done","외움 표시"],nx&&["slide","다음 슬라이드 →"]]
     : [["next","다음 단계 →"],["again","이 단계 다시"],st>0&&["prev","← 이전 단계"]];
   $("#tgBtns").innerHTML = B.filter(Boolean).map(([a,l],i)=>`<button class="btn ${i?"line":""}" data-act="${a}">${l}</button>`).join("");
   TG.next=nx;
@@ -1565,7 +1581,7 @@ $("#tgBtns").onclick = e => {
   if(a==="next") tgGo(1); else if(a==="prev") tgGo(-1); else if(a==="again") tgStage(TG.stage);
   else if(a==="drill") tgDrill(); else if(a==="close") $("#tg").close();
   else if(a==="slide") tgOpen(TG.next);
-  else if(a==="done"){ done1[TG.id]=1; LS.set("done1",done1);
+  else if(a==="done"){ const D=doneMap(); D[TG.id]=1; LS.set(r1On()?"done1":"done",D);
     const sl=$(`#notes .sl[data-id="${TG.id}"]`); if(sl){ sl.classList.add("done"); sl.querySelector(".got").setAttribute("aria-pressed",true); }
     updateProg(); e.target.remove(); }
 };
@@ -1577,6 +1593,12 @@ $("#tg").addEventListener("keydown", e=>{
   if(e.key==="ArrowDown"){ if(tgDrillOn()) tgDrill(); else tgStage(TG.stage); } else tgGo(e.key==="ArrowRight" ? 1 : -1);
 });
 
+$("#notes").addEventListener("contextmenu", e=>{
+  const k=e.target.closest(".k"); if(!k || r1On() || !k.dataset.pk) return;   // 1회독 탭에서는 보통 우클릭 메뉴
+  e.preventDefault();
+  if(sel[k.dataset.pk]) delete sel[k.dataset.pk]; else sel[k.dataset.pk]=1;
+  LS.set("sel",sel); tagSel();
+});
 $("#notes").addEventListener("click", e=>{
   const tb=e.target.closest(".tg-open"); if(tb){ tgOpen(tb.closest(".sl").dataset.id); return; }
   const k=e.target.closest(".k");
