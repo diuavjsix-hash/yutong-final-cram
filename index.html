@@ -117,6 +117,12 @@ body:not(.hideall):not(.half) #notes .k{cursor:pointer}
 #notes .k.pick{background:linear-gradient(transparent 52%,color-mix(in srgb,var(--pick) 34%,transparent) 52%);box-shadow:inset 0 -2.5px 0 var(--pick)}
 .hideall #notes .k.pick:not(.show),#notes .k.pick.hide:not(.show){background:color-mix(in srgb,var(--pick) 60%,var(--paper));box-shadow:inset 0 -2px 0 var(--pick)}
 .picking #notes .k{cursor:pointer;transition:background .12s}
+/* 1회독 모드: 고른 키워드만 외울 대상, 나머지 노란 키워드는 보통 글씨 */
+.r1 #notes .k:not(.pick){color:inherit!important;background:none!important;box-shadow:none!important;font-weight:inherit;
+  cursor:auto!important;padding:0!important;user-select:auto!important;animation:none!important}
+.r1 #notes .k:not(.pick) *{visibility:visible!important}
+.r1 .lede{color:var(--pick);font-weight:650}
+.r1-n{font-weight:800;margin-left:2px}
 @media (hover:hover){ .picking #notes .k:not(.pick):hover{box-shadow:inset 0 -2.5px 0 color-mix(in srgb,var(--pick) 50%,transparent)} }
 .picking .lede{color:var(--pick);font-weight:650}
 .sw.pk input:checked{background:var(--pick)}
@@ -317,6 +323,7 @@ table.t td:first-child{font-weight:650;white-space:nowrap}
       <span><span class="seg-l">가리기</span>
         <span class="seg" id="hideSeg"><button data-h="none">없음</button><button data-h="half">절반</button><button data-h="all">전부</button></span></span>
       <label class="sw"><input type="checkbox" id="openDone"> 외운 슬라이드도 펼치기</label>
+      <label class="sw pk"><input type="checkbox" id="r1Mode"> 1회독만<span class="r1-n" id="r1N"></span></label>
       <label class="sw pk"><input type="checkbox" id="pickMode"> 1회독 고르기</label>
       <button class="pick-out" id="pickOut" hidden>고른 키워드 <b id="pickN">0</b>개 내보내기</button>
       <input class="search" id="search" type="search" placeholder="키워드 찾기 (예: 리니언시)" enterkeyhint="search">
@@ -1016,6 +1023,25 @@ const CHECK = [
  {c:2,p:"5",t:"‘쿠팡 사태’는 슬라이드에 질문만 있고 내용이 없습니다. 수업 필기로 보충이 필요합니다."}
 ];
 
+/* 1회독 키워드: 직접 골라 보내준 목록. "낱말|2"는 그 슬라이드에서 같은 낱말의 두 번째. */
+const R1 = {
+ "1-2":["공정한 시장질서 유지", "공정한 경쟁 촉진", "소비자 보호"],
+ "1-3":["지배구조", "시장지배적 지위 남용", "담합 및 카르텔", "하도급 및 가맹·유통", "납품단가 연동제", "소비자 권익 보호", "디지털 공정경쟁"],
+ "1-4":["심판자", "불공정 행위 규제", "촉진자", "대·중소기업 협력 생태계", "협력자", "글로벌 경쟁질서"],
+ "1-9":["불공정거래를 근절", "공정거래질서를 구축", "공정거래위원회", "1996년 유통시장 전면 개방", "규모화 경쟁", "제조업에서 유통업으로"],
+ "1-10":["공정거래법", "시장지배적지위(시지)의 남용", "과도한 경제력의 집중", "부당한 공동행위", "불공정거래행위", "공정하고 자유로운 경쟁", "창의적인 기업활동", "소비자 보호", "국민경제의 균형 있는 발전", "대규모유통업법", "공급업체(납품 및 입점)", "가맹사업법", "가맹본부와 가맹점", "대리점법", "제조업체(공급업체)와 대리점", "소비자기본법", "전자상거래법", "전자상거래", "방문판매법", "방문판매업체", "표시광고법", "부당한 표시 광고"],
+ "1-12":["가격", "입찰", "수량", "지역분할", "리니언시(leniency)"],
+ "1-13":["계약서면을 발급하지 않은", "하도급대금", "위탁내용"],
+ "1-14":["예상 수입 허위 제공", "광고 판촉비", "필수공급품목 확대", "비용 부당 전가", "비인기 품목의 강제 주문"],
+ "1-15":["우월적 지위", "납품단가 인하", "광고 판촉비", "비용 부당 전가", "정산시기 연장", "인력파견"],
+ "1-16":["물량 밀어내기", "납품가격 부당 인상", "비용 부당 전가", "반품 제한"],
+ "1-17":["자금", "자산", "부동산 임대차", "상품용역 거래", "인력제공"],
+ "1-18":["동일인 및 그 친족", "상당히 유리한 조건", "사업기회 제공", "물량몰아주기"],
+ "1-19":["디지털 시장 대응", "독과점 폐해 방지", "입점 소상공인", "공급망 공정화", "납품단가 연동제", "기술 보호", "기술 탈취", "지식재산권", "소상공인 거래 공정화", "정책 일관성", "규제 안정성", "중소기업 친화 제도", "공동행위", "리니언시 제도", "대항 카르텔"],
+ "1-20":["법적 방어권"],
+ "1-21":["소상공인 및 중소기업 성장의 기반", "규제자", "불공정 예방자", "상생 촉진자"]
+};
+
 /* =========================================================
    ENGINE
    ========================================================= */
@@ -1023,7 +1049,7 @@ const NAME = {1:"공정거래정책",2:"온라인 플랫폼",3:"머천다이징"
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const LS = { get(k,d){ try{ const v=localStorage.getItem("ydm_"+k); return v===null?d:JSON.parse(v) }catch(e){ return d } },
              set(k,v){ try{ localStorage.setItem("ydm_"+k, JSON.stringify(v)) }catch(e){} } };
-let curCh = LS.get("ch", 0), done = LS.get("done", {}), picks = LS.get("pick", {}), picking = false, hideMode = LS.get("hide","none"), view = LS.get("view","notes");
+let curCh = LS.get("ch", 0), done = LS.get("done", {}), picks = LS.get("pick", {}), unpick = LS.get("unpick", {}), picking = false, r1 = LS.get("r1", false), hideMode = LS.get("hide","none"), view = LS.get("view","notes");
 const kw = s => String(s).replace(/\[\[(.+?)\]\]/g, '<span class="k">$1</span>');
 const plain = s => String(s).replace(/\[\[(.+?)\]\]/g, "$1").replace(/<[^>]+>/g,"").replace(/&amp;/g,"&");
 const nl = s => String(s).replace(/\n/g,"<br>");
@@ -1047,11 +1073,12 @@ $("#aisles").addEventListener("click", e=>{
 const liHTML = x => Array.isArray(x) ? `<li>${kw(x[0])}<ul>${x[1].map(liHTML).join("")}</ul></li>` : `<li>${kw(x)}</li>`;
 const tblHTML = t => `<div class="tbl"><table class="t"><thead><tr>${t[0].map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${
   t.slice(1).map(r=>`<tr>${r.map(d=>`<td>${kw(d)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+const r1On = () => r1 && !picking;   // 고르는 동안에는 모든 슬라이드를 보여 줌
 function renderNotes(){
-  const q = $("#search").value.trim();
+  const q = $("#search").value.trim(), only = r1On();
   let h="";
   CH.filter(c=>inCh(c.id)).forEach(c=>{
-    const secs = c.S.filter(s=>!q || plain(JSON.stringify(s)).includes(q));
+    const secs = c.S.filter(s=>(!q || plain(JSON.stringify(s)).includes(q)) && (!only || slideKeys(c.id,s).some(isPick)));
     if(!secs.length) return;
     h += `<section class="chap c${c.id}"><header class="sign"><span class="no">${c.id}</span><div><h2>${c.title}</h2></div><p class="flow">${c.story}</p></header><div class="shelf">`;
     secs.forEach(s=>{
@@ -1070,7 +1097,9 @@ function renderNotes(){
     });
     h += `</div></section>`;
   });
-  $("#notes").innerHTML = h || `<p class="lede">‘${q}’가 들어간 슬라이드가 없습니다. 다른 낱말로 찾아보세요.</p>`;
+  $("#notes").innerHTML = h || (only && !q
+    ? `<p class="lede">${curCh?curCh+"강에서는":"아직"} 1회독 키워드를 고르지 않았습니다. ‘1회독 고르기’를 켜고 골라 보세요.</p>`
+    : `<p class="lede">‘${q}’가 들어간 슬라이드가 없습니다. 다른 낱말로 찾아보세요.</p>`);
   tagPicks();
   applyHide();
   updateProg();
@@ -1080,56 +1109,80 @@ function applyHide(){
   document.body.classList.toggle("hideall", m==="all");
   document.body.classList.toggle("half", m==="half");
   document.body.classList.toggle("picking", picking);
+  document.body.classList.toggle("r1", r1On());
   $$("#hideSeg button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.h===hideMode));
-  $$("#notes .k").forEach(k=>{ k.classList.remove("hide","show"); if(m==="half" && Math.random()<.5) k.classList.add("hide"); });
+  $$("#notes .k").forEach(k=>{ k.classList.remove("hide","show");
+    if(m==="half" && (!r1On() || k.classList.contains("pick")) && Math.random()<.5) k.classList.add("hide"); });
   $$("#notes .mn.open").forEach(m=>m.classList.remove("open"));
   $("#notesLede").textContent = picking
     ? "1회독으로 가져갈 노란 키워드를 누르면 분홍색으로 칠해지고, 다시 누르면 빠집니다. 다 골랐으면 ‘내보내기’로 목록을 복사하세요."
+    : r1On() ? (hideMode==="none"
+      ? "1회독 모드입니다. 고른 슬라이드만 나오고, 분홍 키워드만 외웁니다. 분홍 키워드를 누르면 가려지고 한 번 더 누르면 다시 보입니다."
+      : "1회독 모드입니다. 분홍 스티커만 가려 두었습니다. 떼기 전에 답을 먼저 말해 보세요.")
     : hideMode==="none"
     ? "노란 밑줄이 외울 키워드입니다. 누르면 가려지고 한 번 더 누르면 다시 보입니다. 다 외운 슬라이드는 ‘외움’을 눌러 접어 두세요."
     : "노란 스티커를 눌러 하나씩 떼어 보세요. 떼기 전에 답을 먼저 말해 보는 것이 핵심입니다.";
 }
 $("#hideSeg").onclick = e => { const b=e.target.closest("button"); if(!b) return; hideMode=b.dataset.h; LS.set("hide",hideMode);
-  if(picking){ picking=false; $("#pickMode").checked=false; } applyHide(); updatePickN(); };
+  if(picking) setPicking(false); else applyHide(); };
 
 /* ---------- 1회독 고르기 ---------- */
-// 키워드 열쇠: 슬라이드id|낱말|그 슬라이드 안에서 몇 번째로 나온 같은 낱말인지
+// 키워드 열쇠: 슬라이드id|낱말|그 슬라이드 안에서 몇 번째로 나온 같은 낱말인지 (화면에 그리는 순서와 같게 데이터에서 셈)
+const kwText = x => String(x).replace(/<[^>]+>/g,"").replace(/&amp;/g,"&").trim();
+const KEYS = new Map();   // 슬라이드id → [열쇠, ...]
+function slideKeys(c, s){
+  const id=c+"-"+s.p; if(KEYS.has(id)) return KEYS.get(id);
+  const strs=[], walk=x=>{ if(Array.isArray(x)){ strs.push(x[0]); x[1].forEach(walk); } else strs.push(x); };
+  (s.b||[]).forEach(walk); if(s.tbl) s.tbl.slice(1).forEach(r=>r.forEach(d=>strs.push(d))); (s.b2||[]).forEach(walk);
+  const seen={}, keys=[];
+  strs.forEach(x=>{ for(const m of String(x).matchAll(/\[\[(.+?)\]\]/g)){ const w=kwText(m[1]), n=seen[w]=(seen[w]||0)+1; keys.push(`${id}|${w}|${n}`); } });
+  KEYS.set(id, keys); return keys;
+}
+const ALLKEYS = CH.flatMap(c=>c.S.map((s,si)=>slideKeys(c.id,s).map((key,i)=>({key, c:c.id, si, i, s})))).flat();
+const BAKED = new Set(Object.entries(R1).flatMap(([id,ws])=>ws.map(w=>`${id}|${w.includes("|")?w:w+"|1"}`)));
+const isPick = key => !!picks[key] || (BAKED.has(key) && !unpick[key]);
+
 function tagPicks(){
   $$("#notes .sl").forEach(sl=>{
-    const c=+sl.dataset.id.split("-")[0], si=CH.find(x=>x.id===c).S.findIndex(s=>sl.dataset.id===c+"-"+s.p), seen={};
-    sl.querySelectorAll(".k").forEach((k,i)=>{
-      const t=k.textContent.trim(), n=seen[t]=(seen[t]||0)+1, key=`${sl.dataset.id}|${t}|${n}`;
-      k.dataset.pk=key; k.dataset.pi=i; k.dataset.si=si;
-      k.classList.toggle("pick", !!picks[key]);
-    });
+    const [c,p]=sl.dataset.id.split("-"), keys=slideKeys(+c, CH.find(x=>x.id===+c).S.find(s=>s.p===p));
+    sl.querySelectorAll(".k").forEach((k,i)=>{ k.dataset.pk=keys[i]||""; k.classList.toggle("pick", isPick(keys[i])); });
   });
   updatePickN();
 }
 function updatePickN(){
-  const n=Object.keys(picks).length;
+  const n=ALLKEYS.filter(x=>isPick(x.key)).length, nc=ALLKEYS.filter(x=>inCh(x.c) && isPick(x.key)).length;
   $("#pickN").textContent=n; $("#pickOut").hidden = !n && !picking;
+  $("#r1N").textContent = nc ? ` ${nc}` : "";
 }
 function togglePick(k){
   const key=k.dataset.pk; if(!key) return;
-  if(picks[key]) delete picks[key];
-  else { const c=+key.split("-")[0], si=+k.dataset.si, s=CH.find(x=>x.id===c).S[si];
-    picks[key]={c, si, i:+k.dataset.pi, p:"p."+s.p, t:plain(s.t)}; }
-  LS.set("pick",picks); k.classList.toggle("pick",!!picks[key]); updatePickN();
+  if(isPick(key)){ delete picks[key]; if(BAKED.has(key)) unpick[key]=1; }
+  else { delete unpick[key]; if(!BAKED.has(key)) picks[key]=1; }
+  LS.set("pick",picks); LS.set("unpick",unpick); k.classList.toggle("pick",isPick(key)); updatePickN();
 }
 function pickText(){
-  const rows=Object.entries(picks).map(([key,v])=>{ const [, w, n]=key.split("|"); return {...v, w, n:+n}; })
-    .sort((a,b)=>a.c-b.c || a.si-b.si || a.i-b.i);
+  const rows=ALLKEYS.filter(x=>isPick(x.key));
   let out=`[1회독 키워드 ${rows.length}개]\n`, lastC=0, lastS=null, line=null;
   const flush=()=>{ if(line) out+=line.join(", ")+"\n"; line=null; };
   rows.forEach(r=>{
+    const [, w, n]=r.key.split("|");
     if(r.c!==lastC){ flush(); out+=`\n${r.c}강 ${NAME[r.c]}\n`; lastC=r.c; lastS=null; }
-    if(r.si!==lastS){ flush(); out+=`- ${r.p} ${r.t}: `; line=[]; lastS=r.si; }
-    line.push(r.n>1 ? `${r.w}(${r.n}번째)` : r.w);
+    if(r.si!==lastS){ flush(); out+=`- p.${r.s.p} ${plain(r.s.t)}: `; line=[]; lastS=r.si; }
+    line.push(+n>1 ? `${w}(${n}번째)` : w);
   });
   flush();
   return out.trim();
 }
-$("#pickMode").onchange = e => { picking=e.target.checked; applyHide(); updatePickN(); };
+// 다시 그릴 때 보고 있던 슬라이드 위치를 지킴
+function keepPlace(fn){
+  const top=$$("#notes .sl").find(sl=>sl.getBoundingClientRect().bottom>90), id=top?.dataset.id, y=top?.getBoundingClientRect().top;
+  fn();
+  const el=id && $(`#notes .sl[data-id="${id}"]`); if(el) window.scrollBy(0, el.getBoundingClientRect().top-y);
+}
+function setPicking(on){ picking=on; $("#pickMode").checked=on; keepPlace(renderNotes); }
+$("#pickMode").onchange = e => setPicking(e.target.checked);
+$("#r1Mode").checked = r1;
+$("#r1Mode").onchange = e => { r1=e.target.checked; LS.set("r1",r1); if(picking) setPicking(false); else keepPlace(renderNotes); };
 $("#pickOut").onclick = () => { $("#pickTxt").value=pickText(); $("#pickDlg").showModal(); $("#pickTxt").select(); };
 $("#pickClose").onclick = () => $("#pickDlg").close();
 $("#pickCopy").onclick = async () => {
@@ -1139,12 +1192,14 @@ $("#pickCopy").onclick = async () => {
 };
 $("#pickClear").onclick = () => {
   if(!confirm(`고른 키워드 ${Object.keys(picks).length}개를 모두 지울까요? 되돌릴 수 없습니다.`)) return;
-  picks={}; LS.set("pick",picks); $$("#notes .k.pick").forEach(k=>k.classList.remove("pick")); updatePickN(); $("#pickDlg").close();
+  picks={}; unpick=Object.fromEntries([...BAKED].map(k=>[k,1])); LS.set("pick",picks); LS.set("unpick",unpick);
+  $$("#notes .k.pick").forEach(k=>k.classList.remove("pick")); updatePickN(); $("#pickDlg").close();
 };
 
 $("#notes").addEventListener("click", e=>{
   const k=e.target.closest(".k");
   if(k && picking){ togglePick(k); return; }
+  if(k && r1On() && !k.classList.contains("pick")) return;
   if(k && hideMode==="none"){ const hidden=k.classList.contains("hide") && !k.classList.contains("show");
     k.classList.toggle("hide",!hidden); k.classList.toggle("show",hidden); return; }
   if(k && (hideMode==="all"||k.classList.contains("hide")) && !k.classList.contains("show")){ k.classList.add("show"); return; }
