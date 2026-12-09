@@ -174,6 +174,48 @@ kbd{font-family:var(--body);font-size:12px;font-weight:700;border:1px solid var(
 .reveal{font-size:12.5px;font-weight:700;color:var(--ink2);text-decoration:underline;text-underline-offset:3px;margin-top:10px;display:none}
 .hideall .reveal,.half .reveal{display:inline-block}
 .reveal.stick{margin-left:16px}
+
+/* ---------- 타자로 외우기 ---------- */
+.tg-open{display:none;flex:0 0 auto;align-items:center;gap:5px;font-size:13px;font-weight:700;color:var(--pick);
+  border:1.5px solid color-mix(in srgb,var(--pick) 55%,transparent);border-radius:999px;padding:3px 10px 3px 8px;min-height:32px}
+.tg-open svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.onepass .tg-open{display:inline-flex}
+#tg{border:0;padding:0;border-radius:18px;width:min(720px,calc(100vw - 20px));max-width:none;max-height:calc(100dvh - 20px);
+  background:var(--paper);color:var(--ink);box-shadow:0 10px 40px rgba(0,0,0,.3)}
+#tg[open]{display:flex;flex-direction:column}
+#tg::backdrop{background:rgba(0,0,0,.45)}
+.tg-h{padding:14px 16px 10px;border-bottom:1px solid var(--rule2)}
+.tg-h .row{display:flex;align-items:center;gap:10px}
+#tgTitle{flex:1;margin:0;font-size:16.5px;font-weight:800;line-height:1.4}
+.tg-x{font-size:24px;line-height:1;color:var(--ink2);padding:2px 8px}
+#tgSteps{margin-top:10px}
+#tgSteps button[aria-pressed="true"]{color:var(--pick)}
+#tgHow{margin:8px 0 0;font-size:13.5px;color:var(--ink2)}
+#tgBody{flex:1;overflow:auto;padding:4px 16px 14px;font-size:15.5px;line-height:1.85}
+#tgBody ul{margin:8px 0 0;padding-left:1.1em} #tgBody li{margin:3px 0} #tgBody li ul{margin:2px 0 4px} #tgBody li li::marker{content:"– "}
+.gk{display:inline-block;text-align:center;font-weight:700;line-height:1.45;padding:0 4px;border-radius:4px 4px 0 0;
+  border-bottom:2px solid color-mix(in srgb,var(--pick) 55%,transparent);background:color-mix(in srgb,var(--pick) 7%,transparent)}
+.gk.ghost{color:color-mix(in srgb,var(--ink) 34%,transparent);font-weight:600}
+.gk.cur{outline:2px solid var(--pick);outline-offset:1px;background:color-mix(in srgb,var(--pick) 16%,transparent)}
+.gk.done{color:var(--pick);background:none;border-bottom-color:var(--pick)}
+.gk.pop{animation:gkpop .35s ease}
+@keyframes gkpop{40%{transform:scale(1.12)}}
+.tg-f{padding:12px 16px 14px;border-top:1px solid var(--rule2)}
+#tgIn{width:100%;height:50px;border-radius:12px;border:2px solid var(--rule);background:var(--ground);color:var(--ink);
+  padding:0 14px;font-size:17px;font-family:var(--body);box-sizing:border-box}
+#tgIn:focus{outline:none;border-color:var(--pick)}
+#tgIn.bad{border-color:var(--no);animation:tgshake .3s}
+@keyframes tgshake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.tg-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;margin-top:8px;font-size:12.5px;color:var(--ink2)}
+#tgMsg{font-weight:700;min-height:1.5em;margin-top:6px;font-size:14px}
+#tgMsg.ok{color:var(--ok)} #tgMsg.no{color:var(--no)}
+#tgEnd p{margin:0 0 6px;font-size:14.5px;color:var(--ink2)}
+#tgEnd .tg-big{font-size:17px;font-weight:800;color:var(--ink)}
+#tgEnd b{color:var(--pick)}
+#tgEnd .row-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#tgEnd .btn{min-height:42px;font-size:14.5px}
+.tg-hint{font-size:12.5px;font-weight:700;color:var(--pick);text-decoration:underline;text-underline-offset:3px;margin-left:10px}
+.tg-hint[hidden]{display:none}
 .tbl{overflow-x:auto;margin:10px 0 2px;-webkit-overflow-scrolling:touch}
 table.t{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.55}
 table.t th,table.t td{border-bottom:1px solid var(--rule2);padding:7px 10px 7px 0;text-align:left;vertical-align:top}
@@ -377,6 +419,24 @@ table.t td:first-child{font-weight:650;white-space:nowrap}
     <p>아래 내용을 복사해서 Claude에게 그대로 붙여넣으면 됩니다.</p>
     <textarea id="pickTxt" readonly></textarea>
     <div class="row-btns"><button class="btn" id="pickCopy">복사하기</button><button class="btn line" id="pickClose">닫기</button><button class="btn line danger" id="pickClear">전부 지우기</button></div>
+  </dialog>
+
+  <dialog id="tg" aria-labelledby="tgTitle">
+    <div class="tg-h">
+      <div class="row"><h3 id="tgTitle"></h3><button class="tg-x" id="tgClose" aria-label="닫기">×</button></div>
+      <span class="seg" id="tgSteps"><button>1 따라 치기</button><button>2 초성 힌트</button><button>3 빈칸</button></span>
+      <p id="tgHow"></p>
+    </div>
+    <div id="tgBody"></div>
+    <div class="tg-f" id="tgPlay">
+      <input id="tgIn" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="분홍 칸에 들어갈 말을 치고 Enter">
+      <div id="tgMsg"></div>
+      <div class="tg-meta"><span id="tgLeft"></span><span><span class="keys"><kbd>Enter</kbd> 확인 · <kbd>Tab</kbd> 힌트 · <kbd>Esc</kbd> 닫기</span><button class="tg-hint" id="tgHintBtn">힌트 보기</button></span></div>
+    </div>
+    <div class="tg-f" id="tgEnd" hidden>
+      <div id="tgStat"></div>
+      <div class="row-btns"><button class="btn" id="tgAgain">빈칸 다시</button><button class="btn line" id="tgRestart">처음부터</button><button class="btn line" id="tgDone">외움 표시</button><button class="btn line" id="tgNextSl">다음 슬라이드 →</button></div>
+    </div>
   </dialog>
 
   <p class="foot">외운 표시와 카드 기록은 이 기기의 브라우저에만 저장됩니다.</p>
@@ -1091,6 +1151,7 @@ function renderNotes(){
       const id=c.id+"-"+s.p, d=!!doneMap()[id];
       h += `<article class="sl ${d?'done':''}" data-id="${id}">
         <div class="sl-h"><span class="pg">p.${s.p}</span><h3>${s.t}${s.essay?'<span class="essay">서술형</span>':''}</h3>
+          <button class="tg-open" title="분홍 키워드를 타자로 외우기"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6.5 10h.01M10 10h.01M13.5 10h.01M17 10h.01M8 14h8"/></svg>타자</button>
           <button class="got" aria-pressed="${d}" title="외운 슬라이드로 표시">${CHECK_SVG}외움</button></div>
         <div class="sl-b">
           ${s.b?`<ul>${s.b.map(liHTML).join("")}</ul>`:""}
@@ -1199,7 +1260,121 @@ $("#pickClear").onclick = () => {
   $$("#notes .k.pick").forEach(k=>k.classList.remove("pick")); updatePickN(); $("#pickDlg").close();
 };
 
+/* ---------- 타자로 외우기: 슬라이드 하나의 분홍 키워드를 따라 치기 → 초성 → 빈칸 순서로 ---------- */
+const CHO="ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
+const chosung = w => [...w].map(ch=>{ const c=ch.charCodeAt(0)-0xAC00; return c>=0 && c<11172 ? CHO[(c/588)|0] : ch; }).join("")
+  .replace(/[A-Za-z]{2,}/g, m=>m[0]+"_".repeat(m.length-1));
+const tgNorm = s => String(s).toLowerCase().replace(/[\s·・.,()\[\]{}'"‘’“”\-–—\/~!?:;&]/g,"");
+const tgAccept = w => new Set([tgNorm(w), tgNorm(w.replace(/\([^)]*\)/g,""))].filter(Boolean));   // 괄호 속은 빼고 쳐도 정답
+const esc = s => String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const TG_ST = [["따라 치기","흐리게 보이는 답을 그대로 쳐 보세요. 손으로 한 번 써 보는 단계입니다."],
+               ["초성 힌트","초성만 보고 떠올려서 치세요. 틀리거나 힌트를 본 키워드는 끝에 한 번 더 나옵니다."],
+               ["빈칸","힌트 없이 떠올려서 치세요. 틀리거나 힌트를 본 키워드는 끝에 한 번 더 나옵니다."]];
+let TG=null, tgPending=false;
+function tgOpen(id){
+  const [c,p]=id.split("-"), s=CH.find(x=>x.id===+c).S.find(x=>x.p===p), keys=slideKeys(+c,s), body=$("#tgBody");
+  body.innerHTML=(s.b?`<ul>${s.b.map(liHTML).join("")}</ul>`:"")+(s.tbl?tblHTML(s.tbl):"")+(s.b2?`<ul>${s.b2.map(liHTML).join("")}</ul>`:"");
+  const items=[];
+  body.querySelectorAll(".k").forEach((k,i)=>{
+    if(!isPick(keys[i])){ k.className=""; return; }
+    const w=k.textContent.trim(); k.className="gk"; k.style.minWidth=Math.max(2.4, w.length*1.05)+"em";
+    items.push({w, ok:tgAccept(w), el:k, miss:0});
+  });
+  if(!items.length) return;
+  TG={id, s, items, t0:Date.now()};
+  $("#tgTitle").textContent=`p.${s.p} ${plain(s.t)}`;
+  if(!$("#tg").open) $("#tg").showModal();
+  tgStage(0);
+}
+function tgMsg(t, cls=""){ const m=$("#tgMsg"); m.textContent=t; m.className=cls; }
+function tgStage(st){
+  Object.assign(TG,{stage:st, queue:TG.items.map((_,i)=>i), cur:null, help:0});
+  TG.items.forEach(it=>it.done=false);
+  $$("#tgSteps button").forEach((b,i)=>b.setAttribute("aria-pressed", i===st));
+  $("#tgHow").textContent=TG_ST[st][1];
+  $("#tgPlay").hidden=false; $("#tgEnd").hidden=true; tgMsg("");
+  tgNext();
+}
+function tgNext(){
+  TG.help=0; TG.cur=TG.queue.length ? TG.queue.shift() : null;
+  if(TG.cur===null){
+    if(TG.stage<2){ tgStage(TG.stage+1); tgMsg(`${TG.stage+1}단계 ‘${TG_ST[TG.stage][0]}’로 넘어왔습니다.`,"ok"); }
+    else tgFinish();
+    return;
+  }
+  TG.items[TG.cur].done=false;
+  const inp=$("#tgIn"); inp.value=""; inp.classList.remove("bad"); inp.focus();
+  tgDraw(); TG.items[TG.cur].el.scrollIntoView({block:"nearest"});
+}
+function tgDraw(){
+  const base=[2,1,0][TG.stage];   // 2=답이 흐리게, 1=초성, 0=빈칸
+  TG.items.forEach((it,i)=>{
+    const cur=i===TG.cur, lv=cur ? Math.min(2, base+TG.help) : base;
+    const txt = it.done || lv===2 ? it.w : lv===1 ? chosung(it.w) : "";
+    it.el.textContent = txt || "\u00a0";
+    it.el.classList.toggle("cur", cur); it.el.classList.toggle("done", !!it.done); it.el.classList.toggle("ghost", !it.done && !!txt);
+  });
+  $("#tgLeft").textContent = TG.cur===null ? "" : `${TG.stage+1}단계 · 남은 키워드 ${TG.queue.length+1}개`;
+  $("#tgHintBtn").hidden = TG.cur===null || Math.min(2, base+TG.help)===2;
+}
+function tgSubmit(){
+  if(!TG || TG.cur===null) return;
+  const inp=$("#tgIn"), v=tgNorm(inp.value), it=TG.items[TG.cur]; if(!v) return;
+  if(it.ok.has(v)){
+    it.done=true; it.el.classList.remove("pop"); void it.el.offsetWidth; it.el.classList.add("pop");
+    if(TG.stage>0 && TG.help>0){ TG.queue.push(TG.cur); tgMsg(`정답. 막혔던 ‘${it.w}’는 끝에 한 번 더 나옵니다.`,"ok"); }
+    else tgMsg("정답!","ok");
+    tgNext();
+  } else {
+    if(TG.stage>0){ it.miss++; TG.help++; }
+    inp.classList.remove("bad"); void inp.offsetWidth; inp.classList.add("bad"); inp.select();
+    const lv=Math.min(2,[2,1,0][TG.stage]+TG.help);
+    tgMsg(TG.stage===0 ? "글자가 다릅니다. 흐린 답을 보고 다시 쳐 보세요." : lv===2 ? "틀렸습니다. 이제 답이 보이니 그대로 쳐 보세요." : "틀렸습니다. 초성을 보고 다시 떠올려 보세요.","no");
+    tgDraw();
+  }
+}
+function tgHint(){
+  if(!TG || TG.cur===null || TG.stage===0) return;
+  const base=[2,1,0][TG.stage]; if(base+TG.help>=2) return;
+  TG.help++; TG.items[TG.cur].miss++; tgDraw(); $("#tgIn").focus();
+  tgMsg(base+TG.help>=2 ? "답을 보여 드렸습니다. 그대로 쳐 보세요." : "초성을 보여 드렸습니다.");
+}
+function tgFinish(){
+  TG.cur=null; tgDraw();
+  const sec=Math.round((Date.now()-TG.t0)/1000), hard=TG.items.filter(x=>x.miss).sort((a,b)=>b.miss-a.miss), misses=hard.reduce((a,x)=>a+x.miss,0);
+  $("#tgStat").innerHTML=`<p class="tg-big">분홍 키워드 ${TG.items.length}개를 빈칸까지 모두 쳤습니다.</p>
+    <p>걸린 시간 ${Math.floor(sec/60)}분 ${sec%60}초 · 틀리거나 힌트 본 횟수 ${misses}번</p>` +
+    (hard.length ? `<p>자주 막힌 키워드: ${hard.slice(0,8).map(x=>`<b>${esc(x.w)}</b>${x.miss>1?` ×${x.miss}`:""}`).join(", ")}</p>`
+                 : `<p>한 번도 막히지 않았습니다. 외움 표시를 해 두어도 좋겠습니다.</p>`);
+  const ids=$$("#notes .sl").map(x=>x.dataset.id), nx=ids[ids.indexOf(TG.id)+1];
+  $("#tgNextSl").hidden=!nx; $("#tgNextSl").dataset.id=nx||"";
+  $("#tgDone").hidden=!!done1[TG.id];
+  $("#tgPlay").hidden=true; $("#tgEnd").hidden=false; $("#tgAgain").focus();
+}
+const tgIn=$("#tgIn");
+tgIn.addEventListener("keydown", e=>{
+  if(e.key==="Enter"){ e.preventDefault();
+    if(e.isComposing || e.keyCode===229){ tgPending=true; setTimeout(()=>{ if(tgPending){ tgPending=false; tgSubmit(); } },80); return; }   // 한글 조합 중 Enter
+    tgSubmit(); }
+  else if(e.key==="Tab"){ e.preventDefault(); tgHint(); }
+});
+tgIn.addEventListener("compositionend", ()=>{ if(tgPending){ tgPending=false; setTimeout(tgSubmit,0); } });
+tgIn.addEventListener("input", e=>{ tgIn.classList.remove("bad");
+  if(!e.isComposing && TG && TG.cur!==null && TG.items[TG.cur].ok.has(tgNorm(tgIn.value))) tgSubmit(); });
+$("#tgHintBtn").onclick = tgHint;
+$("#tgSteps").onclick = e => { const b=e.target.closest("button"); if(b && TG){ TG.t0=Date.now(); TG.items.forEach(x=>x.miss=0); tgStage([...b.parentNode.children].indexOf(b)); } };
+$("#tgClose").onclick = () => $("#tg").close();
+$("#tgAgain").onclick = () => { TG.t0=Date.now(); TG.items.forEach(x=>x.miss=0); tgStage(2); };
+$("#tgRestart").onclick = () => tgOpen(TG.id);
+$("#tgNextSl").onclick = e => tgOpen(e.target.dataset.id);
+$("#tgDone").onclick = () => {
+  done1[TG.id]=1; LS.set("done1",done1);
+  const sl=$(`#notes .sl[data-id="${TG.id}"]`); if(sl){ sl.classList.add("done"); sl.querySelector(".got").setAttribute("aria-pressed",true); }
+  updateProg(); $("#tgDone").hidden=true;
+};
+
 $("#notes").addEventListener("click", e=>{
+  const tb=e.target.closest(".tg-open"); if(tb){ tgOpen(tb.closest(".sl").dataset.id); return; }
   const k=e.target.closest(".k");
   if(k && picking){ togglePick(k); return; }
   if(k && r1On() && !k.classList.contains("pick")) return;
